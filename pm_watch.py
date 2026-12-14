@@ -62,6 +62,47 @@ def census_text(c):
     return "\n".join(lines)
 
 
+def auto_text(path):
+    try:
+        import track_bets as T
+        return T.auto_summary(json.load(open(path))) if path and os.path.exists(path) else ""
+    except Exception:
+        return ""
+
+
+def autolog(path, rows, events, hurdle, now):
+    """Record every BET/LEAN the first time it appears (entry price = ask then; upgraded to BET price if it later becomes a BET)."""
+    if not path or not rows:
+        return
+    try:
+        log = json.load(open(path))
+    except Exception:
+        log = []
+    byid = {e["id"]: e for e in log}
+    toks = {q.token: q for q in P.parse_events(events)}
+    ch = False
+    for r in rows:
+        q = toks.get(r["token"])
+        if not q or not q.start or q.start <= now:
+            continue
+        kind = "BET" if (r["safe"] > 0 and r["edge"] >= hurdle) else "LEAN"
+        e = byid.get(r["token"])
+        d = r.get("depth_usd", 0)
+        rec = {"id": r["token"], "kind": kind, "label": r["label"], "event": r["event"], "token": r["token"],
+               "slug": q.slug, "start": q.start.isoformat(), "entry_ask": r["ask"], "all_in": round(r["all_in"], 4),
+               "fair": round(r["fair"], 4), "edge": round(r["edge"], 4), "safe": round(r["safe"], 4),
+               "depth": 0 if d == float("inf") else round(d), "t": now.isoformat()}
+        if not e:
+            log.append(rec)
+            byid[rec["id"]] = rec
+            ch = True
+        elif e["kind"] == "LEAN" and kind == "BET" and e.get("payout") is None:
+            e.update(rec)
+            ch = True
+    if ch:
+        json.dump(log, open(path, "w"), indent=1)
+
+
 def summarize(hist, hours=24):
     cut = time.time() - hours * 3600
     h = [x for x in hist if x["t"] >= cut]
@@ -144,6 +185,7 @@ def main(argv=None):
     ap.add_argument("--sports", default=SPORTS); ap.add_argument("--tags", default=TAGS); ap.add_argument("--books", default=BOOKS)
     ap.add_argument("--pages", type=int, default=3); ap.add_argument("--max-hours", type=float, default=48)
     ap.add_argument("--min-liq", type=float, default=5000); ap.add_argument("--max-spread", type=float, default=0.05)
+    ap.add_argument("--autolog", default="", help="JSON file that records every BET/LEAN for CLV tracking")
     ap.add_argument("--hurdle", type=float, default=0.015); ap.add_argument("--z", type=float, default=1.0)
     a = ap.parse_args(argv)
     if a.ntfy:
@@ -181,7 +223,7 @@ def main(argv=None):
     warned_low = st.get("warned_low", False)
     hist, last_sum, cen = st.get("hist", []), st.get("last_sum", 0), st.get("cen", {})
     if a.summary_now:
-        alert("PM daily summary", summarize(hist) + "\n\n" + census_text(cen), "default")
+        alert("PM daily summary", summarize(hist) + "\n\n" + auto_text(a.autolog) + "\n\n" + census_text(cen), "default")
         return
     if "credits" in st:
         P.HDR["x-requests-remaining"] = str(st["credits"])
@@ -227,6 +269,7 @@ def main(argv=None):
             if any(not seen(r) for r in bets) and time.time() - refs_t > 600 and refresh():
                 rows = P.taker_report(a, events, refs, now, quiet=True)
                 bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
+            autolog(a.autolog, rows, events, a.hurdle, now)
             for r in bets:
                 k, prev = r["token"], last_alert.get(r["token"])
                 if prev and time.time() - prev[0] < 3600 and r["safe"] - prev[1] < 0.01:
@@ -247,7 +290,7 @@ def main(argv=None):
                              "l": top["label"] if top else ""})
             if datetime.now(timezone.utc).hour == 14 and time.time() - last_sum > 20 * 3600 and hist:
                 last_sum = time.time()
-                alert("PM daily summary", summarize(hist) + "\n\n" + census_text(cen), "default")
+                alert("PM daily summary", summarize(hist) + "\n\n" + auto_text(a.autolog) + "\n\n" + census_text(cen), "default")
                 cen = {}
             fails = 0
             c = credits()

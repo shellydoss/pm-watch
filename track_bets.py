@@ -66,21 +66,37 @@ def summary(bets):
     return "\n".join(L)
 
 
-def main(argv=None):
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--file", default="data/my_bets.json")
-    ap.add_argument("--tags", default="nba,nfl,nhl,mlb,mls,soccer,ufc,mma,games")
-    ap.add_argument("--no-alert", action="store_true")
-    a = ap.parse_args(argv)
-    bets = load(a.file)
-    now = datetime.now(timezone.utc)
-    events, changed, newly = None, False, []
+def auto_summary(entries):
+    """Hit-rate / closing-line stats for every BET and LEAN the scanner has logged."""
+    L = ["Auto-logged alerts (every BET and LEAN, bought at the ask when first seen)"]
+    for kind in ("BET", "LEAN"):
+        es = [e for e in entries if e["kind"] == kind]
+        if not es:
+            L.append(f"- {kind}: none yet")
+            continue
+        clv = [100 * (e["close_mid"] - e["entry_ask"]) for e in es if e.get("close_mid") is not None]
+        st = [e for e in es if e.get("payout") is not None]
+        s = f"- {kind}: {len(es)} logged, {len(st)} settled"
+        if clv:
+            s += f", avg closing-line move {sum(clv) / len(clv):+.1f} pts ({sum(1 for c in clv if c > 0)}/{len(clv)} moved your way)"
+        if st:
+            cost = sum(e["all_in"] for e in st)
+            pnl = sum(e["payout"] - e["all_in"] for e in st)
+            s += f", won {sum(1 for e in st if e['payout'])}/{len(st)}, return {100 * pnl / cost:+.0f}% on cost"
+        L.append(s)
+    return "\n".join(L)
+
+
+def update(bets, tags, now, need_find, events=None):
+    changed, newly = False, []
     for b in bets:
         if b.get("payout") is not None:
             continue
         if not b.get("token"):
+            if not need_find:
+                continue
             if events is None:
-                events = P.fetch_window([t for t in a.tags.split(",") if t], 3, 72)
+                events = P.fetch_window([t for t in tags.split(",") if t], 3, 72)
             q = find_token(b, events)
             if not q:
                 print(f"{b['id']}: market not found yet")
@@ -104,10 +120,29 @@ def main(argv=None):
                 b["payout"] = v
                 newly.append(b)
                 changed = True
-    if changed:
+    return changed, newly, events
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--file", default="data/my_bets.json")
+    ap.add_argument("--auto", default="data/auto_log.json")
+    ap.add_argument("--tags", default="nba,nfl,nhl,mlb,mls,soccer,ufc,mma,games")
+    ap.add_argument("--no-alert", action="store_true")
+    a = ap.parse_args(argv)
+    now = datetime.now(timezone.utc)
+    bets = load(a.file)
+    ch, newly, _ = update(bets, a.tags, now, True)
+    if ch:
         json.dump(bets, open(a.file, "w"), indent=1)
     txt = summary(bets)
     print(txt)
+    if os.path.exists(a.auto):
+        auto = load(a.auto)
+        ch2, new2, _ = update(auto, a.tags, now, False)
+        if ch2:
+            json.dump(auto, open(a.auto, "w"), indent=1)
+        print(auto_summary(auto))
     if newly and not a.no_alert:
         try:
             import pm_watch as W
