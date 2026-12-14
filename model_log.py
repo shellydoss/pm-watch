@@ -287,9 +287,15 @@ def pm_lookup(qs, hn, an, t):
                 best.setdefault(q.event, {})[side] = q
     for ev, d in best.items():
         if "h" in d and "a" in d and d["h"].token != d["a"].token:
+            sp = []
+            for q in qs:
+                if q.mtype == "spread" and q.event == ev and q.line is not None:
+                    for side, nm in (("h", hn), ("a", an)):
+                        if MM.team_match(q.team, nm):
+                            sp.append({"s": side, "ln": q.line, "ask": round(q.ask, 4), "tok": q.token})
             h, a = d["h"], d["a"]
             mh, ma = (h.bid + h.ask) / 2, (a.bid + a.ask) / 2
-            return {"ph": round(mh / (mh + ma), 4), "ah": round(h.ask, 4), "aa": round(a.ask, 4), "tok": [h.token, a.token]}
+            return {"ph": round(mh / (mh + ma), 4), "ah": round(h.ask, 4), "aa": round(a.ask, 4), "tok": [h.token, a.token], "sp": sp}
     return None
 
 
@@ -401,6 +407,45 @@ def pm_lines(preds):
     return L
 
 
+def phi(z):
+    return 0.5 * (1 + math.erf(z / math.sqrt(2)))
+
+
+def spread_lines(preds, edge_min=0.03):
+    """What the model's spread picks would have done against Polymarket's own spread prices (live games only)."""
+    bets = wins = 0
+    cost = ret = be = 0.0
+    n_games = 0
+    for p in preds:
+        pm, mt = p.get("pm"), p.get("mt")
+        if not (pm and pm.get("sp") and mt and "sh" in p):
+            continue
+        n_games += 1
+        mg = p["sh"] - p["sa"]
+        best = None
+        for q in pm["sp"]:
+            m = mt["m"] if q["s"] == "h" else -mt["m"]
+            prob = phi((m + q["ln"]) / max(mt["sdm"], 1e-6))
+            allin = q["ask"] + 0.05 * q["ask"] * (1 - q["ask"])
+            e = prob - allin
+            if e >= edge_min and (best is None or e > best[0]):
+                best = (e, q, allin)
+        if best:
+            _, q, allin = best
+            cov = (mg if q["s"] == "h" else -mg) + q["ln"]
+            if cov == 0:
+                continue
+            bets += 1
+            wins += cov > 0
+            cost += allin
+            be += allin
+            ret += (1.0 if cov > 0 else 0.0) - allin
+    if not bets:
+        return [f"Model vs Polymarket spreads: {n_games} settled games with spread prices, no bets cleared the {edge_min * 100:.0f}-pt edge bar yet."]
+    return [f"Model vs Polymarket spreads (best spread per game, 3+ pt edge after fee): {wins}/{bets} covered = {100 * wins / bets:.1f}%, "
+            f"break-even {100 * be / bets:.1f}%, return {100 * ret / cost:+.0f}% on cost"]
+
+
 def report(st, preds):
     live = {}
     mk_m = mk_k = 0.0
@@ -425,7 +470,7 @@ def report(st, preds):
          line("BACKTEST (walk-forward)", merge(bt.values()))]
     if mk_n:
         L.append(f"Vs sportsbook odds on {mk_n} live games: model logloss {mk_m / mk_n:.3f}, market {mk_k / mk_n:.3f} (lower is better)")
-    L += pm_lines(preds)
+    L += pm_lines(preds) + spread_lines(preds)
     L += mt_lines("LIVE", merge(live.values())) + mt_lines("BACKTEST", merge(bt.values()))
     pend = sum(1 for p in preds if not p.get("res"))
     L.append(f"Picks waiting for results: {pend}")
