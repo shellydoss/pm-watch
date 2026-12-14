@@ -4,7 +4,7 @@ q = sys.argv[1]
 r = P.http_json(f"{P.GAMMA}/public-search?q={urllib.parse.quote(q)}&limit_per_type=10&events_status=active")
 for e in (r.get("events") or []):
     t = (e.get("title") or "")
-    if "carolina" not in t.lower() and "ecu" not in t.lower():
+    if not any(k in t.lower() for k in ("east carolina", "ecu", "pirates", "gamecocks")):
         continue
     print("EVENT", t, "| slug", e.get("slug"), "| end", e.get("endDate"))
     for m in P.http_json(f"{P.GAMMA}/events?slug={e.get('slug')}")[0].get("markets", []):
