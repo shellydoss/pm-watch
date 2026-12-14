@@ -26,13 +26,17 @@ jobs:
         env:
           ODDS_KEY: ${{ secrets.ODDS_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --ref-minutes 240 --max-hours 24 --sports basketball_nba,americanfootball_nfl,icehockey_nhl
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --tg-token "$TG_TOKEN" --tg-chat "$TG_CHAT" --ref-minutes 240 --max-hours 24 --sports basketball_nba,americanfootball_nfl,icehockey_nhl
       - name: Test alert
         if: ${{ github.event.inputs.test == 'true' }}
         env:
           ODDS_KEY: ${{ secrets.ODDS_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
         run: |
           printf 'topic length: %s\n' "${#NTFY_TOPIC}"
           printf 'topic sha256 prefix: %s\n' "$(printf %s "$NTFY_TOPIC" | sha256sum | cut -c1-10)"
-          python3 pm_watch.py --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --ntfy-test
+          python3 pm_watch.py --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --tg-token "$TG_TOKEN" --tg-chat "$TG_CHAT" --ntfy-test

@@ -25,6 +25,12 @@ def ntfy(topic, title, body, priority="default"):
     urllib.request.urlopen(req, timeout=15).read()
 
 
+def telegram(token, chat, text):
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+    req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage", data=data, headers={"User-Agent": P.UA})
+    urllib.request.urlopen(req, timeout=15).read()
+
+
 def active_sports(key, wanted, hours):
     """Free endpoints (/sports, /events): keep only leagues in season that have a game in the window."""
     try:
@@ -76,7 +82,9 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--odds-key", required=True)
     ap.add_argument("--ntfy", help="your private ntfy topic name")
-    ap.add_argument("--ntfy-test", action="store_true")
+    ap.add_argument("--ntfy-test", action="store_true", help="send one test alert on every configured channel")
+    ap.add_argument("--tg-token", default="", help="Telegram bot token (optional second alert channel)")
+    ap.add_argument("--tg-chat", default="", help="Telegram chat id")
     ap.add_argument("--once", action="store_true", help="scan once and exit")
     ap.add_argument("--state", help="JSON file that remembers sportsbook prices and sent alerts between runs (for cloud/cron use)")
     ap.add_argument("--interval", type=float, default=5, help="minutes between Polymarket scans (free)")
@@ -90,6 +98,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.ntfy:
         a.ntfy = a.ntfy.strip()
+    a.tg_token, a.tg_chat = (a.tg_token or "").strip(), (a.tg_chat or "").strip()
     a.rate, a.kelly, a.live = P.SPORTS_TAKER_RATE, 0.25, False
     wanted, tags = [s for s in a.sports.split(",") if s], [t for t in a.tags.split(",") if t]
 
@@ -100,6 +109,11 @@ def main(argv=None):
                 ntfy(a.ntfy, title, body, prio)
             except Exception as e:
                 print("  (ntfy send failed:", str(e)[:80] + ")")
+        if a.tg_token and a.tg_chat and prio != "min":
+            try:
+                telegram(a.tg_token, a.tg_chat, title + "\n" + body)
+            except Exception as e:
+                print("  (telegram send failed:", type(e).__name__, str(e)[:60].replace(a.tg_token, "***") + ")")
 
     if a.ntfy_test:
         alert("PM watch test", "If you can read this on your phone, alerts work.")
