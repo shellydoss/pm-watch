@@ -62,6 +62,17 @@ def census_text(c):
     return "\n".join(lines)
 
 
+def size_units(r):
+    """Provisional unit size by edge tier (flat 1u until the leaderboard shows bigger edges really win more)."""
+    e = r["edge"]
+    u = 0.5 if e < 0.02 else (1.0 if e < 0.04 else 1.5)
+    d = r.get("depth_usd", float("inf"))
+    note = ""
+    if d != float("inf") and d < 100:
+        u, note = min(u, 0.5), " (thin book: keep it small)"
+    return u, note
+
+
 def auto_text(path):
     try:
         import track_bets as T
@@ -185,6 +196,7 @@ def main(argv=None):
     ap.add_argument("--sports", default=SPORTS); ap.add_argument("--tags", default=TAGS); ap.add_argument("--books", default=BOOKS)
     ap.add_argument("--pages", type=int, default=3); ap.add_argument("--max-hours", type=float, default=48)
     ap.add_argument("--min-liq", type=float, default=5000); ap.add_argument("--max-spread", type=float, default=0.05)
+    ap.add_argument("--unit-dollars", type=float, default=0.0, help="dollars per 1u, shown in alerts")
     ap.add_argument("--autolog", default="", help="JSON file that records every BET/LEAN for CLV tracking")
     ap.add_argument("--hurdle", type=float, default=0.015); ap.add_argument("--z", type=float, default=1.0)
     a = ap.parse_args(argv)
@@ -270,14 +282,20 @@ def main(argv=None):
                 rows = P.taker_report(a, events, refs, now, quiet=True)
                 bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
             autolog(a.autolog, rows, events, a.hurdle, now)
+            sized = set()
             for r in bets:
                 k, prev = r["token"], last_alert.get(r["token"])
                 if prev and time.time() - prev[0] < 3600 and r["safe"] - prev[1] < 0.01:
                     continue
                 last_alert[k] = (time.time(), r["safe"])
                 d = r.get("depth_usd", 0)
-                alert(f"PM BET: {r['label']}",
-                      f"{r['event']}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
+                u, unote = size_units(r)
+                if r["event"] in sized:
+                    u, unote = 0, " (same game as an earlier BET: count them as one position)"
+                sized.add(r["event"])
+                usz = f"{u:g}u" + (f" = ${u * a.unit_dollars:,.2f}" if a.unit_dollars and u else "") + unote
+                alert(f"PM BET {usz.split(' ')[0] if u else ''}: {r['label']}".replace("PM BET :", "PM BET:"),
+                      f"{r['event']}\nSuggested size: {usz}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
                       f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
             scans += 1
             for t, d in census(events).items():
