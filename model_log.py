@@ -275,6 +275,24 @@ def outcome(ev):
     return "h" if ev["sh"] > ev["sa"] else ("a" if ev["sh"] < ev["sa"] else "d")
 
 
+def pm_lookup(qs, hn, an, t):
+    """Polymarket moneyline prices for this game (two-outcome sports only). Returns None if not found."""
+    import pm_models as MM
+    best = {}
+    for q in qs:
+        if q.mtype != "ml" or not q.start or abs((q.start - t).total_seconds()) > 12 * 3600:
+            continue
+        for side, nm in (("h", hn), ("a", an)):
+            if MM.team_match(q.team, nm):
+                best.setdefault(q.event, {})[side] = q
+    for ev, d in best.items():
+        if "h" in d and "a" in d and d["h"].token != d["a"].token:
+            h, a = d["h"], d["a"]
+            mh, ma = (h.bid + h.ask) / 2, (a.bid + a.ask) / 2
+            return {"ph": round(mh / (mh + ma), 4), "ah": round(h.ask, 4), "aa": round(a.ask, 4), "tok": [h.token, a.token]}
+    return None
+
+
 # ------------------------------------------------------------------ scoring
 def new_bt():
     return {"n": 0, "hit": 0, "ll": 0.0, "br": 0.0, "home": 0, "cn": 0, "ch": 0,
@@ -352,6 +370,37 @@ def line(name, b):
     return s
 
 
+def pm_lines(preds):
+    rows = [p for p in preds if p.get("res") in ("h", "a") and p.get("pm")]
+    if not rows:
+        n = sum(1 for p in preds if p.get("pm"))
+        return [f"Vs Polymarket prices: {n} picks have a Polymarket price logged, none settled yet."]
+    ll = lambda q, y: -(y * math.log(min(max(q, 1e-6), 1 - 1e-6)) + (1 - y) * math.log(1 - min(max(q, 1e-6), 1 - 1e-6)))
+    m = k = bl = 0.0
+    bets = wins = 0
+    ret = cost = 0.0
+    for p in rows:
+        y = 1.0 if p["res"] == "h" else 0.0
+        q = p["p"]["h"]
+        pm = p["pm"]["ph"]
+        m += ll(q, y)
+        k += ll(pm, y)
+        bl += ll((q + pm) / 2, y)
+        for side, ask, pr in (("h", p["pm"]["ah"], q), ("a", p["pm"]["aa"], 1 - q)):
+            allin = ask + 0.05 * ask * (1 - ask)
+            if pr - allin >= 0.03:
+                bets += 1
+                win = p["res"] == side
+                wins += win
+                cost += allin
+                ret += (1.0 if win else 0.0) - allin
+    n = len(rows)
+    L = [f"Vs Polymarket prices on {n} settled games: logloss model {m / n:.3f}, Polymarket {k / n:.3f}, 50/50 blend {bl / n:.3f} (lower is better)"]
+    if bets:
+        L.append(f"  If you bought whenever the model beat the Polymarket ask by 3+ pts after fees: {bets} bets, {wins} won, return {100 * ret / cost:+.0f}% on cost")
+    return L
+
+
 def report(st, preds):
     live = {}
     mk_m = mk_k = 0.0
@@ -376,6 +425,7 @@ def report(st, preds):
          line("BACKTEST (walk-forward)", merge(bt.values()))]
     if mk_n:
         L.append(f"Vs sportsbook odds on {mk_n} live games: model logloss {mk_m / mk_n:.3f}, market {mk_k / mk_n:.3f} (lower is better)")
+    L += pm_lines(preds)
     L += mt_lines("LIVE", merge(live.values())) + mt_lines("BACKTEST", merge(bt.values()))
     pend = sum(1 for p in preds if not p.get("res"))
     L.append(f"Picks waiting for results: {pend}")
@@ -411,6 +461,12 @@ def run(a, now=None):
     by_id = {(p["lg"], p["id"]): p for p in preds}
     t_end = time.time() + a.budget
     leagues = [x for x in a.leagues.split(",") if x in LEAGUES]
+    pmq = []
+    try:
+        import polymarket_scanner as P
+        pmq = P.parse_events(P.fetch_window(["nba", "nfl", "nhl", "mlb", "ncaab", "ncaaf", "wnba", "games"], 3, LEAD_HOURS + 12))
+    except Exception as e:
+        print("polymarket fetch failed:", str(e)[:100])
     bf_start = (now - timedelta(days=BACKFILL_DAYS)).replace(hour=0, minute=0, second=0, microsecond=0)
     warm_end = bf_start + timedelta(days=WARMUP_DAYS)
 
@@ -462,7 +518,8 @@ def run(a, now=None):
                 row = {"id": g["id"], "lg": lg, "start": g["t"].isoformat(), "logged": now.isoformat(),
                        "home": g["hn"], "away": g["an"],
                        "p": {k: round(v, 4) for k, v in predict(rt, lg, g).items()}, "mkt": g["mkt"],
-                       "mt": predict_mt(st, lg, g), "ml": g["ml"], "tot": g["mt"]}
+                       "mt": predict_mt(st, lg, g), "ml": g["ml"], "tot": g["mt"],
+                       "pm": pm_lookup(pmq, g["hn"], g["an"], g["t"]) if LEAGUES[lg][3] == "two" else None}
                 preds.append(row)
                 by_id[(lg, g["id"])] = row
                 new += 1
