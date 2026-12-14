@@ -27,6 +27,7 @@ jobs:
         run: |
           if [ "${{ github.event.inputs.report }}" = "true" ]; then F="--report-now"; else F=""; fi
           python3 model_log.py --data data --budget 900 $F
+          python3 leaderboard.py --data data $(echo "$F" | sed "s/--report-now/--now/") || true
       - name: Save data
         run: |
           git add data
