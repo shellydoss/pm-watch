@@ -149,7 +149,11 @@ def main(argv=None):
             stale = (time.time() - refs_t) > 3 * a.ref_minutes * 60 + 600
             rows = [] if (stale or not refs) else P.taker_report(a, events, refs, now, quiet=True)
             bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
-            if bets and time.time() - refs_t > 600 and refresh():   # re-check against fresh sportsbook prices first
+            def seen(r):
+                prev = last_alert.get(r["token"])
+                return bool(prev and time.time() - prev[0] < 3600 and r["safe"] - prev[1] < 0.01)
+            # re-check against fresh sportsbook prices, but only for a NEW bet (a standing bet must not burn credits every scan)
+            if any(not seen(r) for r in bets) and time.time() - refs_t > 600 and refresh():
                 rows = P.taker_report(a, events, refs, now, quiet=True)
                 bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
             for r in bets:

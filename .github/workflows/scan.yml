@@ -21,4 +21,4 @@ jobs:
         env:
           ODDS_KEY: ${{ secrets.ODDS_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --ref-minutes 120
+        run: python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --ref-minutes 240 --max-hours 24 --sports basketball_nba,americanfootball_nfl,icehockey_nhl
