@@ -45,18 +45,33 @@ CONF = 0.65
 
 
 # ------------------------------------------------------------------ data
-def fetch_events(path, d0, d1):
-    q = f"?dates={d0:%Y%m%d}-{d1:%Y%m%d}&limit=1000"
+def _day(path, d):
     last = None
     for i in range(3):
         try:
-            req = urllib.request.Request(BASE + path + "/scoreboard" + q, headers={"User-Agent": UA})
+            req = urllib.request.Request(f"{BASE}{path}/scoreboard?dates={d:%Y%m%d}", headers={"User-Agent": UA})
             return json.load(urllib.request.urlopen(req, timeout=30)).get("events", [])
         except Exception as e:
             last = e
-            time.sleep(1.5 * (i + 1))
-    print(f"  fetch failed {path} {d0:%Y%m%d}-{d1:%Y%m%d}: {str(last)[:100]}")
+            time.sleep(1.0 * (i + 1))
+    print(f"  fetch failed {path} {d:%Y%m%d}: {str(last)[:100]}")
     return None
+
+
+def fetch_events(path, d0, d1):
+    """ESPN rejects date ranges for this endpoint, so fetch one day at a time (fast: ~0.1s each)."""
+    out, d, fails = {}, d0.replace(hour=0, minute=0, second=0, microsecond=0), 0
+    while d <= d1:
+        evs = _day(path, d)
+        if evs is None:
+            fails += 1
+            if fails >= 3:
+                return None
+        else:
+            for e in evs:
+                out[str(e.get("id"))] = e
+        d += timedelta(days=1)
+    return list(out.values())
 
 
 def parse_event(e):
