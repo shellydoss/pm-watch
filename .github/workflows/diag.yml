@@ -10,4 +10,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 diag_find.py ${{ github.event.inputs.q }}
+      - run: |
+          python3 diag_find.py ${{ github.event.inputs.q }} > /dev/null || true
+          python3 diag_slug.py cbb-tows-howrd-2026-12-14 nfl-pit-jax-2026-12-15
