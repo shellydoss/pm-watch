@@ -1,0 +1,13 @@
+name: diag
+on:
+  workflow_dispatch:
+    inputs:
+      q:
+        description: "search"
+        default: "South Carolina ECU"
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 diag_find.py "${{ github.event.inputs.q }}"
