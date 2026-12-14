@@ -1,0 +1,22 @@
+name: notify
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "title"
+        required: true
+      body:
+        description: "body ('|' = new line)"
+        required: true
+jobs:
+  n:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+          T: ${{ github.event.inputs.title }}
+          B: ${{ github.event.inputs.body }}
+        run: python3 notify.py "$T" "$B"
