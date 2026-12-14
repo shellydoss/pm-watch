@@ -12,6 +12,7 @@ import argparse
 import json
 import math
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -91,7 +92,8 @@ def parse_event(e):
         return {"id": str(e["id"]), "t": d, "done": done, "pre": pre, "neutral": bool(c.get("neutralSite")),
                 "h": str(h["team"]["id"]), "a": str(a["team"]["id"]),
                 "hn": h["team"].get("displayName", "?"), "an": a["team"].get("displayName", "?"),
-                "sh": sh, "sa": sa, "mkt": market_prob(c)}
+                "sh": sh, "sa": sa, "mkt": market_prob(c),
+                "ml": market_line(c, h["team"].get("abbreviation"), a["team"].get("abbreviation")), "mt": market_total(c)}
     except Exception:
         return None
 
@@ -102,6 +104,37 @@ def _am(v):
         if s in ("EVEN", "EV"):
             return 100.0
         return float(s.replace("+", ""))
+    except Exception:
+        return None
+
+
+def market_line(c, habb, aabb):
+    """Home spread (negative = home favored) from ESPN's 'details' text such as 'LAL -3.5'."""
+    try:
+        o = (c.get("odds") or [None])[0]
+        d = str((o or {}).get("details") or "").strip()
+        if not d:
+            return None
+        if d.upper() in ("EVEN", "PK", "PICK", "PICK EM"):
+            return 0.0
+        m = re.match(r"^(\S+)\s+([+-]?\d+(?:\.\d+)?)$", d)
+        if not m:
+            return None
+        v = float(m.group(2))
+        if m.group(1) == habb:
+            return v
+        if m.group(1) == aabb:
+            return -v
+    except Exception:
+        pass
+    return None
+
+
+def market_total(c):
+    try:
+        o = (c.get("odds") or [None])[0]
+        v = float((o or {}).get("overUnder"))
+        return v if v > 0 else None
     except Exception:
         return None
 
@@ -148,13 +181,51 @@ def predict(rt, lg, ev):
     return probs(LEAGUES[lg][3], expected(rh, ra, ha_of(lg, ev)))
 
 
+ALPHA = {"nfl": 0.2, "ncaaf": 0.2, "mlb": 0.05, "nhl": 0.08, "epl": 0.1, "laliga": 0.1, "seriea": 0.1,
+         "bundes": 0.1, "ligue1": 0.1, "mls": 0.1, "ucl": 0.1}
+CAL0 = {"n": 0, "sx": 0.0, "sy": 0.0, "sxx": 0.0, "sxy": 0.0, "syy": 0.0, "tn": 0, "te": 0.0, "te2": 0.0, "lgp": None}
+MIN_CAL = 80
+THR_SD = 0.25   # a spread/total "bet" = model differs from the line by at least this many residual sds
+
+
+def fit(c):
+    n = c["n"]
+    vx = n * c["sxx"] - c["sx"] ** 2
+    if n < MIN_CAL or vx <= 0:
+        return None
+    b = (n * c["sxy"] - c["sx"] * c["sy"]) / vx
+    a = (c["sy"] - b * c["sx"]) / n
+    sse = c["syy"] - 2 * a * c["sy"] - 2 * b * c["sxy"] + n * a * a + 2 * a * b * c["sx"] + b * b * c["sxx"]
+    return a, b, math.sqrt(max(sse, 1e-9) / n)
+
+
+def predict_mt(st, lg, ev):
+    c = st.get("cal", {}).get(lg)
+    if not c or c.get("lgp") is None or c["tn"] < MIN_CAL:
+        return None
+    f = fit(c)
+    if not f:
+        return None
+    a, b, sdm = f
+    r = st["rt"].get(lg, {})
+    th, ta = r.get(ev["h"], {}), r.get(ev["a"], {})
+    x = th.get("r", 1500.0) + ha_of(lg, ev) - ta.get("r", 1500.0)
+    lgp = c["lgp"]
+    ph = th.get("pf", lgp) + ta.get("pa", lgp) - lgp
+    pa_ = ta.get("pf", lgp) + th.get("pa", lgp) - lgp
+    mean_e = c["te"] / c["tn"]
+    sdt = math.sqrt(max(c["te2"] / c["tn"] - mean_e ** 2, 1e-9))
+    return {"m": round(a + b * x, 2), "t": round(ph + pa_ - mean_e, 2), "sdm": round(sdm, 2), "sdt": round(sdt, 2),
+            "t0": round(2 * lgp, 2)}
+
+
 def regress(team, t):
     if team.get("last") and (t.timestamp() - team["last"]) > 150 * 86400:
         team["r"] = team["r"] * 2 / 3 + 1500 / 3
     team["last"] = t.timestamp()
 
 
-def update(rt, lg, ev):
+def update(rt, lg, ev, cal=None):
     _, K, _, kind = LEAGUES[lg]
     r = rt.setdefault(lg, {})
     th = r.setdefault(ev["h"], {"r": 1500.0})
@@ -170,6 +241,23 @@ def update(rt, lg, ev):
         w_dr = (th["r"] + ha - ta["r"]) if d > 0 else (ta["r"] - th["r"] - ha)
         mult = math.log(abs(d) + 1) * 2.2 / (w_dr * 0.001 + 2.2)
         mult = max(0.5, min(mult, 3.0))
+    if cal is not None:
+        x, y, tot = th["r"] + ha - ta["r"], d, ev["sh"] + ev["sa"]
+        lgp = cal.get("lgp")
+        if lgp is not None:
+            pe = th.get("pf", lgp) + ta.get("pa", lgp) - lgp + ta.get("pf", lgp) + th.get("pa", lgp) - lgp
+            e = tot - pe
+            cal["tn"] += 1
+            cal["te"] += e
+            cal["te2"] += e * e
+        for k, v in (("n", 1), ("sx", x), ("sy", y), ("sxx", x * x), ("sxy", x * y), ("syy", y * y)):
+            cal[k] += v
+        al = ALPHA.get(lg, 0.08)
+        cal["lgp"] = (tot / 2) if lgp is None else lgp + 0.01 * (tot / 2 - lgp)
+        base = cal["lgp"]
+        for tm, pf, pa in ((th, ev["sh"], ev["sa"]), (ta, ev["sa"], ev["sh"])):
+            tm["pf"] = tm.get("pf", base) + al * (pf - tm.get("pf", base))
+            tm["pa"] = tm.get("pa", base) + al * (pa - tm.get("pa", base))
     delta = K * mult * (S - E)
     th["r"] += delta
     ta["r"] -= delta
@@ -181,10 +269,38 @@ def outcome(ev):
 
 # ------------------------------------------------------------------ scoring
 def new_bt():
-    return {"n": 0, "hit": 0, "ll": 0.0, "br": 0.0, "home": 0, "cn": 0, "ch": 0}
+    return {"n": 0, "hit": 0, "ll": 0.0, "br": 0.0, "home": 0, "cn": 0, "ch": 0,
+            "mn": 0, "em": 0.0, "em0": 0.0, "et": 0.0, "et0": 0.0,
+            "kn": 0, "ekm": 0.0, "emm": 0.0, "sn": 0, "sw": 0, "on": 0, "ow": 0}
+
+
+def score_mt(b, pm, sh, sa, ml=None, mt=None):
+    if not pm:
+        return
+    mg, tot = sh - sa, sh + sa
+    b["mn"] += 1
+    b["em"] += abs(pm["m"] - mg)
+    b["em0"] += abs(mg)
+    b["et"] += abs(pm["t"] - tot)
+    b["et0"] += abs(pm["t0"] - tot)
+    if ml is not None:
+        b["kn"] += 1
+        b["ekm"] += abs(-ml - mg)
+        b["emm"] += abs(pm["m"] - mg)
+        edge, cover = pm["m"] + ml, mg + ml
+        if abs(edge) >= THR_SD * pm["sdm"] and cover != 0:
+            b["sn"] += 1
+            b["sw"] += (edge > 0) == (cover > 0)
+    if mt is not None:
+        edge, res = pm["t"] - mt, tot - mt
+        if abs(edge) >= THR_SD * pm["sdt"] and res != 0:
+            b["on"] += 1
+            b["ow"] += (edge > 0) == (res > 0)
 
 
 def score_into(b, p, res):
+    if p["d"] == 0 and res == "d":      # tie in a two-outcome league (rare): not scored
+        return
     pick = max(p, key=p.get)
     b["n"] += 1
     b["hit"] += pick == res
@@ -204,6 +320,20 @@ def merge(bs):
     return t
 
 
+def mt_lines(name, b):
+    L = []
+    if b["mn"]:
+        L.append(f"{name} margin: avg miss {b['em'] / b['mn']:.2f} pts (guessing a tie: {b['em0'] / b['mn']:.2f}); "
+                 f"total: avg miss {b['et'] / b['mn']:.2f} (league-average guess {b['et0'] / b['mn']:.2f}), n={b['mn']}")
+    if b["kn"]:
+        L.append(f"  vs sportsbook spread on {b['kn']} games: model miss {b['emm'] / b['kn']:.2f}, line miss {b['ekm'] / b['kn']:.2f}")
+    if b["sn"]:
+        L.append(f"  spread picks where model disagrees with line: {b['sw']}/{b['sn']} = {100 * b['sw'] / b['sn']:.0f}% (need ~52.4% to beat -110)")
+    if b["on"]:
+        L.append(f"  total picks (over/under): {b['ow']}/{b['on']} = {100 * b['ow'] / b['on']:.0f}%")
+    return L
+
+
 def line(name, b):
     if not b["n"]:
         return f"{name}: no games yet"
@@ -221,6 +351,8 @@ def report(st, preds):
     for p in preds:
         if p.get("res"):
             score_into(live.setdefault(p["lg"], new_bt()), p["p"], p["res"])
+            if p.get("mt") and "sh" in p:
+                score_mt(live[p["lg"]], p["mt"], p["sh"], p["sa"], p.get("ml"), p.get("tot"))
             if p.get("mkt") is not None and LEAGUES[p["lg"]][3] == "two":
                 y = 1.0 if p["res"] == "h" else 0.0
                 for q, tag in ((p["p"]["h"], "m"), (p["mkt"], "k")):
@@ -236,6 +368,7 @@ def report(st, preds):
          line("BACKTEST (walk-forward)", merge(bt.values()))]
     if mk_n:
         L.append(f"Vs sportsbook odds on {mk_n} live games: model logloss {mk_m / mk_n:.3f}, market {mk_k / mk_n:.3f} (lower is better)")
+    L += mt_lines("LIVE", merge(live.values())) + mt_lines("BACKTEST", merge(bt.values()))
     pend = sum(1 for p in preds if not p.get("res"))
     L.append(f"Picks waiting for results: {pend}")
     L.append("By league (backtest hit%, live hit%):")
@@ -288,8 +421,10 @@ def run(a, now=None):
                 if g["id"] in seen:
                     continue
                 if g["t"] >= warm_end:
-                    score_into(st["bt"].setdefault(lg, new_bt()), predict(rt, lg, g), outcome(g))
-                update(rt, lg, g)
+                    bb = st["bt"].setdefault(lg, new_bt())
+                    score_into(bb, predict(rt, lg, g), outcome(g))
+                    score_mt(bb, predict_mt(st, lg, g), g["sh"], g["sa"], g["ml"], g["mt"])
+                update(rt, lg, g, st.setdefault("cal", {}).setdefault(lg, dict(CAL0)))
                 seen[g["id"]] = g["t"].isoformat()
             cur = end + timedelta(days=1)
             st["bf"][lg] = cur.isoformat()
@@ -309,7 +444,8 @@ def run(a, now=None):
             if p and not p.get("res"):
                 p["res"] = outcome(g)
                 p["score"] = f"{int(g['sh'])}-{int(g['sa'])}"
-            update(rt, lg, g)
+                p["sh"], p["sa"] = g["sh"], g["sa"]
+            update(rt, lg, g, st.setdefault("cal", {}).setdefault(lg, dict(CAL0)))
             seen[g["id"]] = g["t"].isoformat()
         new = 0
         for g in games:
@@ -317,7 +453,8 @@ def run(a, now=None):
                     and (lg, g["id"]) not in by_id:
                 row = {"id": g["id"], "lg": lg, "start": g["t"].isoformat(), "logged": now.isoformat(),
                        "home": g["hn"], "away": g["an"],
-                       "p": {k: round(v, 4) for k, v in predict(rt, lg, g).items()}, "mkt": g["mkt"]}
+                       "p": {k: round(v, 4) for k, v in predict(rt, lg, g).items()}, "mkt": g["mkt"],
+                       "mt": predict_mt(st, lg, g), "ml": g["ml"], "tot": g["mt"]}
                 preds.append(row)
                 by_id[(lg, g["id"])] = row
                 new += 1
