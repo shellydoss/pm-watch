@@ -1,0 +1,192 @@
+"""pm_watch.py -- repeat the taker scan every few minutes and push a phone alert when a BET appears.
+Alerts go through ntfy.sh (free): install the 'ntfy' app, subscribe to your private topic name.
+  python3 pm_watch.py --odds-key KEY --ntfy my-secret-topic-123
+  python3 pm_watch.py --odds-key KEY --ntfy my-secret-topic-123 --ntfy-test      (sends one test alert)
+"""
+import argparse, contextlib, io, json, os, sys, time, urllib.parse, urllib.request
+from datetime import datetime, timezone, timedelta
+import polymarket_scanner as P
+
+SPORTS = ("basketball_nba,americanfootball_nfl,icehockey_nhl,baseball_mlb,basketball_ncaab,americanfootball_ncaaf,"
+          "soccer_epl,soccer_spain_la_liga,soccer_italy_serie_a,soccer_germany_bundesliga,soccer_france_ligue_one,"
+          "soccer_usa_mls,soccer_uefa_champs_league,mma_mixed_martial_arts,basketball_wnba,basketball_euroleague")
+TAGS = "nba,nfl,nhl,mlb,mls,soccer,ufc,mma,games"
+BOOKS = "pinnacle,draftkings,fanduel,betmgm,caesars"
+
+
+def fmt(d):
+    return d.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def ntfy(topic, title, body, priority="default"):
+    req = urllib.request.Request("https://ntfy.sh/" + topic, data=body.encode("utf-8"),
+                                 headers={"Title": title.encode("ascii", "replace").decode(), "Priority": priority,
+                                          "Tags": "chart_with_upwards_trend", "User-Agent": P.UA})
+    urllib.request.urlopen(req, timeout=15).read()
+
+
+def active_sports(key, wanted, hours):
+    """Free endpoints (/sports, /events): keep only leagues in season that have a game in the window."""
+    try:
+        live = {s["key"] for s in P.http_json(f"{P.ODDS}/sports/?apiKey={key}") if s.get("active")}
+    except Exception as e:
+        print("  /sports failed:", str(e)[:100])
+        return wanted
+    now, out = datetime.now(timezone.utc), []
+    for sk in wanted:
+        if sk not in live:
+            continue
+        q = urllib.parse.urlencode({"apiKey": key, "commenceTimeFrom": fmt(now), "commenceTimeTo": fmt(now + timedelta(hours=hours))})
+        try:
+            ev = P.http_json(f"{P.ODDS}/sports/{sk}/events?{q}")
+        except Exception:
+            ev = [1]
+        if ev:
+            out.append(sk)
+    return out
+
+
+def _enc(refs):
+    out = []
+    for r in refs:
+        d = dict(r)
+        d["start"] = r["start"].isoformat() if r.get("start") else None
+        out.append(d)
+    return out
+
+
+def _dec(refs):
+    out = []
+    for r in refs:
+        d = dict(r)
+        d["start"] = P.parse_time(r.get("start"))
+        out.append(d)
+    return out
+
+
+def credits():
+    v = P.HDR.get("x-requests-remaining")
+    try:
+        return float(v)
+    except Exception:
+        return None
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--odds-key", required=True)
+    ap.add_argument("--ntfy", help="your private ntfy topic name")
+    ap.add_argument("--ntfy-test", action="store_true")
+    ap.add_argument("--once", action="store_true", help="scan once and exit")
+    ap.add_argument("--state", help="JSON file that remembers sportsbook prices and sent alerts between runs (for cloud/cron use)")
+    ap.add_argument("--interval", type=float, default=5, help="minutes between Polymarket scans (free)")
+    ap.add_argument("--ref-minutes", type=float, default=30, help="minutes between sportsbook refreshes (costs credits)")
+    ap.add_argument("--min-credits", type=float, default=40, help="stop refreshing sportsbook odds below this")
+    ap.add_argument("--heartbeat-hours", type=float, default=4)
+    ap.add_argument("--sports", default=SPORTS); ap.add_argument("--tags", default=TAGS); ap.add_argument("--books", default=BOOKS)
+    ap.add_argument("--pages", type=int, default=3); ap.add_argument("--max-hours", type=float, default=48)
+    ap.add_argument("--min-liq", type=float, default=5000); ap.add_argument("--max-spread", type=float, default=0.05)
+    ap.add_argument("--hurdle", type=float, default=0.015); ap.add_argument("--z", type=float, default=1.0)
+    a = ap.parse_args(argv)
+    a.rate, a.kelly, a.live = P.SPORTS_TAKER_RATE, 0.25, False
+    wanted, tags = [s for s in a.sports.split(",") if s], [t for t in a.tags.split(",") if t]
+
+    def alert(title, body, prio="default"):
+        print(f"  ALERT: {title} | {body.replace(chr(10), ' | ')}")
+        if a.ntfy:
+            try:
+                ntfy(a.ntfy, title, body, prio)
+            except Exception as e:
+                print("  (ntfy send failed:", str(e)[:80] + ")")
+
+    if a.ntfy_test:
+        alert("PM watch test", "If you can read this on your phone, alerts work.")
+        return
+
+    st = {}
+    if a.state and os.path.exists(a.state):
+        try:
+            st = json.load(open(a.state))
+        except Exception:
+            st = {}
+    refs, refs_t = _dec(st.get("refs", [])), st.get("refs_t", 0.0)
+    last_alert = {k: tuple(v) for k, v in st.get("last_alert", {}).items()}
+    fails, scans, last_hb = st.get("fails", 0), st.get("scans", 0), st.get("last_hb", time.time())
+    warned_low = st.get("warned_low", False)
+    if "credits" in st:
+        P.HDR["x-requests-remaining"] = str(st["credits"])
+
+    def save():
+        if not a.state:
+            return
+        keep = {k: v for k, v in last_alert.items() if time.time() - v[0] < 86400}
+        json.dump({"refs": _enc(refs), "refs_t": refs_t, "last_alert": keep, "fails": fails, "scans": scans,
+                   "last_hb": last_hb, "warned_low": warned_low, "credits": credits()}, open(a.state, "w"))
+    print(f"Watching every {a.interval:g} min. Sportsbook refresh every {a.ref_minutes:g} min. Ctrl-C to stop.")
+
+    def refresh():
+        nonlocal refs, refs_t, warned_low
+        c = credits()
+        if c is not None and c < a.min_credits:
+            if not warned_low:
+                warned_low = True
+                alert("PM watch: credits low", f"Odds API credits left: {c:g}. Sportsbook refresh paused.", "high")
+            return False
+        sp = active_sports(a.odds_key, wanted, a.max_hours)
+        print(f"  refreshing sportsbook odds for {len(sp)} leagues in season with games (~{3 * len(sp)} credits)")
+        refs = P.fetch_reference(a.odds_key, sp, a.books) if sp else []
+        refs_t = time.time()
+        return True
+
+    while True:
+        t0 = time.time()
+        try:
+            now = datetime.now(timezone.utc)
+            with contextlib.redirect_stdout(io.StringIO()):
+                events = P.fetch_window(tags, a.pages, a.max_hours + 6)
+            if time.time() - refs_t > a.ref_minutes * 60:
+                refresh()
+            stale = (time.time() - refs_t) > 3 * a.ref_minutes * 60 + 600
+            rows = [] if (stale or not refs) else P.taker_report(a, events, refs, now, quiet=True)
+            bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
+            if bets and time.time() - refs_t > 600 and refresh():   # re-check against fresh sportsbook prices first
+                rows = P.taker_report(a, events, refs, now, quiet=True)
+                bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
+            for r in bets:
+                k, prev = r["token"], last_alert.get(r["token"])
+                if prev and time.time() - prev[0] < 3600 and r["safe"] - prev[1] < 0.01:
+                    continue
+                last_alert[k] = (time.time(), r["safe"])
+                d = r.get("depth_usd", 0)
+                alert(f"PM BET: {r['label']}",
+                      f"{r['event']}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
+                      f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
+            scans += 1
+            fails = 0
+            c = credits()
+            print(f"{datetime.now().strftime('%H:%M')} scan: {len(events)} events, {len(refs)} ref games, "
+                  f"{len(rows)} leans/bets, {len(bets)} BET, credits left {'?' if c is None else int(c)}")
+        except KeyboardInterrupt:
+            save()
+            print("stopped")
+            return
+        except Exception as e:
+            fails += 1
+            print(f"{datetime.now().strftime('%H:%M')} scan failed ({fails}): {type(e).__name__}: {str(e)[:120]}")
+            if fails == 5:
+                alert("PM watch failing", f"{type(e).__name__}: {str(e)[:100]}", "high")
+        if a.heartbeat_hours and time.time() - last_hb > a.heartbeat_hours * 3600:
+            last_hb = time.time()
+            alert("PM watch alive", f"{scans} scans, no action needed.", "min")
+        save()
+        if a.once:
+            return
+        try:
+            time.sleep(max(5, a.interval * 60 - (time.time() - t0)))
+        except KeyboardInterrupt:
+            print("stopped")
+            return
+
+
+if __name__ == "__main__":
+    main()

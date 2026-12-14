@@ -1,0 +1,24 @@
+name: pm-scan
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+concurrency:
+  group: pm-scan
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with:
+          path: state.json
+          key: pmstate-${{ github.run_id }}
+          restore-keys: pmstate-
+      - name: Scan
+        env:
+          ODDS_KEY: ${{ secrets.ODDS_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --ref-minutes 120
