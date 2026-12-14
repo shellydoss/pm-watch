@@ -31,6 +31,37 @@ def telegram(token, chat, text):
     urllib.request.urlopen(req, timeout=15).read()
 
 
+def census(events):
+    """Free, Polymarket-only: what market types exist and how deep they are."""
+    out = {}
+    for ev in events:
+        sub = " - " in (ev.get("title") or "")
+        for m in ev.get("markets", []):
+            t = (m.get("sportsMarketType") or "other").lower()
+            if sub and t in ("moneyline", "spreads", "totals"):
+                t = "sub:" + t
+            try:
+                liq = float(m.get("liquidityNum") or m.get("liquidity") or 0)
+            except Exception:
+                liq = 0.0
+            d = out.setdefault(t, {"n": 0, "liq": 0.0, "ex": ""})
+            d["n"] += 1
+            d["liq"] += liq
+            if not d["ex"] and t not in ("moneyline", "spreads", "totals"):
+                d["ex"] = (m.get("question") or "")[:70]
+    return out
+
+
+def census_text(c):
+    if not c:
+        return ""
+    rows = sorted(c.items(), key=lambda kv: -kv[1]["n"])
+    lines = ["Polymarket markets (24h peak): type, count, avg liquidity"]
+    for t, d in rows[:12]:
+        lines.append(f"- {t}: {d['n']}, ${d['liq'] / max(d['n'], 1):,.0f}" + (f"  e.g. {d['ex']}" if d["ex"] else ""))
+    return "\n".join(lines)
+
+
 def summarize(hist, hours=24):
     cut = time.time() - hours * 3600
     h = [x for x in hist if x["t"] >= cut]
@@ -148,9 +179,9 @@ def main(argv=None):
     last_alert = {k: tuple(v) for k, v in st.get("last_alert", {}).items()}
     fails, scans, last_hb = st.get("fails", 0), st.get("scans", 0), st.get("last_hb", time.time())
     warned_low = st.get("warned_low", False)
-    hist, last_sum = st.get("hist", []), st.get("last_sum", 0)
+    hist, last_sum, cen = st.get("hist", []), st.get("last_sum", 0), st.get("cen", {})
     if a.summary_now:
-        alert("PM daily summary", summarize(hist), "default")
+        alert("PM daily summary", summarize(hist) + "\n\n" + census_text(cen), "default")
         return
     if "credits" in st:
         P.HDR["x-requests-remaining"] = str(st["credits"])
@@ -161,7 +192,7 @@ def main(argv=None):
         keep = {k: v for k, v in last_alert.items() if time.time() - v[0] < 86400}
         json.dump({"refs": _enc(refs), "refs_t": refs_t, "last_alert": keep, "fails": fails, "scans": scans,
                    "last_hb": last_hb, "warned_low": warned_low, "credits": credits(),
-                   "hist": hist[-6000:], "last_sum": last_sum}, open(a.state, "w"))
+                   "hist": hist[-6000:], "last_sum": last_sum, "cen": cen}, open(a.state, "w"))
     print(f"Watching every {a.interval:g} min. Sportsbook refresh every {a.ref_minutes:g} min. Ctrl-C to stop.")
 
     def refresh():
@@ -206,6 +237,9 @@ def main(argv=None):
                       f"{r['event']}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
                       f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
             scans += 1
+            for t, d in census(events).items():
+                if d["n"] >= cen.get(t, {}).get("n", 0):
+                    cen[t] = d
             if refs and not stale:
                 top = max(rows, key=lambda r: r["edge"]) if rows else None
                 hist.append({"t": int(time.time()), "pos": len(rows), "bet": len(bets),
@@ -213,7 +247,8 @@ def main(argv=None):
                              "l": top["label"] if top else ""})
             if datetime.now(timezone.utc).hour == 14 and time.time() - last_sum > 20 * 3600 and hist:
                 last_sum = time.time()
-                alert("PM daily summary", summarize(hist), "default")
+                alert("PM daily summary", summarize(hist) + "\n\n" + census_text(cen), "default")
+                cen = {}
             fails = 0
             c = credits()
             print(f"{datetime.now().strftime('%H:%M')} scan: {len(events)} events, {len(refs)} ref games, "
