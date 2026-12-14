@@ -31,6 +31,24 @@ def telegram(token, chat, text):
     urllib.request.urlopen(req, timeout=15).read()
 
 
+def summarize(hist, hours=24):
+    cut = time.time() - hours * 3600
+    h = [x for x in hist if x["t"] >= cut]
+    if not h:
+        return "No scans with sportsbook data in the last %d hours (no games, or credits paused)." % hours
+    n = len(h)
+    cnt = lambda pts: sum(1 for x in h if x["e"] >= pts / 100)
+    best = max(h, key=lambda x: x["e"])
+    pos = cnt(0.5)
+    lines = [f"Last {hours}h: {n} scans with sportsbook data.",
+             f"Positive taker edge (0.5+ pts): {pos} scans ({100 * pos // n}%).",
+             f"Edge 1+ pts: {cnt(1)}   2+ pts: {cnt(2)}   3+ pts: {cnt(3)}",
+             f"BET-level (edge beats model error): {sum(1 for x in h if x['bet'])} scans."]
+    if best["e"] > 0:
+        lines.append(f"Best edge seen: {best['e'] * 100:+.1f} pts ({best['l']}), safe {best['s'] * 100:+.1f}.")
+    return "\n".join(lines)
+
+
 def active_sports(key, wanted, hours):
     """Free endpoints (/sports, /events): keep only leagues in season that have a game in the window."""
     try:
@@ -86,6 +104,7 @@ def main(argv=None):
     ap.add_argument("--tg-token", default="", help="Telegram bot token (optional second alert channel)")
     ap.add_argument("--tg-chat", default="", help="Telegram chat id")
     ap.add_argument("--once", action="store_true", help="scan once and exit")
+    ap.add_argument("--summary-now", action="store_true", help="send the 24h edge summary now and exit")
     ap.add_argument("--state", help="JSON file that remembers sportsbook prices and sent alerts between runs (for cloud/cron use)")
     ap.add_argument("--interval", type=float, default=5, help="minutes between Polymarket scans (free)")
     ap.add_argument("--ref-minutes", type=float, default=30, help="minutes between sportsbook refreshes (costs credits)")
@@ -129,6 +148,10 @@ def main(argv=None):
     last_alert = {k: tuple(v) for k, v in st.get("last_alert", {}).items()}
     fails, scans, last_hb = st.get("fails", 0), st.get("scans", 0), st.get("last_hb", time.time())
     warned_low = st.get("warned_low", False)
+    hist, last_sum = st.get("hist", []), st.get("last_sum", 0)
+    if a.summary_now:
+        alert("PM daily summary", summarize(hist), "default")
+        return
     if "credits" in st:
         P.HDR["x-requests-remaining"] = str(st["credits"])
 
@@ -137,7 +160,8 @@ def main(argv=None):
             return
         keep = {k: v for k, v in last_alert.items() if time.time() - v[0] < 86400}
         json.dump({"refs": _enc(refs), "refs_t": refs_t, "last_alert": keep, "fails": fails, "scans": scans,
-                   "last_hb": last_hb, "warned_low": warned_low, "credits": credits()}, open(a.state, "w"))
+                   "last_hb": last_hb, "warned_low": warned_low, "credits": credits(),
+                   "hist": hist[-6000:], "last_sum": last_sum}, open(a.state, "w"))
     print(f"Watching every {a.interval:g} min. Sportsbook refresh every {a.ref_minutes:g} min. Ctrl-C to stop.")
 
     def refresh():
@@ -182,6 +206,14 @@ def main(argv=None):
                       f"{r['event']}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
                       f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
             scans += 1
+            if refs and not stale:
+                top = max(rows, key=lambda r: r["edge"]) if rows else None
+                hist.append({"t": int(time.time()), "pos": len(rows), "bet": len(bets),
+                             "e": round(top["edge"], 4) if top else 0, "s": round(top["safe"], 4) if top else -1,
+                             "l": top["label"] if top else ""})
+            if datetime.now(timezone.utc).hour == 14 and time.time() - last_sum > 20 * 3600 and hist:
+                last_sum = time.time()
+                alert("PM daily summary", summarize(hist), "default")
             fails = 0
             c = credits()
             print(f"{datetime.now().strftime('%H:%M')} scan: {len(events)} events, {len(refs)} ref games, "
