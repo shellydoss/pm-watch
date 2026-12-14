@@ -35,7 +35,7 @@ jobs:
           END=$(( $(date +%s) + ${LOOP_SECONDS:-3000} ))
           if [ "${{ github.event.inputs.test }}" = "true" ]; then END=$(( $(date +%s) + 1 )); fi
           while true; do
-            python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --tg-token "$TG_TOKEN" --tg-chat "$TG_CHAT" --autolog data/auto_log.json --ref-minutes 240 --max-hours 24 --sports basketball_nba,americanfootball_nfl,icehockey_nhl || true
+            python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --tg-token "$TG_TOKEN" --tg-chat "$TG_CHAT" --autolog data/auto_log.json --unit-dollars 5 --ref-minutes 240 --max-hours 24 --sports basketball_nba,americanfootball_nfl,icehockey_nhl || true
             python3 track_bets.py --file data/my_bets.json --auto data/auto_log.json --cappers data/capper_picks.json || true
             git add -A data
             if ! git diff --cached --quiet; then
