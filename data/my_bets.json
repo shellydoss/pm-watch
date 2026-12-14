@@ -46,5 +46,33 @@
   "token": "90018109827952746401659330247535719760692040518739591146131066859169548155878",
   "slug": "nba-nyk-hou-2026-12-14-total-212pt5",
   "start": "2026-12-15T01:30:00+00:00"
+ },
+ {
+  "id": "howard-ml",
+  "label": "Howard ML",
+  "event": "Howard",
+  "mtype": "ml",
+  "team": "Howard",
+  "line": null,
+  "ou": "",
+  "entry_ask": 0.5,
+  "entry_t": "2026-12-14T20:24:00+00:00",
+  "stake": null,
+  "source": "X CBB guy",
+  "price_assumed": true
+ },
+ {
+  "id": "jaguars-6",
+  "label": "Jaguars -6.5 (capper -6)",
+  "event": "Jaguars",
+  "mtype": "spread",
+  "team": "Jaguars",
+  "line": -6.0,
+  "ou": "",
+  "entry_ask": 0.48,
+  "entry_t": "2026-12-14T20:24:00+00:00",
+  "stake": null,
+  "source": "X CBB guy",
+  "price_assumed": true
  }
 ]
