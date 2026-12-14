@@ -183,40 +183,50 @@ def predict(rt, lg, ev):
 
 ALPHA = {"nfl": 0.2, "ncaaf": 0.2, "mlb": 0.05, "nhl": 0.08, "epl": 0.1, "laliga": 0.1, "seriea": 0.1,
          "bundes": 0.1, "ligue1": 0.1, "mls": 0.1, "ucl": 0.1}
-CAL0 = {"n": 0, "sx": 0.0, "sy": 0.0, "sxx": 0.0, "sxy": 0.0, "syy": 0.0, "tn": 0, "te": 0.0, "te2": 0.0, "lgp": None}
+CAL0 = {"n": 0, "sx": 0.0, "sy": 0.0, "sxx": 0.0, "sxy": 0.0, "syy": 0.0, "lgp": None,
+        "tn": 0, "tsx": 0.0, "tsy": 0.0, "tsxx": 0.0, "tsxy": 0.0, "tsyy": 0.0}
 MIN_CAL = 80
 THR_SD = 0.25   # a spread/total "bet" = model differs from the line by at least this many residual sds
 
 
-def fit(c):
-    n = c["n"]
-    vx = n * c["sxx"] - c["sx"] ** 2
+def lin(n, sx, sy, sxx, sxy, syy):
+    vx = n * sxx - sx ** 2
     if n < MIN_CAL or vx <= 0:
         return None
-    b = (n * c["sxy"] - c["sx"] * c["sy"]) / vx
-    a = (c["sy"] - b * c["sx"]) / n
-    sse = c["syy"] - 2 * a * c["sy"] - 2 * b * c["sxy"] + n * a * a + 2 * a * b * c["sx"] + b * b * c["sxx"]
+    b = (n * sxy - sx * sy) / vx
+    a = (sy - b * sx) / n
+    sse = syy - 2 * a * sy - 2 * b * sxy + n * a * a + 2 * a * b * sx + b * b * sxx
     return a, b, math.sqrt(max(sse, 1e-9) / n)
+
+
+def fit(c):
+    return lin(c["n"], c["sx"], c["sy"], c["sxx"], c["sxy"], c["syy"])
+
+
+def fit_t(c):
+    return lin(c["tn"], c["tsx"], c["tsy"], c["tsxx"], c["tsxy"], c["tsyy"])
+
+
+def tot_dev(c, th, ta):
+    lgp = c["lgp"]
+    return (th.get("pf", lgp) - lgp) + (ta.get("pa", lgp) - lgp) + (ta.get("pf", lgp) - lgp) + (th.get("pa", lgp) - lgp)
 
 
 def predict_mt(st, lg, ev):
     c = st.get("cal", {}).get(lg)
-    if not c or c.get("lgp") is None or c["tn"] < MIN_CAL:
+    if not c or c.get("lgp") is None:
         return None
-    f = fit(c)
-    if not f:
+    f, ft = fit(c), fit_t(c)
+    if not f or not ft:
         return None
     a, b, sdm = f
+    ta_, tb, sdt = ft
     r = st["rt"].get(lg, {})
     th, ta = r.get(ev["h"], {}), r.get(ev["a"], {})
     x = th.get("r", 1500.0) + ha_of(lg, ev) - ta.get("r", 1500.0)
-    lgp = c["lgp"]
-    ph = th.get("pf", lgp) + ta.get("pa", lgp) - lgp
-    pa_ = ta.get("pf", lgp) + th.get("pa", lgp) - lgp
-    mean_e = c["te"] / c["tn"]
-    sdt = math.sqrt(max(c["te2"] / c["tn"] - mean_e ** 2, 1e-9))
-    return {"m": round(a + b * x, 2), "t": round(ph + pa_ - mean_e, 2), "sdm": round(sdm, 2), "sdt": round(sdt, 2),
-            "t0": round(2 * lgp, 2)}
+    # total = league average + a *fitted fraction* of the teams' scoring tendencies (shrinks noisy estimates)
+    return {"m": round(a + b * x, 2), "t": round(2 * c["lgp"] + ta_ + tb * tot_dev(c, th, ta), 2),
+            "sdm": round(sdm, 2), "sdt": round(sdt, 2), "t0": round(2 * c["lgp"], 2)}
 
 
 def regress(team, t):
@@ -245,11 +255,9 @@ def update(rt, lg, ev, cal=None):
         x, y, tot = th["r"] + ha - ta["r"], d, ev["sh"] + ev["sa"]
         lgp = cal.get("lgp")
         if lgp is not None:
-            pe = th.get("pf", lgp) + ta.get("pa", lgp) - lgp + ta.get("pf", lgp) + th.get("pa", lgp) - lgp
-            e = tot - pe
-            cal["tn"] += 1
-            cal["te"] += e
-            cal["te2"] += e * e
+            dv, yy = tot_dev(cal, th, ta), tot - 2 * lgp
+            for k, v in (("tn", 1), ("tsx", dv), ("tsy", yy), ("tsxx", dv * dv), ("tsxy", dv * yy), ("tsyy", yy * yy)):
+                cal[k] += v
         for k, v in (("n", 1), ("sx", x), ("sy", y), ("sxx", x * x), ("sxy", x * y), ("syy", y * y)):
             cal[k] += v
         al = ALPHA.get(lg, 0.08)

@@ -40,7 +40,8 @@ jobs:
           python3 track_bets.py --file data/my_bets.json --auto data/auto_log.json || true
           git add -A data
           if ! git diff --cached --quiet; then
-            git -c user.name="pm-track" -c user.email="noreply@github.com" commit -qm "bet tracker update"
+            git config user.name "pm-track" && git config user.email "noreply@github.com"
+            git commit -qm "bet tracker update"
             for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 3; done
           fi
       - name: Test alert
