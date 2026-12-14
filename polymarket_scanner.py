@@ -247,12 +247,12 @@ def _avg(dicts):
     return {k: sum(d[k] for d in dicts if k in d) / sum(1 for d in dicts if k in d) for k in keys}
 
 
-def fetch_reference(api_key, sport_keys, books=""):
+def fetch_reference(api_key, sport_keys, book_filter=""):
     refs = []
     for sk in sport_keys:
         pr = {"apiKey": api_key, "markets": "h2h,spreads,totals", "oddsFormat": "decimal"}
-        if books:
-            pr["bookmakers"] = books      # up to 10 books bill as one region
+        if book_filter:
+            pr["bookmakers"] = book_filter      # up to 10 books bill as one region
         else:
             pr["regions"] = "us,eu"
         qs = urllib.parse.urlencode(pr)
