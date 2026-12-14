@@ -1,5 +1,50 @@
 [
- {"id":"rockets-ml","label":"Rockets ML","event":"Knicks vs. Rockets","mtype":"ml","team":"Rockets","line":null,"ou":"","entry_ask":0.580,"entry_t":"2026-12-14T19:13:00+00:00","fair_at_entry":0.616,"stake":null},
- {"id":"rockets-spread","label":"Rockets -4.5","event":"Knicks vs. Rockets","mtype":"spread","team":"Rockets","line":-4.5,"ou":"","entry_ask":0.450,"entry_t":"2026-12-14T19:13:00+00:00","fair_at_entry":0.487,"stake":null},
- {"id":"over-212.5","label":"Over 212.5","event":"Knicks vs. Rockets","mtype":"total","team":"","line":212.5,"ou":"over","entry_ask":0.510,"entry_t":"2026-12-14T19:13:00+00:00","fair_at_entry":0.539,"stake":null}
+ {
+  "id": "rockets-ml",
+  "label": "Rockets ML",
+  "event": "Knicks vs. Rockets",
+  "mtype": "ml",
+  "team": "Rockets",
+  "line": null,
+  "ou": "",
+  "entry_ask": 0.58,
+  "entry_t": "2026-12-14T19:13:00+00:00",
+  "fair_at_entry": 0.616,
+  "stake": null,
+  "token": "25561307116557359292973941700731813882739009715049229214433055091055987939930",
+  "slug": "nba-nyk-hou-2026-12-14",
+  "start": "2026-12-15T01:30:00+00:00"
+ },
+ {
+  "id": "rockets-spread",
+  "label": "Rockets -4.5",
+  "event": "Knicks vs. Rockets",
+  "mtype": "spread",
+  "team": "Rockets",
+  "line": -4.5,
+  "ou": "",
+  "entry_ask": 0.45,
+  "entry_t": "2026-12-14T19:13:00+00:00",
+  "fair_at_entry": 0.487,
+  "stake": null,
+  "token": "49302183639551844797615271930363434646698802846102073809165737548576476125397",
+  "slug": "nba-nyk-hou-2026-12-14-spread-home-4pt5",
+  "start": "2026-12-15T01:30:00+00:00"
+ },
+ {
+  "id": "over-212.5",
+  "label": "Over 212.5",
+  "event": "Knicks vs. Rockets",
+  "mtype": "total",
+  "team": "",
+  "line": 212.5,
+  "ou": "over",
+  "entry_ask": 0.51,
+  "entry_t": "2026-12-14T19:13:00+00:00",
+  "fair_at_entry": 0.539,
+  "stake": null,
+  "token": "90018109827952746401659330247535719760692040518739591146131066859169548155878",
+  "slug": "nba-nyk-hou-2026-12-14-total-212pt5",
+  "start": "2026-12-15T01:30:00+00:00"
+ }
 ]
