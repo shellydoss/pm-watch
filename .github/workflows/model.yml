@@ -1,0 +1,37 @@
+name: Elo model log
+on:
+  schedule:
+    - cron: "17 */3 * * *"
+  workflow_dispatch:
+    inputs:
+      report:
+        description: "Send scorecard now"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: pm-model
+  cancel-in-progress: false
+jobs:
+  model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run model
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
+        run: |
+          if [ "${{ github.event.inputs.report }}" = "true" ]; then F="--report-now"; else F=""; fi
+          python3 model_log.py --data data --budget 900 $F
+      - name: Save data
+        run: |
+          git add data
+          if ! git diff --cached --quiet; then
+            git -c user.name="pm-model" -c user.email="noreply@github.com" commit -qm "model data $(date -u +%FT%TZ)"
+            git pull -q --rebase origin main || true
+            git push -q origin HEAD:main
+          fi
