@@ -73,6 +73,14 @@ def size_units(r):
     return u, note
 
 
+def held_events(path):
+    """Events where you hold an unsettled bet (from data/my_bets.json)."""
+    try:
+        return [b["event"] for b in json.load(open(path)) if b.get("payout") is None] if path else []
+    except Exception:
+        return []
+
+
 def auto_text(path):
     try:
         import track_bets as T
@@ -196,6 +204,7 @@ def main(argv=None):
     ap.add_argument("--sports", default=SPORTS); ap.add_argument("--tags", default=TAGS); ap.add_argument("--books", default=BOOKS)
     ap.add_argument("--pages", type=int, default=3); ap.add_argument("--max-hours", type=float, default=48)
     ap.add_argument("--min-liq", type=float, default=5000); ap.add_argument("--max-spread", type=float, default=0.05)
+    ap.add_argument("--held", default="", help="my_bets.json: events you already hold get 0u")
     ap.add_argument("--unit-dollars", type=float, default=0.0, help="dollars per 1u, shown in alerts")
     ap.add_argument("--autolog", default="", help="JSON file that records every BET/LEAN for CLV tracking")
     ap.add_argument("--hurdle", type=float, default=0.015); ap.add_argument("--z", type=float, default=1.0)
@@ -231,6 +240,7 @@ def main(argv=None):
             st = {}
     refs, refs_t = _dec(st.get("refs", [])), st.get("refs_t", 0.0)
     last_alert = {k: tuple(v) for k, v in st.get("last_alert", {}).items()}
+    ev_sized = {k: v for k, v in st.get("ev_sized", {}).items() if time.time() - v < 12 * 3600}
     fails, scans, last_hb = st.get("fails", 0), st.get("scans", 0), st.get("last_hb", time.time())
     warned_low = st.get("warned_low", False)
     hist, last_sum, cen = st.get("hist", []), st.get("last_sum", 0), st.get("cen", {})
@@ -246,7 +256,7 @@ def main(argv=None):
         keep = {k: v for k, v in last_alert.items() if time.time() - v[0] < 86400}
         json.dump({"refs": _enc(refs), "refs_t": refs_t, "last_alert": keep, "fails": fails, "scans": scans,
                    "last_hb": last_hb, "warned_low": warned_low, "credits": credits(),
-                   "hist": hist[-6000:], "last_sum": last_sum, "cen": cen}, open(a.state, "w"))
+                   "hist": hist[-6000:], "last_sum": last_sum, "cen": cen, "ev_sized": ev_sized}, open(a.state, "w"))
     print(f"Watching every {a.interval:g} min. Sportsbook refresh every {a.ref_minutes:g} min. Ctrl-C to stop.")
 
     def refresh():
@@ -290,9 +300,11 @@ def main(argv=None):
                 last_alert[k] = (time.time(), r["safe"])
                 d = r.get("depth_usd", 0)
                 u, unote = size_units(r)
-                if r["event"] in sized:
-                    u, unote = 0, " (same game as an earlier BET: count them as one position)"
+                held = [h for h in held_events(a.held) if h and h.lower() in r["event"].lower()]
+                if r["event"] in sized or r["event"] in ev_sized or held:
+                    u, unote = 0, " (same game as an earlier BET or a bet you already hold: count it as one position)"
                 sized.add(r["event"])
+                ev_sized.setdefault(r["event"], time.time())
                 tt = f"{u:g}u" + (f" / ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "")
                 usz = f"{u:g}u" + (f" = ${u * a.unit_dollars:,.2f}" if a.unit_dollars and u else "") + unote
                 alert(f"PM BET {tt}: {r['label']}" if u else f"PM BET: {r['label']}",
