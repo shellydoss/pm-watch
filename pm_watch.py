@@ -293,8 +293,9 @@ def main(argv=None):
                 if r["event"] in sized:
                     u, unote = 0, " (same game as an earlier BET: count them as one position)"
                 sized.add(r["event"])
+                tt = f"{u:g}u" + (f" / ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "")
                 usz = f"{u:g}u" + (f" = ${u * a.unit_dollars:,.2f}" if a.unit_dollars and u else "") + unote
-                alert(f"PM BET {usz.split(' ')[0] if u else ''}: {r['label']}".replace("PM BET :", "PM BET:"),
+                alert(f"PM BET {tt}: {r['label']}" if u else f"PM BET: {r['label']}",
                       f"{r['event']}\nSuggested size: {usz}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
                       f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
             scans += 1

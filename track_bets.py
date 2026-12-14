@@ -7,6 +7,16 @@ import polymarket_scanner as P
 import polymarket_model as M
 
 RATE = M.SPORTS_TAKER_RATE
+UNIT = float(os.environ.get('PM_UNIT', '5'))      # dollars per 1u
+
+
+def du(d):
+    """'$12.50 (2.5u)' with sign."""
+    return f"{'+' if d >= 0 else '-'}${abs(d):,.2f} ({'+' if d >= 0 else '-'}{abs(d) / UNIT:.2f}u)"
+
+
+def stake_du(x):
+    return f"${x:,.2f} ({x / UNIT:.2f}u)"
 
 
 def load(p):
@@ -59,7 +69,7 @@ def summary(bets):
         allin = M.buy_cost(b["entry_ask"], RATE)
         s = f"- {b['label']}: bought {b['entry_ask']:.3f} (all-in {allin:.3f})"
         if b.get("stake"):
-            s += f", stake ${b['stake']:,.2f}"
+            s += f", stake {stake_du(b['stake'])}"
         if b.get("close_mid") is not None:
             s += f", close {b['close_mid']:.3f} ({100 * (b['close_mid'] - b['entry_ask']):+.1f} pts)"
         if b.get("payout") is not None:
@@ -67,7 +77,7 @@ def summary(bets):
             s += f", {'WON' if b['payout'] else 'LOST'} {100 * pnl / allin:+.0f}% on cost"
             if b.get("stake"):
                 d = b["stake"] * pnl / allin
-                s += f" = {'+' if d >= 0 else '-'}${abs(d):,.2f}"
+                s += f" = {du(d)}"
                 won += max(d, 0)
                 lost += max(-d, 0)
                 nst += 1
@@ -77,7 +87,7 @@ def summary(bets):
         L.append(s)
     if nst or pend:
         net = won - lost
-        L.append(f"TOTAL: won ${won:,.2f}, lost ${lost:,.2f}, net {'+' if net >= 0 else '-'}${abs(net):,.2f} on {nst} settled bets; ${pend:,.2f} still pending")
+        L.append(f"TOTAL: won {stake_du(won)}, lost {stake_du(lost)}, net {du(net)} on {nst} settled bets; {stake_du(pend)} still pending")
     else:
         L.append("TOTAL: add each bet's stake to see dollar totals")
     return "\n".join(L)
@@ -99,7 +109,8 @@ def auto_summary(entries):
         if st:
             cost = sum(e["all_in"] for e in st)
             pnl = sum(e["payout"] - e["all_in"] for e in st)
-            s += f", won {sum(1 for e in st if e['payout'])}/{len(st)}, return {100 * pnl / cost:+.0f}% on cost"
+            flat = sum((e["payout"] - e["all_in"]) / e["all_in"] for e in st)
+            s += f", won {sum(1 for e in st if e['payout'])}/{len(st)}, return {100 * pnl / cost:+.0f}% on cost, flat 1u each: {du(flat * UNIT)}"
         L.append(s)
     return "\n".join(L)
 
@@ -119,7 +130,8 @@ def capper_summary(picks):
             pnl = sum(p["payout"] - M.buy_cost(p["entry_ask"], RATE) for p in st)
             wins = sum(1 for p in st if p["payout"])
             be = 100 * cost / len(st)
-            s += f", won {wins}/{len(st)} ({100 * wins / len(st):.0f}% vs {be:.0f}% break-even), return {100 * pnl / cost:+.0f}% on cost"
+            flat = sum((p["payout"] - M.buy_cost(p["entry_ask"], RATE)) / M.buy_cost(p["entry_ask"], RATE) for p in st)
+            s += f", won {wins}/{len(st)} ({100 * wins / len(st):.0f}% vs {be:.0f}% break-even), return {100 * pnl / cost:+.0f}% on cost, flat 1u each: {du(flat * UNIT)}"
         if clv:
             s += f", avg closing-line move {sum(clv) / len(clv):+.1f} pts"
         L.append(s)

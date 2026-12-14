@@ -7,6 +7,7 @@ import polymarket_model as M
 import model_log as ML
 
 RATE = M.SPORTS_TAKER_RATE
+UNIT = float(os.environ.get('PM_UNIT', '5'))
 
 
 def jl(p, d):
@@ -84,7 +85,9 @@ def line(name, rows):
     be = 100 * sum(x["be"] for x in rows) / n
     ret = 100 * sum(x["r"] for x in rows) / n
     clv = [x["clv"] for x in rows if x["clv"] is not None]
-    s = f"- {name}: {n} settled, won {wins} ({100 * wins / n:.0f}% vs {be:.0f}% break-even), return {ret:+.0f}%"
+    flat = sum(x["r"] for x in rows)
+    fs = f"{'+' if flat >= 0 else '-'}{abs(flat):.2f}u (${flat * UNIT:+,.2f})"
+    s = f"- {name}: {n} settled, won {wins} ({100 * wins / n:.0f}% vs {be:.0f}% break-even), return {ret:+.0f}%, flat 1u each: {fs}"
     if clv:
         s += f", closing-line move {sum(clv) / len(clv):+.1f} pts"
     return s + f" -> {verdict(rows)}"
