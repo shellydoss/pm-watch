@@ -53,19 +53,33 @@ def settled_payout(b):
 
 def summary(bets):
     L = ["Tracked bets"]
-    tot = 0.0
+    won = lost = pend = 0.0
+    nst = 0
     for b in bets:
         allin = M.buy_cost(b["entry_ask"], RATE)
         s = f"- {b['label']}: bought {b['entry_ask']:.3f} (all-in {allin:.3f})"
+        if b.get("stake"):
+            s += f", stake ${b['stake']:,.2f}"
         if b.get("close_mid") is not None:
             s += f", close {b['close_mid']:.3f} ({100 * (b['close_mid'] - b['entry_ask']):+.1f} pts)"
         if b.get("payout") is not None:
             pnl = b["payout"] - allin
             s += f", {'WON' if b['payout'] else 'LOST'} {100 * pnl / allin:+.0f}% on cost"
-            tot += pnl / allin
+            if b.get("stake"):
+                d = b["stake"] * pnl / allin
+                s += f" = {'+' if d >= 0 else '-'}${abs(d):,.2f}"
+                won += max(d, 0)
+                lost += max(-d, 0)
+                nst += 1
         else:
             s += ", pending"
+            pend += b.get("stake") or 0
         L.append(s)
+    if nst or pend:
+        net = won - lost
+        L.append(f"TOTAL: won ${won:,.2f}, lost ${lost:,.2f}, net {'+' if net >= 0 else '-'}${abs(net):,.2f} on {nst} settled bets; ${pend:,.2f} still pending")
+    else:
+        L.append("TOTAL: add each bet's stake to see dollar totals")
     return "\n".join(L)
 
 
