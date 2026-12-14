@@ -94,6 +94,9 @@
   "fair_at_entry": 0.4632,
   "stake": 5,
   "source": "BET alert",
-  "price_assumed": true
+  "price_assumed": true,
+  "token": "13433883349947443576121220645433168946701272418697843838778575132962049589822",
+  "slug": "nba-min-uta-2026-12-14-total-224pt5",
+  "start": "2026-12-15T02:00:00+00:00"
  }
 ]
