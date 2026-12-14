@@ -88,6 +88,8 @@ def main(argv=None):
     ap.add_argument("--min-liq", type=float, default=5000); ap.add_argument("--max-spread", type=float, default=0.05)
     ap.add_argument("--hurdle", type=float, default=0.015); ap.add_argument("--z", type=float, default=1.0)
     a = ap.parse_args(argv)
+    if a.ntfy:
+        a.ntfy = a.ntfy.strip()
     a.rate, a.kelly, a.live = P.SPORTS_TAKER_RATE, 0.25, False
     wanted, tags = [s for s in a.sports.split(",") if s], [t for t in a.tags.split(",") if t]
 

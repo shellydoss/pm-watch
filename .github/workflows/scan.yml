@@ -2,7 +2,12 @@ name: pm-scan
 on:
   schedule:
     - cron: "*/10 * * * *"
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Send a test alert and show a fingerprint of the NTFY_TOPIC secret"
+        type: boolean
+        default: false
 concurrency:
   group: pm-scan
   cancel-in-progress: false
@@ -22,3 +27,12 @@ jobs:
           ODDS_KEY: ${{ secrets.ODDS_KEY }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: python3 pm_watch.py --once --state state.json --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --ref-minutes 240 --max-hours 24 --sports basketball_nba,americanfootball_nfl,icehockey_nhl
+      - name: Test alert
+        if: ${{ github.event.inputs.test == 'true' }}
+        env:
+          ODDS_KEY: ${{ secrets.ODDS_KEY }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          printf 'topic length: %s\n' "${#NTFY_TOPIC}"
+          printf 'topic sha256 prefix: %s\n' "$(printf %s "$NTFY_TOPIC" | sha256sum | cut -c1-10)"
+          python3 pm_watch.py --odds-key "$ODDS_KEY" --ntfy "$NTFY_TOPIC" --ntfy-test
