@@ -11,5 +11,18 @@
   "entry_ask": null,
   "their_odds": -101,
   "posted": "2026-12-14T19:45:00+00:00"
+ },
+ {
+  "id": "2026-12-14-jaguars-m6",
+  "capper": "X CBB guy",
+  "label": "Jaguars -6",
+  "event": "Jaguars",
+  "mtype": "spread",
+  "team": "Jaguars",
+  "line": -6.0,
+  "ou": "",
+  "entry_ask": null,
+  "their_odds": -110,
+  "posted": "2026-12-14T19:46:00+00:00"
  }
 ]
