@@ -21,8 +21,11 @@ def find_token(b, events):
             continue
         if b["mtype"] == "ml" and b["team"].lower() not in (q.team or q.side or "").lower():
             continue
-        if b["mtype"] == "spread" and (b["team"].lower() not in (q.team or "").lower() or abs((q.line or 0) - b["line"]) > 1e-6):
-            continue
+        if b["mtype"] == "spread":
+            # Polymarket only lists half-point spreads: a whole-number pick is priced at the next-harder half point (conservative)
+            tgt = b["line"] - 0.5 if float(b["line"]).is_integer() else b["line"]
+            if b["team"].lower() not in (q.team or "").lower() or abs((q.line or 0) - tgt) > 1e-6:
+                continue
         if b["mtype"] == "total" and (q.ou != b["ou"] or abs((q.line or 0) - b["line"]) > 1e-6):
             continue
         return q

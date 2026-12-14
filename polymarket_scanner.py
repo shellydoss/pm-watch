@@ -143,7 +143,7 @@ def fetch_window(tags, pages, hours, size=50):
         n0 = len(out)
         for i in range(pages):
             q = urllib.parse.urlencode({"active": "true", "closed": "false", "tag_slug": tag, "limit": size,
-                                        "offset": i * size, "end_date_min": fm(now),
+                                        "offset": i * size, "end_date_min": fm(now - timedelta(hours=20)),
                                         "end_date_max": fm(now + timedelta(hours=hours))})
             try:
                 b = http_json(f"{GAMMA}/events?{q}")
