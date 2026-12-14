@@ -37,7 +37,7 @@ jobs:
           TG_TOKEN: ${{ secrets.TG_TOKEN }}
           TG_CHAT: ${{ secrets.TG_CHAT }}
         run: |
-          python3 track_bets.py --file data/my_bets.json --auto data/auto_log.json || true
+          python3 track_bets.py --file data/my_bets.json --auto data/auto_log.json --cappers data/capper_picks.json || true
           git add -A data
           if ! git diff --cached --quiet; then
             git config user.name "pm-track" && git config user.email "noreply@github.com"

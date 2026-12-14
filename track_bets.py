@@ -87,6 +87,28 @@ def auto_summary(entries):
     return "\n".join(L)
 
 
+def capper_summary(picks):
+    """Per-capper results if every pick had been bought on Polymarket at the ask when logged."""
+    by = {}
+    for p in picks:
+        by.setdefault(p.get("capper", "?"), []).append(p)
+    L = ["Cappers, if tailed on Polymarket (price when logged, fee included)"]
+    for c, ps in sorted(by.items()):
+        st = [p for p in ps if p.get("payout") is not None]
+        clv = [100 * (p["close_mid"] - p["entry_ask"]) for p in ps if p.get("close_mid") is not None and p.get("entry_ask")]
+        s = f"- {c}: {len(ps)} picks, {len(st)} settled"
+        if st:
+            cost = sum(M.buy_cost(p["entry_ask"], RATE) for p in st)
+            pnl = sum(p["payout"] - M.buy_cost(p["entry_ask"], RATE) for p in st)
+            wins = sum(1 for p in st if p["payout"])
+            be = 100 * cost / len(st)
+            s += f", won {wins}/{len(st)} ({100 * wins / len(st):.0f}% vs {be:.0f}% break-even), return {100 * pnl / cost:+.0f}% on cost"
+        if clv:
+            s += f", avg closing-line move {sum(clv) / len(clv):+.1f} pts"
+        L.append(s)
+    return "\n".join(L)
+
+
 def update(bets, tags, now, need_find, events=None):
     changed, newly = False, []
     for b in bets:
@@ -102,6 +124,13 @@ def update(bets, tags, now, need_find, events=None):
                 print(f"{b['id']}: market not found yet")
                 continue
             b.update(token=q.token, slug=q.slug, start=q.start.isoformat() if q.start else None)
+            if b.get("entry_ask") is None:      # capper pick: price it at the Polymarket ask the first time we can see the market
+                try:
+                    asks = P.book(q.token)[1]
+                    b["entry_ask"] = asks[0][0] if asks else q.ask
+                except Exception:
+                    b["entry_ask"] = q.ask
+                b["entry_t"] = now.isoformat()
             changed = True
         start = datetime.fromisoformat(b["start"]) if b.get("start") else None
         if start and now < start:
@@ -127,7 +156,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", default="data/my_bets.json")
     ap.add_argument("--auto", default="data/auto_log.json")
-    ap.add_argument("--tags", default="nba,nfl,nhl,mlb,mls,soccer,ufc,mma,games")
+    ap.add_argument("--cappers", default="data/capper_picks.json")
+    ap.add_argument("--tags", default="nba,nfl,nhl,mlb,mls,soccer,ufc,mma,games,ncaab,ncaaf,cbb,cfb,college-basketball,college-football")
     ap.add_argument("--no-alert", action="store_true")
     a = ap.parse_args(argv)
     now = datetime.now(timezone.utc)
@@ -143,6 +173,14 @@ def main(argv=None):
         if ch2:
             json.dump(auto, open(a.auto, "w"), indent=1)
         print(auto_summary(auto))
+    if os.path.exists(a.cappers):
+        cp = load(a.cappers)
+        ch3, new3, _ = update(cp, a.tags, now, True)
+        if ch3:
+            json.dump(cp, open(a.cappers, "w"), indent=1)
+        if cp:
+            print(capper_summary(cp))
+        newly = newly + new3
     if newly and not a.no_alert:
         try:
             import pm_watch as W
