@@ -1470,5 +1470,21 @@
   "safe": 0.0068,
   "depth": 2010,
   "t": "2026-12-15T18:50:03.199391+00:00"
+ },
+ {
+  "id": "20869386009252531401709511614142323244296370699514477678110493262458625582538",
+  "kind": "LEAN",
+  "label": "Mississippi State Bulldogs -32.5",
+  "event": "Mississippi Valley State Delta Devils vs. Mississippi State Bulldogs",
+  "token": "20869386009252531401709511614142323244296370699514477678110493262458625582538",
+  "slug": "cbb-msvlst-mspst-2026-12-15-spread-home-32pt5",
+  "start": "2026-12-16T00:30:00+00:00",
+  "entry_ask": 0.48,
+  "all_in": 0.4925,
+  "fair": 0.5087,
+  "edge": 0.0162,
+  "safe": -0.0038,
+  "depth": 240,
+  "t": "2026-12-15T18:54:26.753104+00:00"
  }
 ]
