@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Who overpays on Polymarket? For finished games, every pre-game trade by market type and by what the taker bought.
-Maker result = what the person on the other side (a resting limit order, no fee) made per share. Public data, read only."""
+Maker result = what the person on the other side (a resting limit order, no fee) made per share. Public data, read only.
+NOTE: the trades endpoint ignores start/end and returns newest first, so each market is read back to its first trade. A first version that
+stopped early made NBA favorites look 20c too cheap: quiet markets are the ones where the favorite won easily."""
 import collections, json, random, re, sys, time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import copy_traders as C
 TAGS = ["nba", "nfl", "cfb", "ncaa-basketball", "nhl", "soccer"]
-DAYS, PER = 50, 300
+DAYS, PER = 50, 500
 
 
 def events():
@@ -45,15 +47,17 @@ def main():
     print("XK markets", raw, "groups", len(grp), int(time.time() - t0), "s", flush=True)
     random.seed(2); jobs = []
     for k, l in grp.items():
-        if len(l) >= 40: jobs += [(k, *x) for x in random.sample(l, min(PER, len(l)))]
+        if len(l) >= 40 and k[0] in ("nba", "nfl", "cfb", "cbb") and k[1] not in ("moneyline", "spreads", "totals"):      # the rest have too many in-game trades to read in full jobs += [(k, *x) for x in random.sample(l, min(PER, len(l)))]
     print("XK jobs", len(jobs), flush=True)
     def look(j):
         k, cid, st, o, px, slug = j
         l, c = [], ""
-        for _ in range(3):
-            d = C.g(f"{C.D}/trades?condition_id={cid}&start={st-172800}&end={st}&limit=500" + (f"&cursor={c}" if c else ""))
+        for _ in range(25):
+            d = C.g(f"{C.D}/trades?condition_id={cid}&limit=500" + (f"&cursor={c}" if c else ""))
             l += d.get("data") or []; c = (d.get("pagination") or {}).get("next_cursor")
             if not c: break
+        else:
+            return [list(k), slug, "TRUNCATED", {}]      # never use a partial tape: which trades are missing depends on the result
         a = collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0])      # taker bought outcome i -> n, shares, maker pnl, sum of price*shares
         seen = set()
         for t in l:
@@ -67,7 +71,7 @@ def main():
         return [list(k), slug, [x.lower() for x in o], {i: [v[0], round(v[1], 1), round(v[2], 2), round(v[3], 2)] for i, v in a.items()}]
     with ThreadPoolExecutor(24) as ex:
         for r in ex.map(look, jobs):
-            if r[3]: print("XK T", json.dumps(r, separators=(",", ":")))
+            if r[3] or r[2] == "TRUNCATED": print("XK T", json.dumps(r, separators=(",", ":")))
     print("XK done", int(time.time() - t0), "s")
 
 

@@ -2,6 +2,8 @@
 """Reads the T lines from who_overpays.py: maker result per share, by type and by what the taker bought. Errors are clustered by game."""
 import collections, json, sys
 R = [json.loads(l.split("XK T ", 1)[1]) for l in open(sys.argv[1]) if "XK T " in l]
+print("truncated:", collections.Counter(tuple(r[0]) for r in R if r[2] == "TRUNCATED"), "of", collections.Counter(tuple(r[0]) for r in R).total())
+R = [r for r in R if r[2] != "TRUNCATED"]
 g = collections.defaultdict(lambda: collections.defaultdict(lambda: [0, 0.0, 0.0, 0.0, 0]))
 half = {}
 for k, slug, o, a in R:
