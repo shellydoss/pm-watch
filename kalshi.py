@@ -7,6 +7,9 @@ BASE = "https://api.elections.kalshi.com/trade-api/v2"
 SERIES = {"cbb": "KXNCAAMB", "nba": "KXNBA", "nfl": "KXNFL"}
 ALIAS = {"jax": "jac", "lar": "la", "wsh": "was", "gs": "gsw", "sa": "sas", "ny": "nyk", "no": "nop"}
 
+NAMES = {"nc state": "north carolina state", "uncg": "unc greensboro", "unc": "north carolina", "ole miss": "mississippi", "umass": "massachusetts",
+         "miami": "miami fl", "uconn": "connecticut"}
+
 
 def _get(series):
     out, cur = [], ""
@@ -35,7 +38,9 @@ def load():
 
 def _sim(k, p):
     """Kalshi names the school only; Polymarket adds the nickname."""
-    k, p = " ".join(P._words(k)), " ".join(P._words(p))
+    k, p = (NAMES.get(x, x) for x in (" ".join(P._words(k)), " ".join(P._words(p))))
+    for short, full in NAMES.items():
+        p = full + p[len(short):] if p.startswith(short + " ") else p
     return 1.0 if p == k or p.startswith(k + " ") else 0.9 * difflib.SequenceMatcher(None, k, p[:len(k) + 2]).ratio()
 
 
