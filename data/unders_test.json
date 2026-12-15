@@ -13,6 +13,8 @@
   "sport": "nba",
   "t": "2026-12-15T23:32:27.528029+00:00",
   "kt": "KXNBAPTS-26DEC15SASCLE-SASDVASSELL24-15",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.585,
+  "close_t": "2026-12-15T23:45:38.719028+00:00"
  }
 ]
