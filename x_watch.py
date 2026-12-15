@@ -36,6 +36,8 @@ def parse(text):
         s = raw.replace("−", "-").replace("–", "-").replace("½", ".5").strip()
         if re.search(r"parlay|teaser|\bleg\b|\b(1h|2h|1q|2q|3q|4q|f5)\b|1st half|2nd half|team total|\btt\b|points|rebounds|assists|yards|\btd\b|touchdown|\bwins?\b|\bloss|lost|cash|recap|record|\bytd\b|https?://", s, re.I):
             continue
+        if re.search("[\u2705\u2714\u274c\u2716\u2611]", s):          # already graded: a result, not a new pick
+            continue
         odds = None
         m = re.search(r"\(?\s*" + ODDS + r"\s*\)?(?!.*" + ODDS + ")", s)
         if m:
@@ -56,7 +58,9 @@ def parse(text):
 
 
 SAME = {"st": "state", "unc": "north carolina", "uconn": "connecticut", "ole": "mississippi", "nc": "north carolina", "cavs": "cavaliers", "mavs": "mavericks", "wolves": "timberwolves",
-        "sixers": "76ers", "niners": "49ers", "bucs": "buccaneers", "pats": "patriots", "jags": "jaguars", "fins": "dolphins", "caps": "capitals", "canes": "hurricanes"}
+        "sixers": "76ers", "niners": "49ers", "bucs": "buccaneers", "pats": "patriots", "jags": "jaguars", "fins": "dolphins", "caps": "capitals", "canes": "hurricanes",
+        "famu": "florida a&m", "nccu": "north carolina central", "mvsu": "mississippi valley state", "ucsd": "uc san diego", "ucsb": "uc santa barbara", "tamu": "texas a&m",
+        "etsu": "east tennessee state", "fgcu": "florida gulf coast", "fau": "florida atlantic", "gcu": "grand canyon", "csun": "cal state northridge", "sfa": "stephen f austin"}
 
 
 def fit(short, full):
