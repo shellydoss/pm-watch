@@ -35,7 +35,7 @@ Research on past games (Dec 2026), see research/:
 
 ## X capper watch (x_watch.py)
 Checks a few X accounts every 2 minutes, reads straight picks, compares them with the live Polymarket price, texts the result and logs it for the CLV test.
-Off until the X_BEARER secret is set (X API bearer token; $0.005 per post read, capped at 100 posts a day). Edit WATCH to change accounts.
+Off until the X_BEARER secret is set (X API bearer token; $0.005 per post read, capped at 100 posts a day). Edit WATCH to change accounts. Watching only @moneyplayzz and @NFLFirstTDs since Dec 15, 2026 (first-TD picks are priced on Polymarket's first-touchdown markets).
 
 ## Looking for better cappers (Dec 15, 2026)
 - **Copying top Polymarket sports traders** (`research/copy_traders.py`): 143 traders from the profit leaderboards plus named "sharps", 9,003 bets of $500+ over 60 days. They beat the close by 0.3c; someone copying 1-6 minutes later is 0.4c worse than the close before the ~1.2c fee. Traders picked on the first half were +0.0c in the second half. On older bets, outside the month they were picked for, a copier made +0.15c a share (+/- 1.1c): nothing. Several traders agreeing didn't improve the price.

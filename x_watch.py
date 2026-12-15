@@ -7,7 +7,7 @@ import polymarket_scanner as P
 import polymarket_model as M
 
 API = "https://api.x.com/2"
-WATCH = {"better___bett0r": "X Better Bettor", "scottfosterlock": "X Scott Foster", "moneyplayzz": "X CBB guy"}      # handle -> name on the scorecard
+WATCH = {"moneyplayzz": "X CBB guy", "NFLFirstTDs": "X first-TD guy"}      # handle -> name on the scorecard
 STATE, PICKS = "data/x_state.json", "data/capper_picks.json"
 EVERY = 120             # seconds between checks
 DAILY_CAP = 100         # posts read per day at most, across all accounts (about $0.50)
@@ -55,6 +55,45 @@ def parse(text):
         if t and words(t[1]):
             out.append({"kind": "ml", "names": [t[1]], "line": None, "ou": "", "odds": odds, "raw": raw.strip()})
     return out
+
+
+def parse_td(text):
+    """First-touchdown picks: 'Josh Cameron +1400 (1u)' lines under a '1st Touchdown Scorer' heading. Stories about old picks have no heading."""
+    out, on = [], False
+    for raw in html.unescape(text).split("\n"):
+        s = raw.strip()
+        if re.match(r"(1st|first)\s+(touchdown|td)s?(\s+scorers?)?\s*:?\s*$", s, re.I):
+            on = True
+            continue
+        m = re.match(r"([A-Za-z][A-Za-z.'\u2019 -]+?),?\s+(\+\d{3,5})\b(?!\.)", s) if on else None
+        if m and not re.search("[\u2705\u2714\u274c\u2716\u2611]", s):
+            out.append({"player": m[1].strip(), "odds": int(m[2]), "raw": s})
+    return out
+
+
+def other_bets(text):
+    """Lines that carry both a stake and odds but aren't a straight pick we can price: parlays, props, futures."""
+    known = {p["raw"] for p in parse(text)} | {p["raw"] for p in parse_td(text)}
+    return [s for s in (x.strip() for x in re.split(r"[\n;]+", html.unescape(text))) if s not in known and not re.search("[\u2705\u2714\u274c\u2716\u2611]", s)
+            and re.search(r"\b\d+(\.\d+)?\s*u(nits?)?\b", s, re.I) and re.search(r"(?<![\d.])[+-]\d{3,5}(?![\d.]|\s*u)", s)]
+
+
+def pname(n):
+    return [w for w in words(n.replace("\u2019", "'").replace(".", "")) if w not in ("jr", "sr", "ii", "iii", "iv")]
+
+
+def find_td(player, events, now):
+    """-> (yes token, market, start, event title) for a player's first-touchdown share, or None. Needs his exact name and one match."""
+    hit = []
+    for e in events:
+        for m in e.get("markets") or []:
+            if m.get("sportsMarketType") != "first_touchdowns" or m.get("closed"):
+                continue
+            q, t = re.match(r"Will (.+?) score the first touchdown", m.get("question") or ""), P.parse_time(m.get("gameStartTime"))
+            if q and t and now < t < now + timedelta(hours=36) and pname(q[1]) == pname(player):
+                n, k = P.jl(m["outcomes"]), P.jl(m["clobTokenIds"])
+                hit.append((k[[x.lower() for x in n].index("yes")], m, t, e.get("title") or ""))
+    return hit[0] if len(hit) == 1 else None
 
 
 SAME = {"st": "state", "unc": "north carolina", "uconn": "connecticut", "ole": "mississippi", "nc": "north carolina", "cavs": "cavaliers", "mavs": "mavericks", "wolves": "timberwolves",
@@ -113,9 +152,23 @@ def find(p, qs, now):
     return (l[0], f"his line is {want:g}, Polymarket's closest harder line is {l[0].line:g}") if l else (None, "that line isn't on Polymarket")
 
 
-def handle_post(name, text, posted, qs, log, now, cost):
+def handle_post(name, text, posted, qs, log, now, cost, events=()):
     """Build the text message for one post and add matched picks to the log."""
     out = []
+    for p in parse_td(text):
+        f = find_td(p["player"], events, now)
+        c = cost(f[0], 5) if f else None
+        his = implied(p["odds"])
+        if not c:
+            out.append(f"- First TD: {p['raw']}: " + ("nobody is selling on Polymarket right now" if f else "not found on Polymarket"))
+            continue
+        tok, m, start, title = f
+        allin = M.buy_cost(c, 0.05)
+        out.append(f"- First TD: {p['raw']}\n  Polymarket: {100 * c:.1f}c, need {100 * allin:.1f}% to break even (his price: {100 * his:.1f}%). " + ("WORSE than his price" if allin > his + 0.002 else "SAME or better"))
+        if not any(e.get("token") == tok and e.get("capper") == name for e in log):
+            log.append({"id": f"{posted[:10]}-{'-'.join(pname(p['player']))}-ftd", "capper": name, "label": f"{p['player']} first TD", "event": title, "mtype": "first_td", "team": "", "line": None, "ou": "",
+                        "player": p["player"], "entry_ask": round(c, 4), "their_odds": p["odds"], "posted": posted, "token": tok, "slug": m.get("slug"), "start": start.isoformat(),
+                        "entry_t": now.isoformat(), "source": "x_watch"})
     for p in parse(text):
         q, note = find(p, qs, now)
         if not q:
@@ -138,6 +191,7 @@ def handle_post(name, text, posted, qs, log, now, cost):
                         "team": q.team, "line": q.line, "ou": q.ou, "entry_ask": round(c, 4), "their_odds": p["odds"], "posted": posted, "token": q.token, "slug": q.slug,
                         "start": q.start.isoformat(), "entry_t": now.isoformat(), "source": "x_watch"})
         out.append(s)
+    out += [f"- {b}: can't be priced here (parlay, prop or future), see his post" for b in other_bets(text)]
     return out
 
 
@@ -183,14 +237,15 @@ def main():
             print("  x:", h, "failed:", str(e)[:100])
     if posts:
         found = [(n, h, x, (x.get("note_tweet") or {}).get("text") or x["text"]) for n, h, x in posts]
-        found = [f for f in found if parse(f[3])]
+        found = [f for f in found if parse(f[3]) or parse_td(f[3]) or other_bets(f[3])]
         if found:
-            qs = P.parse_events(P.fetch_window(TAGS, 6, 36))
+            events = P.fetch_window(TAGS, 6, 36)
+            qs = P.parse_events(events)
             log = json.load(open(PICKS))
             for n, h, x, body in found:
-                r = handle_post(n, body, x["created_at"], qs, log, now, W.real_cost)
+                r = handle_post(n, body, x["created_at"], qs, log, now, W.real_cost, events)
                 mins = (now - P.parse_time(x["created_at"])).total_seconds() / 60
-                text(f"PM CAPPER: @{h} (track only)", f"Posted {mins:.0f} min ago. Still testing, bet $0.\n" + "\n".join(r))
+                text(f"PM CAPPER: @{h} (track only)", f"Posted {mins:.0f} min ago. Still testing, bet $0.\n" + "\n".join(r) + f"\nhttps://x.com/{h}/status/{x['id']}")
             json.dump(log, open(PICKS, "w"), indent=1)
     if json.dumps(st, sort_keys=True) != before:
         json.dump(st, open(STATE, "w"), indent=1)
