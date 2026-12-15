@@ -1054,5 +1054,37 @@
   "safe": -0.0143,
   "depth": 730,
   "t": "2026-12-15T16:52:50.935703+00:00"
+ },
+ {
+  "id": "50276257164189846423024404825850225427011607776309717925217876247016751835641",
+  "kind": "LEAN",
+  "label": "Northern Kentucky Norse +6.5",
+  "event": "Northern Kentucky Norse vs. East Tennessee State Buccaneers",
+  "token": "50276257164189846423024404825850225427011607776309717925217876247016751835641",
+  "slug": "cbb-nkent-etnst-2026-12-15-spread-home-6pt5",
+  "start": "2026-12-16T00:00:00+00:00",
+  "entry_ask": 0.43,
+  "all_in": 0.4423,
+  "fair": 0.4598,
+  "edge": 0.0175,
+  "safe": -0.0042,
+  "depth": 357,
+  "t": "2026-12-15T16:54:00.024582+00:00"
+ },
+ {
+  "id": "93675509104524189526273277316068035728619337007120901639265306347177591262595",
+  "kind": "BET",
+  "label": "Northern Kentucky Norse +8.5",
+  "event": "Northern Kentucky Norse vs. East Tennessee State Buccaneers",
+  "token": "93675509104524189526273277316068035728619337007120901639265306347177591262595",
+  "slug": "cbb-nkent-etnst-2026-12-15-spread-home-8pt5",
+  "start": "2026-12-16T00:00:00+00:00",
+  "entry_ask": 0.5,
+  "all_in": 0.5227,
+  "fair": 0.5405,
+  "edge": 0.0178,
+  "safe": 0.0058,
+  "depth": 3248,
+  "t": "2026-12-15T16:54:00.024582+00:00"
  }
 ]
