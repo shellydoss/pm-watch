@@ -1,0 +1,18 @@
+[
+ {
+  "id": "77629297489705361055649935792997187067635739670636873070951462031498872410675",
+  "token": "77629297489705361055649935792997187067635739670636873070951462031498872410675",
+  "slot": "Spurs vs. Cavaliers|2026-12-16T01:00:00+00:00|prop Devin Vassell",
+  "label": "Devin Vassell points 14.5 No",
+  "event": "Spurs vs. Cavaliers",
+  "slug": "nba-sas-cle-2026-12-15-points-devin-vassell-14pt5",
+  "start": "2026-12-16T01:00:00+00:00",
+  "entry_ask": 0.59,
+  "kalshi": 0.575,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-15T23:32:27.528029+00:00",
+  "kt": "KXNBAPTS-26DEC15SASCLE-SASDVASSELL24-15",
+  "kflip": true
+ }
+]
