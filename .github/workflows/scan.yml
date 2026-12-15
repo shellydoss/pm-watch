@@ -10,6 +10,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write      # only to start the next run of this same job
 concurrency:
   group: pm-scan
   cancel-in-progress: false
@@ -46,6 +47,13 @@ jobs:
             sleep 45
             [ "$(date +%s)" -ge "$END" ] && break
           done
+      - name: Start the next run (10am-1am ET only), so there is no gap waiting for GitHub's timer
+        if: ${{ success() && github.event.inputs.test != 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          H=$(date -u +%-H)
+          if [ "$H" -ge 15 ] || [ "$H" -lt 6 ]; then gh workflow run scan.yml --ref main -R "$GITHUB_REPOSITORY" || true; fi
       - name: Test alert
         if: ${{ github.event.inputs.test == 'true' }}
         env:
