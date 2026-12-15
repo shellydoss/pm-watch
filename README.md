@@ -13,8 +13,11 @@ The test: 30 settled alerts averaging +1.5c or better against the Polymarket clo
 (once 20 of those are recorded). Odds credits are spread over the month automatically; a bigger plan speeds it up with no code change.
 Secrets: ODDS_KEY, NTFY_TOPIC, TG_TOKEN, TG_CHAT.
 
-Research on past games (Dec 2026), see research.py:
+Research on past games (Dec 2026), see research/:
 - Blind limit orders lose about 1-2c to the close: they fill when the price is moving against you.
 - A price drop in the last hour does not predict a further drop, so the news-drop filter is off.
 - Underdogs looked great only when markets were picked by volume (selection bias). On every game the edge is gone.
 - College favorites at 90-97c returned about +2c a share after fees (n=279, weak evidence). Being paper-tested in data/fav_test.json.
+- Daily temperature markets (6,495 events, 49 cities, Sep 30 to Dec 14 2026): free forecasts issued a day ahead looked better than
+  Polymarket's price, but only where nobody was trading. On markets with coherent prices the market won in both halves of the data
+  and trading the model lost 4-9% of money bet after a 1-2c cost. Dropped.
