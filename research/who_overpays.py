@@ -47,7 +47,7 @@ def main():
     print("XK markets", raw, "groups", len(grp), int(time.time() - t0), "s", flush=True)
     random.seed(2); jobs = []
     for k, l in grp.items():
-        if len(l) >= 40 and k[0] in ("nba", "nfl", "cfb", "cbb") and k[1] not in ("moneyline", "spreads", "totals"):      # the rest have too many in-game trades to read in full jobs += [(k, *x) for x in random.sample(l, min(PER, len(l)))]
+        if len(l) >= 40 and k[0] in ("nba", "nfl", "cfb", "cbb") and k[1] not in ("moneyline", "spreads", "totals"): jobs += [(k, *x) for x in random.sample(l, min(PER, len(l)))]
     print("XK jobs", len(jobs), flush=True)
     def look(j):
         k, cid, st, o, px, slug = j
