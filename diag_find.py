@@ -57,3 +57,6 @@ with ThreadPoolExecutor(6) as ex:
 for j in out: j.pop("tok")
 json.dump(out, open("out.json", "w"))
 print("DONE", len(out), "with path", sum(len(j["h"]) > 20 for j in out), "errs", sum("err" in j for j in out), [j["err"] for j in out if "err" in j][:2], round(time.time() - t), "s")
+
+import runpy
+runpy.run_path("research.py")
