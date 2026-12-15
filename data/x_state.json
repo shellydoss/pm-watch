@@ -1,9 +1,18 @@
 {
  "users": {
-  "better___bett0r": {},
-  "scottfosterlock": {},
-  "moneyplayzz": {}
+  "better___bett0r": {
+   "id": "1711467349918765056",
+   "since": "2132925550557905051"
+  },
+  "scottfosterlock": {
+   "id": "1679149216587821059",
+   "since": "2132688362741940633"
+  },
+  "moneyplayzz": {
+   "id": "1477851601310302211",
+   "since": "2132940905191706962"
+  }
  },
  "day": "2026-12-15",
- "read": 0
+ "read": 14
 }
