@@ -96,8 +96,9 @@ def summary(bets):
 def auto_summary(entries):
     """Hit-rate / closing-line stats for every BET and LEAN the scanner has logged."""
     L = ["Auto-logged alerts (every BET and LEAN, bought at the ask when first seen)"]
-    for kind in ("BET", "LEAN"):
-        es = [e for e in entries if e["kind"] == kind]
+    for kind in ("SENT", "BET", "LEAN"):
+        es = ([dict(e, entry_ask=e["sent_ask"], all_in=M.buy_cost(e["sent_ask"], RATE)) for e in entries if e.get("sent_ask")]
+              if kind == "SENT" else [e for e in entries if e["kind"] == kind])
         if not es:
             L.append(f"- {kind}: none yet")
             continue

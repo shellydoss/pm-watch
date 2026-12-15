@@ -100,8 +100,10 @@ def build(data):
     preds = jl(f"{data}/preds.json", [])
     ml, sp = elo_signals(preds)
     L = ["Weekly signal leaderboard (logged results only; break-even includes Polymarket's fee)",
-         line("Scanner BET alerts", from_entries(auto, "BET")),
-         line("Scanner LEAN alerts", from_entries(auto, "LEAN")),
+         line("Alerts sent to you (best side + best total per game)",
+              from_entries([dict(e, entry_ask=e["sent_ask"]) for e in auto if e.get("sent_ask")])),
+         line("Every BET logged, sent or not", from_entries(auto, "BET")),
+         line("Every LEAN logged", from_entries(auto, "LEAN")),
          line("Elo moneyline vs Polymarket", ml),
          line("Elo spread vs Polymarket", sp)]
     for c in sorted({p.get("capper", "?") for p in caps}):

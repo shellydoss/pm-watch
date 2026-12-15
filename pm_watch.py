@@ -73,12 +73,73 @@ def size_units(r):
     return u, note
 
 
-def held_events(path):
-    """Events where you hold an unsettled bet (from data/my_bets.json)."""
+def market_class(mtype):
+    """Moneyline and spread are the same bet (who wins), so they share one slot; totals get the other."""
+    return "total" if mtype == "total" else "side"
+
+
+def game_key(event, start):
+    return f"{event}|{start.isoformat() if start else ''}"
+
+
+def held_units(path, event, start, unit_dollars):
+    """{'side': u, 'total': u, 'other': u} you already hold on this game (unsettled bets in my_bets.json)."""
+    out = {}
     try:
-        return [b["event"] for b in json.load(open(path)) if b.get("payout") is None] if path else []
+        bets = json.load(open(path)) if path else []
     except Exception:
-        return []
+        return out
+    for b in bets:
+        if b.get("payout") is not None or not b.get("event") or b["event"].lower() not in event.lower():
+            continue
+        bs = P.parse_time(b.get("start"))
+        if bs and start and abs((bs - start).total_seconds()) > 12 * 3600:
+            continue        # same teams, different game
+        c = {"ml": "side", "spread": "side", "total": "total"}.get(b.get("mtype"), "other")
+        out[c] = out.get(c, 0) + ((b["stake"] / unit_dollars) if b.get("stake") and unit_dollars else 1.0)
+    return out
+
+
+def pick_alerts(rows, info, sent, held, hurdle, min_safe, min_depth, game_cap):
+    """Best qualifying side and best qualifying total per game, sized so the game stays within game_cap units.
+    info: token -> (market type, start). sent: game key -> {slot: units already alerted}. held(event, start) -> {slot: units}."""
+    best = {}
+    for r in rows:
+        if r["token"] not in info or r["edge"] < hurdle or r["safe"] < min_safe or r.get("depth_usd", 0) < min_depth:
+            continue
+        mtype, start = info[r["token"]]
+        k = (game_key(r["event"], start), market_class(mtype))
+        if k not in best or r["safe"] > best[k][0]["safe"]:
+            best[k] = (r, start)
+    used, out = {}, []
+    for (g, slot), (r, start) in sorted(best.items(), key=lambda kv: -kv[1][0]["safe"]):
+        if g not in used:
+            h, s = held(r["event"], start), sent.get(g, {})
+            # an alert you took shows up in both, so count the larger, not the sum
+            used[g] = {c: max(h.get(c, 0), s.get(c, 0)) for c in set(h) | set(s)}
+        if slot in used[g]:
+            continue        # this market already has its one bet
+        u, note = size_units(r)
+        room = int((game_cap - sum(used[g].values())) * 2 + 1e-9) / 2
+        if room < 0.5:
+            continue
+        if u > room:
+            u, note = room, note + f" (trimmed to stay within {game_cap:g}u on this game)"
+        used[g][slot] = u
+        out.append((r, g, slot, u, note))
+    return out
+
+
+def mark_sent(path, r, u):
+    """Flag the logged entry as an alert that was really sent, so results can be judged separately."""
+    try:
+        log = json.load(open(path))
+        for e in log:
+            if e["id"] == r["token"]:
+                e.update(sent_u=u, sent_ask=r["ask"])
+        json.dump(log, open(path, "w"), indent=1)
+    except Exception as e:
+        print("  mark_sent failed:", str(e)[:80])
 
 
 def auto_text(path):
@@ -204,10 +265,14 @@ def main(argv=None):
     ap.add_argument("--sports", default=SPORTS); ap.add_argument("--tags", default=TAGS); ap.add_argument("--books", default=BOOKS)
     ap.add_argument("--pages", type=int, default=3); ap.add_argument("--max-hours", type=float, default=48)
     ap.add_argument("--min-liq", type=float, default=5000); ap.add_argument("--max-spread", type=float, default=0.05)
-    ap.add_argument("--held", default="", help="my_bets.json: events you already hold get 0u")
+    ap.add_argument("--held", default="", help="my_bets.json: no second alert on a market you already hold")
     ap.add_argument("--unit-dollars", type=float, default=0.0, help="dollars per 1u, shown in alerts")
     ap.add_argument("--autolog", default="", help="JSON file that records every BET/LEAN for CLV tracking")
     ap.add_argument("--hurdle", type=float, default=0.015); ap.add_argument("--z", type=float, default=1.0)
+    ap.add_argument("--min-safe", type=float, default=0.005, help="alert only if edge beats model error by this much")
+    ap.add_argument("--min-depth", type=float, default=100, help="alert only if this many dollars can be bought at the edge")
+    ap.add_argument("--game-cap", type=float, default=1.5, help="max units across all bets on one game")
+    ap.add_argument("--max-ref-age", type=float, default=15, help="never alert on sportsbook prices older than this many minutes")
     a = ap.parse_args(argv)
     if a.ntfy:
         a.ntfy = a.ntfy.strip()
@@ -239,8 +304,7 @@ def main(argv=None):
         except Exception:
             st = {}
     refs, refs_t = _dec(st.get("refs", [])), st.get("refs_t", 0.0)
-    last_alert = {k: tuple(v) for k, v in st.get("last_alert", {}).items()}
-    ev_sized = {k: v for k, v in st.get("ev_sized", {}).items() if time.time() - v < 12 * 3600}
+    sent = {k: v for k, v in st.get("sent", {}).items() if time.time() - v["t"] < 4 * 86400}   # one alert per market per game
     fails, scans, last_hb = st.get("fails", 0), st.get("scans", 0), st.get("last_hb", time.time())
     warned_low = st.get("warned_low", False)
     hist, last_sum, cen = st.get("hist", []), st.get("last_sum", 0), st.get("cen", {})
@@ -253,10 +317,9 @@ def main(argv=None):
     def save():
         if not a.state:
             return
-        keep = {k: v for k, v in last_alert.items() if time.time() - v[0] < 86400}
-        json.dump({"refs": _enc(refs), "refs_t": refs_t, "last_alert": keep, "fails": fails, "scans": scans,
+        json.dump({"refs": _enc(refs), "refs_t": refs_t, "sent": sent, "fails": fails, "scans": scans,
                    "last_hb": last_hb, "warned_low": warned_low, "credits": credits(),
-                   "hist": hist[-6000:], "last_sum": last_sum, "cen": cen, "ev_sized": ev_sized}, open(a.state, "w"))
+                   "hist": hist[-6000:], "last_sum": last_sum, "cen": cen}, open(a.state, "w"))
     print(f"Watching every {a.interval:g} min. Sportsbook refresh every {a.ref_minutes:g} min. Ctrl-C to stop.")
 
     def refresh():
@@ -284,30 +347,29 @@ def main(argv=None):
             stale = (time.time() - refs_t) > 3 * a.ref_minutes * 60 + 600
             rows = [] if (stale or not refs) else P.taker_report(a, events, refs, now, quiet=True)
             bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
-            def seen(r):
-                prev = last_alert.get(r["token"])
-                return bool(prev and time.time() - prev[0] < 3600 and r["safe"] - prev[1] < 0.01)
-            # re-check against fresh sportsbook prices, but only for a NEW bet (a standing bet must not burn credits every scan)
-            if any(not seen(r) for r in bets) and time.time() - refs_t > 600 and refresh():
+            info = {q.token: (q.mtype, q.start) for q in P.parse_events(events)}
+
+            def picks():
+                return pick_alerts(rows, info, {g: v["u"] for g, v in sent.items()},
+                                   lambda ev, s: held_units(a.held, ev, s, a.unit_dollars),
+                                   a.hurdle, a.min_safe, a.min_depth, a.game_cap)
+            new = picks()
+            # re-check against fresh sportsbook prices, but only when an alert would go out (others must not burn credits)
+            if new and time.time() - refs_t > 600 and refresh():
                 rows = P.taker_report(a, events, refs, now, quiet=True)
                 bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
+                new = picks()
             autolog(a.autolog, rows, events, a.hurdle, now)
-            sized = set()
-            for r in bets:
-                k, prev = r["token"], last_alert.get(r["token"])
-                if prev and time.time() - prev[0] < 3600 and r["safe"] - prev[1] < 0.01:
-                    continue
-                last_alert[k] = (time.time(), r["safe"])
+            if new and time.time() - refs_t > a.max_ref_age * 60:
+                print(f"  {len(new)} alert(s) held back: sportsbook prices are too old to trust")
+                new = []
+            for r, g, slot, u, unote in new:
+                sent.setdefault(g, {"t": time.time(), "u": {}})["u"][slot] = u
+                mark_sent(a.autolog, r, u)
                 d = r.get("depth_usd", 0)
-                u, unote = size_units(r)
-                held = [h for h in held_events(a.held) if h and h.lower() in r["event"].lower()]
-                if r["event"] in sized or r["event"] in ev_sized or held:
-                    u, unote = 0, " (same game as an earlier BET or a bet you already hold: count it as one position)"
-                sized.add(r["event"])
-                ev_sized.setdefault(r["event"], time.time())
                 tt = f"{u:g}u" + (f" / ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "")
-                usz = f"{u:g}u" + (f" = ${u * a.unit_dollars:,.2f}" if a.unit_dollars and u else "") + unote
-                alert(f"PM BET {tt}: {r['label']}" if u else f"PM BET: {r['label']}",
+                usz = f"{u:g}u" + (f" = ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "") + unote
+                alert(f"PM BET {tt}: {r['label']}",
                       f"{r['event']}\nSuggested size: {usz}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
                       f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
             scans += 1
