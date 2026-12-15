@@ -70,7 +70,7 @@ def verdict(rows):
     z = mean / (sd / math.sqrt(n))
     clv = [x["clv"] for x in rows if x["clv"] is not None]
     cm = sum(clv) / len(clv) if clv else None
-    if z >= 1.28 and (cm is None or cm >= 0):
+    if z >= 1.28 and (cm is None or cm >= 1.5):
         return "READY to act on"
     if z <= -1.28 and n >= 100:
         return "STOP, losing"

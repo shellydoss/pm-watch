@@ -7,6 +7,8 @@ import polymarket_scanner as P
 import polymarket_model as M
 
 RATE = M.SPORTS_TAKER_RATE
+HISTORY = "https://data-api.polymarket.com/v2/prices-history"
+NEED_N, NEED_MOVE = 30, 1.5      # the test: this many settled picks averaging at least this many cents of price move
 UNIT = float(os.environ.get('PM_UNIT', '5'))      # dollars per 1u
 
 
@@ -43,22 +45,32 @@ def find_token(b, events):
 
 
 def settled_payout(b):
-    """1.0 / 0.0 once Polymarket has resolved the market, else None."""
+    """1.0 / 0.0 once Polymarket has resolved the market, else None. Looked up by token: works for moneylines, spreads and totals."""
     try:
-        ev = P.http_json(f"{P.GAMMA}/events?slug={b['slug']}")
-        for e in ev or []:
-            for m in e.get("markets", []):
-                ids = m.get("clobTokenIds")
-                ids = json.loads(ids) if isinstance(ids, str) else (ids or [])
-                if b["token"] in ids:
-                    px = m.get("outcomePrices")
-                    px = json.loads(px) if isinstance(px, str) else (px or [])
-                    v = float(px[ids.index(b["token"])])
-                    if m.get("closed") and v in (0.0, 1.0):
-                        return v
+        for m in P.http_json(f"{P.GAMMA}/markets?clob_token_ids={b['token']}&closed=true") or []:
+            ids = m.get("clobTokenIds")
+            ids = json.loads(ids) if isinstance(ids, str) else (ids or [])
+            if b["token"] in ids:
+                px = m.get("outcomePrices")
+                px = json.loads(px) if isinstance(px, str) else (px or [])
+                v = float(px[ids.index(b["token"])])
+                if m.get("closed") and v in (0.0, 1.0):
+                    return v
     except Exception as e:
         print("  settle lookup failed:", str(e)[:100])
     return None
+
+
+def closing_price(token, start):
+    """Last Polymarket price before the game started, from price history (exact even if no scan was running)."""
+    s = int(start.timestamp())
+    try:
+        h = P.http_json(f"{HISTORY}?token_id={token}&start={s - 3 * 3600}&end={s}&bucket_seconds=60").get("data") or []
+    except Exception as e:
+        print("  price history failed:", str(e)[:100])
+        return None
+    h = [x for x in h if x["timestamp"] <= s and 0 < x["price"] < 1]      # exact 0 or 1 is the settlement marker, not a price
+    return max(h, key=lambda x: x["timestamp"]) if h else None
 
 
 def summary(bets):
@@ -139,10 +151,77 @@ def capper_summary(picks):
     return "\n".join(L)
 
 
+def test_groups(auto, picks):
+    """Everything on trial: the alerts actually sent, and each capper."""
+    g = {"Model alerts": [dict(e, entry_ask=e["sent_ask"]) for e in auto if e.get("sent_ask")]}
+    for p in picks:
+        g.setdefault(f"Capper {p.get('capper', '?')}", []).append(p)
+    return g
+
+
+def grade(es):
+    """-> dict: n settled picks with a closing price, avg move in cents, dollars at flat 1u, status."""
+    st = [e for e in es if e.get("payout") is not None and e.get("entry_ask")]
+    ok = [e for e in st if e.get("close_mid") is not None]
+    n = len(ok)
+    mv = sum(100 * (e["close_mid"] - e["entry_ask"]) for e in ok) / n if n else None
+    usd = UNIT * sum((e["payout"] - M.buy_cost(e["entry_ask"], RATE)) / M.buy_cost(e["entry_ask"], RATE) for e in st)
+    status = "COLLECTING" if n < NEED_N else "FAIL" if mv < NEED_MOVE else "PASS2" if n >= 100 and usd > 0 else "PASS"
+    return {"n": n, "move": mv, "usd": usd, "won": sum(1 for e in st if e["payout"]), "settled": len(st), "status": status}
+
+
+WORDS = {"COLLECTING": "still testing, bet $0", "FAIL": "FAILED the test, don't bet", "PASS": "PASSED, bet 1% of bankroll per pick",
+         "PASS2": "PASSED with 100+, bet 2% of bankroll per pick"}
+
+
+def scorecard(auto, picks):
+    L = [f"SCORECARD (needs {NEED_N} settled picks averaging +{NEED_MOVE:g}c or better)"]
+    for name, es in test_groups(auto, picks).items():
+        g = grade(es)
+        s = f"- {name}: {g['n']}/{NEED_N}"
+        if g["n"]:
+            s += f", avg {g['move']:+.1f}c"
+        if g["settled"]:
+            s += f", record {g['won']}-{g['settled'] - g['won']}, {du(g['usd'])} at 1u each"
+        if g["settled"] > g["n"]:
+            s += f" ({g['settled'] - g['n']} had no game-time price)"
+        L.append(s + f" -> {WORDS[g['status']]}")
+    return "\n".join(L)
+
+
+def scorecard_from(data):
+    def jl(f):
+        try:
+            return json.load(open(os.path.join(data, f)))
+        except Exception:
+            return []
+    return scorecard(jl("auto_log.json"), jl("capper_picks.json"))
+
+
+def verdict_changes(auto, picks, state):
+    """Messages for anything that just passed or failed. Re-judged every 10 settled picks so it can't flip-flop daily."""
+    out = []
+    for name, es in test_groups(auto, picks).items():
+        g, old = grade(es), state.get(name, {"n": 0, "status": "COLLECTING"})
+        if g["status"] == "COLLECTING" or (old["n"] and g["n"] < old["n"] + 10):
+            continue
+        if g["status"] != old["status"]:
+            out.append(f"{name}: {WORDS[g['status']]}. Average {g['move']:+.1f}c over {g['n']} picks, {du(g['usd'])} at 1u each.")
+        state[name] = {"n": g["n"], "status": g["status"]}
+    return out
+
+
 def update(bets, tags, now, need_find, events=None):
     changed, newly = False, []
     for b in bets:
-        if b.get("payout") is not None:
+        if b.get("payout") is not None and (b.get("close_final") or not b.get("token")):
+            continue
+        if b.get("payout") is not None:      # settled before the exact closing price was saved: fill it in
+            start = datetime.fromisoformat(b["start"]) if b.get("start") else None
+            c = closing_price(b["token"], start) if start and now < start + timedelta(days=6) else None
+            if c:
+                b.update(close_mid=round(c["price"], 4), close_t=datetime.fromtimestamp(c["timestamp"], timezone.utc).isoformat())
+            b["close_final"] = changed = True
             continue
         if not b.get("token"):
             if not need_find:
@@ -173,12 +252,18 @@ def update(bets, tags, now, need_find, events=None):
                         changed = True
                 except Exception as e:
                     print("  book failed:", str(e)[:100])
-        elif start and now > start + timedelta(hours=2):
-            v = settled_payout(b)
-            if v is not None:
-                b["payout"] = v
-                newly.append(b)
-                changed = True
+        elif start and now > start + timedelta(minutes=5):
+            if not b.get("close_final") and now < start + timedelta(days=6):      # 1-minute history is kept about 7 days
+                c = closing_price(b["token"], start)
+                if c:
+                    b.update(close_mid=round(c["price"], 4), close_t=datetime.fromtimestamp(c["timestamp"], timezone.utc).isoformat(), close_final=True)
+                    changed = True
+            if now > start + timedelta(hours=2):
+                v = settled_payout(b)
+                if v is not None:
+                    b["payout"] = v
+                    newly.append(b)
+                    changed = True
     return changed, newly, events
 
 
@@ -197,6 +282,7 @@ def main(argv=None):
         json.dump(bets, open(a.file, "w"), indent=1)
     txt = summary(bets)
     print(txt)
+    auto, cp = [], []
     if os.path.exists(a.auto):
         auto = load(a.auto)
         ch2, new2, _ = update(auto, a.tags, now, False)
@@ -211,6 +297,22 @@ def main(argv=None):
         if cp:
             print(capper_summary(cp))
         newly = newly + new3
+    print(scorecard(auto, cp))
+    vp = os.path.join(os.path.dirname(a.auto) or ".", "test_state.json")
+    vs = load(vp) if os.path.exists(vp) else {}
+    msgs = verdict_changes(auto, cp, vs)
+    if vs:
+        json.dump(vs, open(vp, "w"), indent=1)
+    if msgs and not a.no_alert:
+        try:
+            import pm_watch as W
+            topic, tt, tc = (os.environ.get(k, "").strip() for k in ("NTFY_TOPIC", "TG_TOKEN", "TG_CHAT"))
+            if topic:
+                W.ntfy(topic, "PM VERDICT", "\n".join(msgs), "high")
+            if tt and tc:
+                W.telegram(tt, tc, "PM VERDICT\n" + "\n".join(msgs))
+        except Exception as e:
+            print("verdict alert failed:", type(e).__name__)
     if newly and not a.no_alert:
         try:
             import pm_watch as W

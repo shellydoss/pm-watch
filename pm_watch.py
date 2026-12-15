@@ -145,9 +145,21 @@ def mark_sent(path, r, u):
 def auto_text(path):
     try:
         import track_bets as T
-        return T.auto_summary(json.load(open(path))) if path and os.path.exists(path) else ""
+        if not path:
+            return ""
+        return T.scorecard_from(os.path.dirname(path) or ".") + (("\n\n" + T.auto_summary(json.load(open(path)))) if os.path.exists(path) else "")
     except Exception:
         return ""
+
+
+def model_status(path):
+    """(passed, text) for the model's own test, shown on every alert."""
+    try:
+        import track_bets as T
+        g = T.grade(T.test_groups(json.load(open(path)), [])["Model alerts"])
+        return g["status"].startswith("PASS"), f"Test {g['n']}/{T.NEED_N}: {T.WORDS[g['status']]}"
+    except Exception:
+        return False, "Test: still testing, bet $0"
 
 
 def autolog(path, rows, events, hurdle, now):
@@ -309,7 +321,7 @@ def main(argv=None):
     warned_low = st.get("warned_low", False)
     hist, last_sum, cen = st.get("hist", []), st.get("last_sum", 0), st.get("cen", {})
     if a.summary_now:
-        alert("PM daily summary", summarize(hist) + "\n\n" + auto_text(a.autolog) + "\n\n" + census_text(cen), "default")
+        alert("PM daily summary", auto_text(a.autolog) + "\n\n" + summarize(hist) + "\n\n" + census_text(cen), "default")
         return
     if "credits" in st:
         P.HDR["x-requests-remaining"] = str(st["credits"])
@@ -369,8 +381,9 @@ def main(argv=None):
                 d = r.get("depth_usd", 0)
                 tt = f"{u:g}u" + (f" / ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "")
                 usz = f"{u:g}u" + (f" = ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "") + unote
-                alert(f"PM BET {tt}: {r['label']}",
-                      f"{r['event']}\nSuggested size: {usz}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
+                passed, status = model_status(a.autolog)
+                alert(f"PM BET {tt}: {r['label']}" if passed else f"PM PICK (track only): {r['label']}",
+                      f"{r['event']}\n{status}\nSuggested size: {usz}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
                       f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
             scans += 1
             for t, d in census(events).items():
@@ -383,7 +396,7 @@ def main(argv=None):
                              "l": top["label"] if top else ""})
             if datetime.now(timezone.utc).hour == 14 and time.time() - last_sum > 20 * 3600 and hist:
                 last_sum = time.time()
-                alert("PM daily summary", summarize(hist) + "\n\n" + auto_text(a.autolog) + "\n\n" + census_text(cen), "default")
+                alert("PM daily summary", auto_text(a.autolog) + "\n\n" + summarize(hist) + "\n\n" + census_text(cen), "default")
                 cen = {}
             fails = 0
             c = credits()
