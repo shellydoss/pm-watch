@@ -163,9 +163,16 @@ def limit_filled(e, start):
         return None
 
 
+def harder_close(e):
+    """Thin markets (props, halves, soccer lines): judge the pick on whichever site's closing price is worse for it."""
+    c = [e[k] for k in ("close_mid", "kalshi_close") if e.get(k) is not None]
+    return dict(e, close_mid=min(c) if len(c) == 2 else None)
+
+
 def test_groups(auto, picks, kal=()):
     """Everything on trial: the alerts actually sent, and each capper."""
-    g = {"Model alerts": [dict(e, entry_ask=e["sent_ask"]) for e in auto if e.get("sent_ask")], "Kalshi lag picks": list(kal)}
+    g = {"Model alerts": [dict(e, entry_ask=e["sent_ask"]) for e in auto if e.get("sent_ask")], "Kalshi lag picks": [e for e in kal if e.get("group") != "new"],
+         "Kalshi new markets": [harder_close(e) for e in kal if e.get("group") == "new"]}
     for p in picks:
         g.setdefault(f"Capper {p.get('capper', '?')}", []).append(p)
     return g
@@ -215,13 +222,13 @@ def scorecard(auto, picks, kal=()):
     return "\n".join(L)
 
 
-def fav_line(es):
-    """Paper test of college favorites at 90-97c. Judged on profit per share, because it buys at the close."""
+def fav_line(es, what="big college favorites (90-97c)"):
+    """Paper tests judged on profit per share after fees, not on price moves. Needs 300, and a result at least 2 standard errors above zero."""
     st = [e["payout"] - M.buy_cost(e["entry_ask"], RATE) for e in es if e.get("payout") is not None]
     n, need = len(st), 300
     if not es:
-        return "Paper test, big college favorites (90-97c): nothing logged yet"
-    s = f"Paper test, big college favorites (90-97c): {n}/{need}"
+        return f"Paper test, {what}: nothing logged yet"
+    s = f"Paper test, {what}: {n}/{need}"
     if n:
         m = sum(st) / n
         s += f", won {sum(x > 0 for x in st)}-{sum(x <= 0 for x in st)}, {100 * m:+.1f}c a share after fees"
@@ -238,7 +245,7 @@ def scorecard_from(data):
             return json.load(open(os.path.join(data, f)))
         except Exception:
             return []
-    return scorecard(jl("auto_log.json"), jl("capper_picks.json"), jl("kalshi_test.json")) + "\n" + fav_line(jl("fav_test.json"))
+    return scorecard(jl("auto_log.json"), jl("capper_picks.json"), jl("kalshi_test.json")) + "\n" + fav_line(jl("fav_test.json")) + "\n" + fav_line(jl("unders_test.json"), "player unders")
 
 
 def verdict_changes(auto, picks, state, kal=()):
@@ -347,13 +354,14 @@ def main(argv=None):
         if cp:
             print(capper_summary(cp))
         newly = newly + new3
-    fp = os.path.join(os.path.dirname(a.auto) or ".", "fav_test.json")
-    if os.path.exists(fp):
-        fav = load(fp)
-        ch4, _, _ = update(fav, a.tags, now, False)
-        if ch4:
-            json.dump(fav, open(fp, "w"), indent=1)
-        print(fav_line(fav))
+    for f, what in (("fav_test.json", "big college favorites (90-97c)"), ("unders_test.json", "player unders")):
+        fp = os.path.join(os.path.dirname(a.auto) or ".", f)
+        if os.path.exists(fp):
+            fav = load(fp)
+            ch4, _, _ = update(fav, a.tags, now, False)
+            if ch4:
+                json.dump(fav, open(fp, "w"), indent=1)
+            print(fav_line(fav, what))
     kp, kal = os.path.join(os.path.dirname(a.auto) or ".", "kalshi_test.json"), []
     if os.path.exists(kp):
         kal = load(kp)

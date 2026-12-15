@@ -162,39 +162,67 @@ def real_cost(token, usd=25.0):
     return None
 
 
-def kalshi_lag(path, events, data, seen, now, gap=0.015, hours=8):
+def kalshi_lag(path, events, data, seen, now, gap=0.015, hours=8, more=()):
     """Paper test: Polymarket's real buying price, fee included, is at least `gap` below Kalshi's price on two scans in a row.
-    Best line per market per game, logged once. Returns newly logged entries."""
+    Best line per market per game, logged once. `more` = extra markets from kalshi_more, kept as their own test. Returns newly logged entries."""
     import kalshi as KA
     try:
         log = json.load(open(path)) if os.path.exists(path) else []
     except Exception:
         return []
     have, cache, best, hot = {e["slot"] for e in log}, {}, {}, {}
-    for q in P.parse_events(events) + KA.esports_quotes(events):
-        if q.mtype not in ("ml", "spread", "total") or not q.start or not timedelta(minutes=3) < q.start - now <= timedelta(hours=hours) or not .2 <= q.ask <= .8:
+    todo = [(q, None, {}, 25, .0201) for q in P.parse_events(events) + KA.esports_quotes(events) if q.mtype in ("ml", "spread", "total")]
+    todo += [(q, k, det, 10, .0301) for q, k, det in more]
+    for q, k, det, usd, wide in todo:
+        if not q.start or not timedelta(minutes=3) < q.start - now <= timedelta(hours=hours) or not .2 <= q.ask <= .8:
             continue
-        slot = game_key(q.event, q.start) + "|" + market_class(q.mtype)
+        slot = game_key(q.event, q.start) + "|" + (market_class(q.mtype) if k is None else q.slot)
         if slot in have:
             continue
-        det = {}
-        k = KA.price(q, data, cache, det)
-        if not k or k[1] - k[0] > .0201 or (k[0] + k[1]) / 2 - P.buy_cost(q.ask) < gap:
+        new_kind = k is not None
+        k = k if new_kind else KA.price(q, data, cache, det)
+        if not k or k[1] - k[0] > wide or (k[0] + k[1]) / 2 - P.buy_cost(q.ask) < gap:
             continue
         hot[q.token] = time.time()
         if time.time() - seen.get(q.token, 0) > 300:
             continue            # first sighting: wait for the next scan, most one-minute gaps are glitches
-        c = real_cost(q.token)
+        c = real_cost(q.token, usd)
+        if new_kind:
+            det = dict(det, group="new", kind=q.mtype)
         e = (k[0] + k[1]) / 2 - P.buy_cost(c) if c else -1
         if e >= gap and (slot not in best or e > best[slot][0]):
             best[slot] = (e, q, c, k, det)
     seen.clear()
     seen.update(hot)
-    new = [{"id": q.token, "token": q.token, "slot": slot, "label": P.label(q), "event": q.event, "slug": q.slug, "start": q.start.isoformat(),
+    new = [{"id": q.token, "token": q.token, "slot": slot, "label": getattr(q, "text", None) or P.label(q), "event": q.event, "slug": q.slug, "start": q.start.isoformat(),
             "entry_ask": round(c, 4), "kalshi": round((k[0] + k[1]) / 2, 4), "edge": round(e, 4), "sport": q.slug.split("-")[0], "t": now.isoformat(), **det} for slot, (e, q, c, k, det) in best.items()]
     if new:
         json.dump(log + new, open(path, "w"), indent=1)
     return new
+
+
+def log_unders(path, more, now):
+    """Paper test: people overpay for player overs, so buy the under when it costs about what Kalshi says it's worth (within 3c, fee included).
+    Best-priced line per player per game, last 90 minutes, $10 at the real ask."""
+    try:
+        log = json.load(open(path)) if os.path.exists(path) else []
+    except Exception:
+        return
+    have, best = {e["slot"] for e in log}, {}
+    for q, k, det in more:
+        if not q.slot.startswith("prop ") or not .2 <= q.ask <= .8 or k[1] - k[0] > .0401 or P.buy_cost(q.ask) - (k[0] + k[1]) / 2 > .03:
+            continue
+        slot = game_key(q.event, q.start) + "|" + q.slot
+        if slot in have:
+            continue
+        c = real_cost(q.token, 10)
+        e = (k[0] + k[1]) / 2 - P.buy_cost(c) if c else -1
+        if e >= -.03 and (slot not in best or e > best[slot][0]):
+            best[slot] = (e, q, c, k, det)
+    if best:
+        log += [{"id": q.token, "token": q.token, "slot": s, "label": q.text, "event": q.event, "slug": q.slug, "start": q.start.isoformat(), "entry_ask": round(c, 4),
+                 "kalshi": round((k[0] + k[1]) / 2, 4), "kind": q.mtype, "sport": q.slug.split("-")[0], "t": now.isoformat(), **det} for s, (e, q, c, k, det) in best.items()]
+        json.dump(log, open(path, "w"), indent=1)
 
 
 def log_favorites(path, events, now):
@@ -279,7 +307,7 @@ def model_status(path, name="Model alerts"):
     try:
         import track_bets as T
         es = json.load(open(path))
-        g = T.grade(T.test_groups(es, [])[name] if name == "Model alerts" else es)
+        g = T.grade(T.test_groups(es, [])[name] if name == "Model alerts" else T.test_groups([], [], es)[name])
         return g["status"].startswith("PASS"), f"Test {g['n']}/{T.NEED_N}: {T.WORDS[g['status']]}"
     except Exception:
         return False, "Test: still testing, bet $0"
@@ -643,9 +671,17 @@ def main(argv=None):
                 except Exception as x:
                     extra = []
                     print("  extra sports failed:", str(x)[:80])
-                for e in kalshi_lag(kp, events + extra, kdata, kseen, now):
+                more = []
+                try:
+                    import kalshi_more as KM
+                    more = KM.quotes(events + extra + P.fetch_window(KM.TAGS, 8, 9), kdata, now)
+                    print("  kalshi extra markets compared:", len(more))
+                    log_unders(os.path.join(os.path.dirname(a.autolog) or ".", "unders_test.json"), more, now)
+                except Exception as x:
+                    print("  extra kalshi markets failed:", type(x).__name__, str(x)[:80])
+                for e in kalshi_lag(kp, events + extra, kdata, kseen, now, more=more):
                     print("  kalshi lag:", e["event"], e["label"], "cost", e["entry_ask"], "kalshi", e["kalshi"])
-                    passed, status = model_status(kp, "Kalshi lag picks")
+                    passed, status = model_status(kp, "Kalshi new markets" if e.get("group") == "new" else "Kalshi lag picks")
                     if passed:
                         alert(f"PM BET 1u: {e['label']}", f"{e['event']}\n{status}\nBuy at {e['entry_ask']:.3f}, never above {max_price(e['kalshi']):.2f}\n"
                               f"Kalshi says {e['kalshi']:.3f}, edge after fee {e['edge'] * 100:+.1f}c", "high")
