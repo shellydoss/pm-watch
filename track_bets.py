@@ -212,13 +212,30 @@ def scorecard(auto, picks):
     return "\n".join(L)
 
 
+def fav_line(es):
+    """Paper test of college favorites at 90-97c. Judged on profit per share, because it buys at the close."""
+    st = [e["payout"] - M.buy_cost(e["entry_ask"], RATE) for e in es if e.get("payout") is not None]
+    n, need = len(st), 300
+    if not es:
+        return "Paper test, big college favorites (90-97c): nothing logged yet"
+    s = f"Paper test, big college favorites (90-97c): {n}/{need}"
+    if n:
+        m = sum(st) / n
+        s += f", won {sum(x > 0 for x in st)}-{sum(x <= 0 for x in st)}, {100 * m:+.1f}c a share after fees"
+        if n >= need:
+            se = (sum((x - m) ** 2 for x in st) / (n - 1) / n) ** .5
+            s += " -> PASSED" if m > 2 * se else " -> FAILED, don't bet"
+            return s
+    return s + " -> still testing, bet $0"
+
+
 def scorecard_from(data):
     def jl(f):
         try:
             return json.load(open(os.path.join(data, f)))
         except Exception:
             return []
-    return scorecard(jl("auto_log.json"), jl("capper_picks.json"))
+    return scorecard(jl("auto_log.json"), jl("capper_picks.json")) + "\n" + fav_line(jl("fav_test.json"))
 
 
 def verdict_changes(auto, picks, state):
@@ -322,6 +339,13 @@ def main(argv=None):
         if cp:
             print(capper_summary(cp))
         newly = newly + new3
+    fp = os.path.join(os.path.dirname(a.auto) or ".", "fav_test.json")
+    if os.path.exists(fp):
+        fav = load(fp)
+        ch4, _, _ = update(fav, a.tags, now, False)
+        if ch4:
+            json.dump(fav, open(fp, "w"), indent=1)
+        print(fav_line(fav))
     print(scorecard(auto, cp))
     vp = os.path.join(os.path.dirname(a.auto) or ".", "test_state.json")
     vs = load(vp) if os.path.exists(vp) else {}

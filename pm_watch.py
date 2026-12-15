@@ -147,6 +147,37 @@ def triggers(rows, info, sent, held, now, a):
     return sorted(((g, s, r) for (g, s), r in best.items()), key=lambda x: -x[2]["safe"])
 
 
+def log_favorites(path, events, now):
+    """Paper test: what if you bought every college favorite at 90-97c just before tip-off? Logs the real cost of $100."""
+    try:
+        log = json.load(open(path)) if os.path.exists(path) else []
+    except Exception:
+        return
+    have, ch = {e["id"] for e in log}, False
+    for q in P.parse_events(events):
+        if q.mtype != "ml" or not q.slug.startswith("cbb-") or q.token in have or not q.start or not .88 <= q.ask <= .98:
+            continue
+        if not timedelta(0) < q.start - now <= timedelta(minutes=12):
+            continue
+        try:
+            asks = P.book(q.token)[1]
+        except Exception:
+            continue
+        need, sh, usd = 100.0, 0.0, 0.0
+        for p, s in sorted(asks):
+            take = min(s, (need - usd) / p)
+            sh, usd = sh + take, usd + take * p
+            if usd >= need - 1e-6:
+                break
+        if usd < need - 1e-6 or not .90 <= usd / sh <= .97:
+            continue
+        log.append({"id": q.token, "token": q.token, "label": f"{q.team or q.side} ML", "event": q.event, "slug": q.slug,
+                    "start": q.start.isoformat(), "entry_ask": round(usd / sh, 4), "t": now.isoformat()})
+        ch = True
+    if ch:
+        json.dump(log, open(path, "w"), indent=1)
+
+
 def ladder_prob(lad, pin):
     """Pinnacle's fair probability for exactly this bet, or None if it doesn't post that line."""
     if pin["mtype"] == "total":
@@ -328,7 +359,7 @@ def main(argv=None):
     ap.add_argument("--max-ref-age", type=float, default=15, help="never alert on sportsbook prices older than this many minutes")
     ap.add_argument("--alert-hours", type=float, default=8, help="only alert on games starting within this many hours")
     ap.add_argument("--max-edge", type=float, default=0.07, help="skip edges bigger than this: almost always news or a data error")
-    ap.add_argument("--max-drop", type=float, default=0.02, help="skip if this share's price fell this much in the last hour (likely news)")
+    ap.add_argument("--max-drop", type=float, default=1.0, help="skip if this share's price fell this much in the last hour. Off: past games show drops do not continue")
     a = ap.parse_args(argv)
     if a.ntfy:
         a.ntfy = a.ntfy.strip()
@@ -487,7 +518,7 @@ def main(argv=None):
                 if not ref:
                     continue
                 mv = P.recent_move(r["token"])
-                if mv is None or mv <= -a.max_drop:
+                if mv is not None and mv <= -a.max_drop:
                     checked[ck] = (time.time(), r["edge"])
                     count("no price history" if mv is None else "skipped, price had just dropped")
                     continue
@@ -518,13 +549,13 @@ def main(argv=None):
                     print("  suspicious:", r["event"], r["label"], "ask", r["ask"], "fair", round(r["fair"], 3))
                     continue
                 mv = P.recent_move(r["token"])
-                if mv is None or mv <= -a.max_drop:
+                if mv is not None and mv <= -a.max_drop:
                     count("no price history" if mv is None else "skipped, price had just dropped")
                     continue
                 q = info[r["token"]]
                 sent.setdefault(g, {"t": time.time(), "u": {}})["u"][slot] = u
                 count("alerts sent")
-                mark_sent(a.autolog, r, u, {"pin": {"sk": ref["sk"], "id": ref["id"], "mtype": q.mtype, "team": P.book_name(q.team or q.side, q, ref) if slot == "side" else "",
+                mark_sent(a.autolog, r, u, {"move60": None if mv is None else round(mv, 4), "pin": {"sk": ref["sk"], "id": ref["id"], "mtype": q.mtype, "team": P.book_name(q.team or q.side, q, ref) if slot == "side" else "",
                                                     "line": q.line, "ou": q.ou}})
                 d = r.get("depth_usd", 0)
                 tt = f"{u:g}u" + (f" / ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "")
@@ -534,6 +565,8 @@ def main(argv=None):
                       f"{r['event']}\n{status}\nSuggested size: {usz}\nBuy at {r['ask']:.3f}, never above {max_price(r['fair']):.2f}\n"
                       f"Pinnacle fair {r['fair']:.3f}  edge after fee {r['edge'] * 100:+.1f}c\nDepth ${0 if d == float('inf') else d:,.0f}", "high")
             pinnacle_closes(now)
+            if a.autolog:
+                log_favorites(os.path.join(os.path.dirname(a.autolog) or ".", "fav_test.json"), events, now)
             scans += 1
             for t, d in census(events).items():
                 if d["n"] >= cen.get(t, {}).get("n", 0):
