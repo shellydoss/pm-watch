@@ -24,3 +24,8 @@ Research on past games (Dec 2026), see research/:
 - Weather outcomes priced 50-65c at 9am local looked like +2-4c in both halves. All of it came from daily LOW markets (88% winners at ~52c):
   the low had already happened and sellers had pulled out, so the "price" was the middle of an empty book. Daily highs: -0.6c. Not tradeable.
   Lesson: never trust a midpoint without checking the order book behind it.
+- Kalshi vs Polymarket, minute by minute, Dec 8-15 2026 (321 moneylines, 1,468 spreads/totals): Polymarket follows Kalshi's moves.
+  Buying when Kalshi is 2c+ higher gained about 1-2c to the close, roughly what the spread and fee cost, so break-even at best.
+  Bigger "gaps" were mostly one-minute glitches or empty books. Forward test with real order-book prices: data/kalshi_test.json.
+- On 17 logged NBA picks from Dec 14, Kalshi's price missed the close by 2.2c on average, our Pinnacle-based fair price by 5.4c.
+  Model alerts now also need Kalshi to agree.

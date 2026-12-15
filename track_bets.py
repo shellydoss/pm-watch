@@ -163,9 +163,9 @@ def limit_filled(e, start):
         return None
 
 
-def test_groups(auto, picks):
+def test_groups(auto, picks, kal=()):
     """Everything on trial: the alerts actually sent, and each capper."""
-    g = {"Model alerts": [dict(e, entry_ask=e["sent_ask"]) for e in auto if e.get("sent_ask")]}
+    g = {"Model alerts": [dict(e, entry_ask=e["sent_ask"]) for e in auto if e.get("sent_ask")], "Kalshi lag picks": list(kal)}
     for p in picks:
         g.setdefault(f"Capper {p.get('capper', '?')}", []).append(p)
     return g
@@ -190,9 +190,9 @@ WORDS = {"COLLECTING": "still testing, bet $0", "FAIL": "FAILED the test, don't 
          "PASS2": "PASSED with 100+, bet 2% of bankroll per pick"}
 
 
-def scorecard(auto, picks):
+def scorecard(auto, picks, kal=()):
     L = [f"SCORECARD (needs {NEED_N} settled picks averaging +{NEED_MOVE:g}c or better)"]
-    for name, es in test_groups(auto, picks).items():
+    for name, es in test_groups(auto, picks, kal).items():
         g = grade(es)
         s = f"- {name}: {g['n']}/{NEED_N}"
         if g["n"]:
@@ -235,13 +235,13 @@ def scorecard_from(data):
             return json.load(open(os.path.join(data, f)))
         except Exception:
             return []
-    return scorecard(jl("auto_log.json"), jl("capper_picks.json")) + "\n" + fav_line(jl("fav_test.json"))
+    return scorecard(jl("auto_log.json"), jl("capper_picks.json"), jl("kalshi_test.json")) + "\n" + fav_line(jl("fav_test.json"))
 
 
-def verdict_changes(auto, picks, state):
+def verdict_changes(auto, picks, state, kal=()):
     """Messages for anything that just passed or failed. Re-judged every 10 settled picks so it can't flip-flop daily."""
     out = []
-    for name, es in test_groups(auto, picks).items():
+    for name, es in test_groups(auto, picks, kal).items():
         g, old = grade(es), state.get(name, {"n": 0, "status": "COLLECTING"})
         if g["status"] == "COLLECTING" or (old["n"] and g["n"] < old["n"] + 10):
             continue
@@ -346,10 +346,16 @@ def main(argv=None):
         if ch4:
             json.dump(fav, open(fp, "w"), indent=1)
         print(fav_line(fav))
-    print(scorecard(auto, cp))
+    kp, kal = os.path.join(os.path.dirname(a.auto) or ".", "kalshi_test.json"), []
+    if os.path.exists(kp):
+        kal = load(kp)
+        ch5, _, _ = update(kal, a.tags, now, False)
+        if ch5:
+            json.dump(kal, open(kp, "w"), indent=1)
+    print(scorecard(auto, cp, kal))
     vp = os.path.join(os.path.dirname(a.auto) or ".", "test_state.json")
     vs = load(vp) if os.path.exists(vp) else {}
-    msgs = verdict_changes(auto, cp, vs)
+    msgs = verdict_changes(auto, cp, vs, kal)
     if vs:
         json.dump(vs, open(vp, "w"), indent=1)
     if msgs and not a.no_alert:

@@ -147,6 +147,55 @@ def triggers(rows, info, sent, held, now, a):
     return sorted(((g, s, r) for (g, s), r in best.items()), key=lambda x: -x[2]["safe"])
 
 
+def real_cost(token, usd=100.0):
+    """Average price actually paid to buy `usd` of this share right now, from the live order book, or None if there isn't enough."""
+    try:
+        asks = sorted(P.book(token)[1])
+    except Exception:
+        return None
+    sh = spent = 0.0
+    for p, s in asks:
+        take = min(s, (usd - spent) / p)
+        sh, spent = sh + take, spent + take * p
+        if spent >= usd - 1e-6:
+            return spent / sh
+    return None
+
+
+def kalshi_lag(path, events, data, seen, now, gap=0.015, hours=8):
+    """Paper test: Polymarket's real buying price, fee included, is at least `gap` below Kalshi's price on two scans in a row.
+    Best line per market per game, logged once. Returns newly logged entries."""
+    import kalshi as KA
+    try:
+        log = json.load(open(path)) if os.path.exists(path) else []
+    except Exception:
+        return []
+    have, cache, best, hot = {e["slot"] for e in log}, {}, {}, {}
+    for q in P.parse_events(events):
+        if q.mtype not in ("ml", "spread", "total") or not q.start or not timedelta(minutes=3) < q.start - now <= timedelta(hours=hours) or not .2 <= q.ask <= .8:
+            continue
+        slot = game_key(q.event, q.start) + "|" + market_class(q.mtype)
+        if slot in have:
+            continue
+        k = KA.price(q, data, cache)
+        if not k or k[1] - k[0] > .0201 or (k[0] + k[1]) / 2 - P.buy_cost(q.ask) < gap:
+            continue
+        hot[q.token] = time.time()
+        if time.time() - seen.get(q.token, 0) > 300:
+            continue            # first sighting: wait for the next scan, most one-minute gaps are glitches
+        c = real_cost(q.token)
+        e = (k[0] + k[1]) / 2 - P.buy_cost(c) if c else -1
+        if e >= gap and (slot not in best or e > best[slot][0]):
+            best[slot] = (e, q, c, k)
+    seen.clear()
+    seen.update(hot)
+    new = [{"id": q.token, "token": q.token, "slot": slot, "label": P.label(q), "event": q.event, "slug": q.slug, "start": q.start.isoformat(),
+            "entry_ask": round(c, 4), "kalshi": round((k[0] + k[1]) / 2, 4), "edge": round(e, 4), "t": now.isoformat()} for slot, (e, q, c, k) in best.items()]
+    if new:
+        json.dump(log + new, open(path, "w"), indent=1)
+    return new
+
+
 def log_favorites(path, events, now):
     """Paper test: what if you bought every college favorite at 90-97c just before tip-off? Logs the real cost of $100."""
     try:
@@ -224,11 +273,12 @@ def auto_text(path):
         return ""
 
 
-def model_status(path):
+def model_status(path, name="Model alerts"):
     """(passed, text) for the model's own test, shown on every alert."""
     try:
         import track_bets as T
-        g = T.grade(T.test_groups(json.load(open(path)), [])["Model alerts"])
+        es = json.load(open(path))
+        g = T.grade(T.test_groups(es, [])[name] if name == "Model alerts" else es)
         return g["status"].startswith("PASS"), f"Test {g['n']}/{T.NEED_N}: {T.WORDS[g['status']]}"
     except Exception:
         return False, "Test: still testing, bet $0"
@@ -358,6 +408,7 @@ def main(argv=None):
     ap.add_argument("--game-cap", type=float, default=1.5, help="max units across all bets on one game")
     ap.add_argument("--max-ref-age", type=float, default=15, help="never alert on sportsbook prices older than this many minutes")
     ap.add_argument("--alert-hours", type=float, default=8, help="only alert on games starting within this many hours")
+    ap.add_argument("--kalshi-min", type=float, default=0.005, help="Kalshi's price must be at least this much above Polymarket's ask")
     ap.add_argument("--max-edge", type=float, default=0.07, help="skip edges bigger than this: almost always news or a data error")
     ap.add_argument("--max-drop", type=float, default=1.0, help="skip if this share's price fell this much in the last hour. Off: past games show drops do not continue")
     a = ap.parse_args(argv)
@@ -396,6 +447,7 @@ def main(argv=None):
     bud = st.get("bud", {})                  # credits spent today against a daily allowance
     tally = st.get("tally", {})              # why alerts were or weren't sent, for the daily summary
     last_ping = st.get("last_ping", 0)
+    kseen = st.get("kseen", {})              # tokens that looked cheap against Kalshi on the last scan
     sent = {k: v for k, v in st.get("sent", {}).items() if time.time() - v["t"] < 4 * 86400}   # one alert per market per game
     fails, scans, last_hb = st.get("fails", 0), st.get("scans", 0), st.get("last_hb", time.time())
     warned_low = st.get("warned_low", False)
@@ -413,7 +465,7 @@ def main(argv=None):
     def save():
         if not a.state:
             return
-        json.dump({"refs": _enc(refs), "pulled": pulled, "checked": checked, "bud": bud, "tally": tally, "last_ping": last_ping, "sent": sent, "fails": fails, "scans": scans,
+        json.dump({"refs": _enc(refs), "pulled": pulled, "checked": checked, "bud": bud, "tally": tally, "last_ping": last_ping, "kseen": kseen, "sent": sent, "fails": fails, "scans": scans,
                    "last_hb": last_hb, "warned_low": warned_low, "credits": credits(),
                    "hist": hist[-6000:], "last_sum": last_sum, "cen": cen}, open(a.state, "w"))
     print(f"Watching every {a.interval:g} min. Odds credits are paced to last the month. Ctrl-C to stop.")
@@ -506,9 +558,25 @@ def main(argv=None):
             autolog(a.autolog, rows, events, a.hurdle, now)
             held = lambda ev, s: held_units(a.held, ev, s, a.unit_dollars)
             units = lambda: {g: v["u"] for g, v in sent.items()}
+            import kalshi as KA
+            kdata, kcache = KA.load(), {}
+
+            def kalshi_agrees(tok, ask):
+                """Kalshi must also say this share is worth more than it costs. In December it was far closer to the close than our estimate."""
+                k = KA.price(info[tok], kdata, kcache)
+                if not k or k[1] - k[0] > 0.04:
+                    count("no Kalshi price to check")
+                    return False
+                if (k[0] + k[1]) / 2 < ask + a.kalshi_min:
+                    count("Kalshi disagreed")
+                    return False
+                return True
             for g, slot, r in triggers(rows, info, units(), held, now, a):
                 ck, old = f"{g}|{slot}", checked.get(f"{g}|{slot}")
                 if old and time.time() - old[0] < 1800 and r["edge"] < old[1] + 0.01:
+                    continue
+                if not kalshi_agrees(r["token"], r["ask"]):      # free, so it comes before spending any odds credits
+                    checked[ck] = (time.time(), r["edge"])
                     continue
                 cost = 1 if slot == "total" else 2
                 if budget(now) < cost:
@@ -544,6 +612,8 @@ def main(argv=None):
                     count("no real edge at the exact line")
                     continue
                 r, g, slot, u, unote = new[0]
+                if not kalshi_agrees(r["token"], r["ask"]):
+                    continue
                 if r["edge"] > a.max_edge:
                     count("edge too big to be real, skipped")
                     print("  suspicious:", r["event"], r["label"], "ask", r["ask"], "fair", round(r["fair"], 3))
@@ -566,6 +636,13 @@ def main(argv=None):
                       f"Pinnacle fair {r['fair']:.3f}  edge after fee {r['edge'] * 100:+.1f}c\nDepth ${0 if d == float('inf') else d:,.0f}", "high")
             pinnacle_closes(now)
             if a.autolog:
+                kp = os.path.join(os.path.dirname(a.autolog) or ".", "kalshi_test.json")
+                for e in kalshi_lag(kp, events, kdata, kseen, now):
+                    print("  kalshi lag:", e["event"], e["label"], "cost", e["entry_ask"], "kalshi", e["kalshi"])
+                    passed, status = model_status(kp, "Kalshi lag picks")
+                    if passed:
+                        alert(f"PM BET 1u: {e['label']}", f"{e['event']}\n{status}\nBuy at {e['entry_ask']:.3f}, never above {max_price(e['kalshi']):.2f}\n"
+                              f"Kalshi says {e['kalshi']:.3f}, edge after fee {e['edge'] * 100:+.1f}c", "high")
                 log_favorites(os.path.join(os.path.dirname(a.autolog) or ".", "fav_test.json"), events, now)
             scans += 1
             for t, d in census(events).items():
