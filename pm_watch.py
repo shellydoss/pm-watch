@@ -130,13 +130,54 @@ def pick_alerts(rows, info, sent, held, hurdle, min_safe, min_depth, game_cap):
     return out
 
 
-def mark_sent(path, r, u):
+def triggers(rows, info, sent, held, now, a):
+    """Cheap first look (may use estimated lines): best-looking row per game and market that is still open to us."""
+    best = {}
+    for r in rows:
+        q = info.get(r["token"])
+        if not q or not q.start or r["edge"] < a.hurdle or r.get("depth_usd", 0) < a.min_depth:
+            continue
+        if not now < q.start <= now + timedelta(hours=a.alert_hours):
+            continue
+        g, slot = game_key(r["event"], q.start), market_class(q.mtype)
+        if slot in sent.get(g, {}) or slot in held(r["event"], q.start):
+            continue
+        if (g, slot) not in best or r["edge"] > best[(g, slot)]["edge"]:
+            best[(g, slot)] = r
+    return sorted(((g, s, r) for (g, s), r in best.items()), key=lambda x: -x[2]["edge"])
+
+
+def ladder_prob(lad, pin):
+    """Pinnacle's fair probability for exactly this bet, or None if it doesn't post that line."""
+    if pin["mtype"] == "total":
+        p = next((f for pt, f in lad["totals"] if abs(pt - pin["line"]) < 1e-6), None)
+        return None if p is None else (p if pin["ou"] == "over" else 1 - p)
+    if pin["mtype"] == "spread":
+        t = P.M.closest(pin["team"], list(lad["spreads"]))
+        return next((f for pt, f in lad["spreads"].get(t, []) if abs(pt - pin["line"]) < 1e-6), None)
+    t = P.M.closest(pin["team"], list(lad["h2h"]))
+    return lad["h2h"].get(t)
+
+
+def month_days_left(now):
+    nxt = datetime(now.year + (now.month == 12), now.month % 12 + 1, 1, tzinfo=timezone.utc)
+    return max((nxt - now).total_seconds() / 86400, 1.0)
+
+
+def max_price(fair, rate=P.SPORTS_TAKER_RATE, keep=0.01):
+    """Highest whole-cent price that still leaves 1c of edge after the fee."""
+    c = [p / 100 for p in range(1, 100) if P.buy_cost(p / 100, rate) <= fair - keep + 1e-9]
+    return max(c) if c else 0.0
+
+
+def mark_sent(path, r, u, extra=None):
     """Flag the logged entry as an alert that was really sent, so results can be judged separately."""
     try:
         log = json.load(open(path))
         for e in log:
             if e["id"] == r["token"]:
-                e.update(sent_u=u, sent_ask=r["ask"])
+                e.update(sent_u=u, sent_ask=r["ask"], sent_bid=r.get("bid"), sent_fair=round(r["fair"], 4),
+                         sent_t=datetime.now(timezone.utc).isoformat(), **(extra or {}))
         json.dump(log, open(path, "w"), indent=1)
     except Exception as e:
         print("  mark_sent failed:", str(e)[:80])
@@ -272,7 +313,7 @@ def main(argv=None):
     ap.add_argument("--state", help="JSON file that remembers sportsbook prices and sent alerts between runs (for cloud/cron use)")
     ap.add_argument("--interval", type=float, default=5, help="minutes between Polymarket scans (free)")
     ap.add_argument("--ref-minutes", type=float, default=30, help="minutes between sportsbook refreshes (costs credits)")
-    ap.add_argument("--min-credits", type=float, default=40, help="stop refreshing sportsbook odds below this")
+    ap.add_argument("--min-credits", type=float, default=10, help="stop refreshing sportsbook odds below this")
     ap.add_argument("--heartbeat-hours", type=float, default=4)
     ap.add_argument("--sports", default=SPORTS); ap.add_argument("--tags", default=TAGS); ap.add_argument("--books", default=BOOKS)
     ap.add_argument("--pages", type=int, default=3); ap.add_argument("--max-hours", type=float, default=48)
@@ -285,6 +326,8 @@ def main(argv=None):
     ap.add_argument("--min-depth", type=float, default=100, help="alert only if this many dollars can be bought at the edge")
     ap.add_argument("--game-cap", type=float, default=1.5, help="max units across all bets on one game")
     ap.add_argument("--max-ref-age", type=float, default=15, help="never alert on sportsbook prices older than this many minutes")
+    ap.add_argument("--alert-hours", type=float, default=8, help="only alert on games starting within this many hours")
+    ap.add_argument("--max-drop", type=float, default=0.02, help="skip if this share's price fell this much in the last hour (likely news)")
     a = ap.parse_args(argv)
     if a.ntfy:
         a.ntfy = a.ntfy.strip()
@@ -315,13 +358,22 @@ def main(argv=None):
             st = json.load(open(a.state))
         except Exception:
             st = {}
-    refs, refs_t = _dec(st.get("refs", [])), st.get("refs_t", 0.0)
+    refs = [r for r in _dec(st.get("refs", [])) if r.get("sk") and r.get("id") and r.get("got")]
+    pulled = st.get("pulled", {})            # league -> time of last full pull
+    checked = {k: v for k, v in st.get("checked", {}).items() if time.time() - v[0] < 86400}
+    bud = st.get("bud", {})                  # credits spent today against a daily allowance
+    tally = st.get("tally", {})              # why alerts were or weren't sent, for the daily summary
+    last_ping = st.get("last_ping", 0)
     sent = {k: v for k, v in st.get("sent", {}).items() if time.time() - v["t"] < 4 * 86400}   # one alert per market per game
     fails, scans, last_hb = st.get("fails", 0), st.get("scans", 0), st.get("last_hb", time.time())
     warned_low = st.get("warned_low", False)
     hist, last_sum, cen = st.get("hist", []), st.get("last_sum", 0), st.get("cen", {})
+
+    def checks_text():
+        return "Checks since last summary: " + (", ".join(f"{k} {v}" for k, v in sorted(tally.items(), key=lambda kv: -kv[1])) or "none")
+
     if a.summary_now:
-        alert("PM daily summary", auto_text(a.autolog) + "\n\n" + summarize(hist) + "\n\n" + census_text(cen), "default")
+        alert("PM daily summary", auto_text(a.autolog) + "\n\n" + checks_text() + "\n\n" + summarize(hist) + "\n\n" + census_text(cen), "default")
         return
     if "credits" in st:
         P.HDR["x-requests-remaining"] = str(st["credits"])
@@ -329,24 +381,84 @@ def main(argv=None):
     def save():
         if not a.state:
             return
-        json.dump({"refs": _enc(refs), "refs_t": refs_t, "sent": sent, "fails": fails, "scans": scans,
+        json.dump({"refs": _enc(refs), "pulled": pulled, "checked": checked, "bud": bud, "tally": tally, "last_ping": last_ping, "sent": sent, "fails": fails, "scans": scans,
                    "last_hb": last_hb, "warned_low": warned_low, "credits": credits(),
                    "hist": hist[-6000:], "last_sum": last_sum, "cen": cen}, open(a.state, "w"))
-    print(f"Watching every {a.interval:g} min. Sportsbook refresh every {a.ref_minutes:g} min. Ctrl-C to stop.")
+    print(f"Watching every {a.interval:g} min. Odds credits are paced to last the month. Ctrl-C to stop.")
 
-    def refresh():
-        nonlocal refs, refs_t, warned_low
+    def count(k):
+        tally[k] = tally.get(k, 0) + 1
+
+    def budget(now):
+        """Credits still allowed today. The day rolls over at 10:00 UTC, when US games are done."""
+        nonlocal last_ping, warned_low
+        if time.time() - last_ping > 3600:      # free call: learns the true balance, including the monthly reset
+            last_ping = time.time()
+            try:
+                P.http_json(f"{P.ODDS}/sports/?apiKey={a.odds_key}")
+            except Exception as e:
+                print("  credit check failed:", type(e).__name__)
         c = credits()
-        if c is not None and c < a.min_credits:
+        if c is None:
+            return 0.0
+        day = (now - timedelta(hours=10)).strftime("%Y-%m-%d")
+        if bud.get("day") != day or c > bud.get("start", 0) + 20:      # new day, or the plan was reset/upgraded
+            bud.update(day=day, start=c, allow=max(0.0, (c - a.min_credits) / month_days_left(now)))
+        if c <= a.min_credits:
             if not warned_low:
                 warned_low = True
-                alert("PM watch: credits low", f"Odds API credits left: {c:g}. Sportsbook refresh paused.", "high")
-            return False
-        sp = active_sports(a.odds_key, wanted, a.max_hours)
-        print(f"  refreshing sportsbook odds for {len(sp)} leagues in season with games (~{3 * len(sp)} credits)")
-        refs = P.fetch_reference(a.odds_key, sp, a.books) if sp else []
-        refs_t = time.time()
-        return True
+                alert("PM watch: credits low", f"Odds API credits left: {c:g}. Paused until they reset on the 1st.", "high")
+            return 0.0
+        warned_low = False
+        return bud["allow"] - (bud["start"] - c)
+
+    def pull_leagues(now):
+        """Main lines for leagues with a game soon: the cheap first look. About half the daily allowance."""
+        nonlocal refs
+        left = budget(now)
+        if left < 3:
+            return
+        if time.time() - pulled.get("_look", 0) < 600:
+            return
+        pulled["_look"] = time.time()
+        soon = active_sports(a.odds_key, wanted, a.alert_hours)      # free
+        if not soon:
+            return
+        per_day = max(1.0, 0.5 * bud["allow"] / (3 * len(soon)))
+        gap = max(180.0, a.alert_hours * 3600 / per_day)
+        for s in sorted(soon, key=lambda s: pulled.get(s, 0)):
+            if left < 3 or time.time() - pulled.get(s, 0) < gap:
+                continue
+            got = P.fetch_reference(a.odds_key, [s], a.books)
+            pulled[s], left = time.time(), left - 3
+            if got:
+                refs = [r for r in refs if r["sk"] != s] + got
+            print(f"  pulled {s}: {len(got)} games, next in {gap / 60:.0f} min")
+
+    def pinnacle_closes(now):
+        """One last Pinnacle price just before each sent alert's game: the tougher test."""
+        if not a.autolog or not os.path.exists(a.autolog):
+            return
+        log, ch = json.load(open(a.autolog)), False
+        for e in log:
+            pin, start = e.get("pin"), P.parse_time(e.get("start"))
+            if not pin or not start or not now < start:
+                continue
+            mins, had = (start - now).total_seconds() / 60, e.get("pin_min")
+            if not (mins <= 15 and (had is None or had > 15) or mins <= 60 and had is None):
+                continue
+            if (credits() or 0) <= a.min_credits:
+                break
+            e["pin_min"], ch = round(mins), True
+            try:
+                lad = P.pinnacle_ladder(a.odds_key, {"sk": pin["sk"], "id": pin["id"]}, "total" if pin["mtype"] == "total" else "side")
+                p = ladder_prob(lad, pin) if lad else None
+                if p is not None:
+                    e["pin_close"] = round(p, 4)
+            except Exception as x:
+                print("  pinnacle close failed:", type(x).__name__)
+        if ch:
+            json.dump(log, open(a.autolog, "w"), indent=1)
 
     while True:
         t0 = time.time()
@@ -354,50 +466,85 @@ def main(argv=None):
             now = datetime.now(timezone.utc)
             with contextlib.redirect_stdout(io.StringIO()):
                 events = P.fetch_window(tags, a.pages, a.max_hours + 6)
-            if time.time() - refs_t > a.ref_minutes * 60:
-                refresh()
-            stale = (time.time() - refs_t) > 3 * a.ref_minutes * 60 + 600
-            rows = [] if (stale or not refs) else P.taker_report(a, events, refs, now, quiet=True)
+            pull_leagues(now)
+            refs = [r for r in refs if time.time() - r["got"] < 10 * 3600 and r.get("start") and r["start"] > now]
+            rows = P.taker_report(a, events, refs, now, quiet=True) if refs else []
             bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
-            info = {q.token: (q.mtype, q.start) for q in P.parse_events(events)}
-
-            def picks():
-                return pick_alerts(rows, info, {g: v["u"] for g, v in sent.items()},
-                                   lambda ev, s: held_units(a.held, ev, s, a.unit_dollars),
-                                   a.hurdle, a.min_safe, a.min_depth, a.game_cap)
-            new = picks()
-            # re-check against fresh sportsbook prices, but only when an alert would go out (others must not burn credits)
-            if new and time.time() - refs_t > 600 and refresh():
-                rows = P.taker_report(a, events, refs, now, quiet=True)
-                bets = [r for r in rows if r["safe"] > 0 and r["edge"] >= a.hurdle]
-                new = picks()
+            info = {q.token: q for q in P.parse_events(events)}
             autolog(a.autolog, rows, events, a.hurdle, now)
-            if new and time.time() - refs_t > a.max_ref_age * 60:
-                print(f"  {len(new)} alert(s) held back: sportsbook prices are too old to trust")
-                new = []
-            for r, g, slot, u, unote in new:
+            held = lambda ev, s: held_units(a.held, ev, s, a.unit_dollars)
+            units = lambda: {g: v["u"] for g, v in sent.items()}
+            for g, slot, r in triggers(rows, info, units(), held, now, a):
+                ck, old = f"{g}|{slot}", checked.get(f"{g}|{slot}")
+                if old and time.time() - old[0] < 1800 and r["edge"] < old[1] + 0.01:
+                    continue
+                cost = 1 if slot == "total" else 2
+                if budget(now) < cost:
+                    print("  daily credit allowance used; not checking", r["label"])
+                    continue
+                ref = P.game_for(info[r["token"]], refs)
+                if not ref:
+                    continue
+                mv = P.recent_move(r["token"])
+                if mv is None or mv <= -a.max_drop:
+                    checked[ck] = (time.time(), r["edge"])
+                    count("no price history" if mv is None else "skipped, price had just dropped")
+                    continue
+                checked[ck] = (time.time(), r["edge"])
+                count("exact Pinnacle checks")
+                lad = P.pinnacle_ladder(a.odds_key, ref, slot)
+                if not lad:
+                    count("Pinnacle had no line")
+                    continue
+                for x in refs:      # later first looks on this game now use the exact lines
+                    if x is ref:
+                        x.update({k: lad[k] for k in (("totals",) if slot == "total" else ("h2h", "spreads")) if lad[k]})
+                        if x["src"] != "pinnacle":
+                            x["src"] = "mixed"
+                if time.time() - lad["seen"] > a.max_ref_age * 60:
+                    count("Pinnacle price too old")
+                    continue
+                one = [ev for ev in events if ev.get("title") == r["event"]]
+                exact = [x for x in P.taker_report(a, one, [lad], now, quiet=True) if x["src"] == "pinnacle"]      # exact lines only
+                exact = [x for x in exact if x["token"] in info and game_key(x["event"], info[x["token"]].start) == g]
+                autolog(a.autolog, exact, events, a.hurdle, now)
+                new = pick_alerts(exact, {t: (q.mtype, q.start) for t, q in info.items()}, units(), held,
+                                  a.hurdle, a.min_safe, a.min_depth, a.game_cap)
+                if not new:
+                    count("no real edge at the exact line")
+                    continue
+                r, g, slot, u, unote = new[0]
+                mv = P.recent_move(r["token"])
+                if mv is None or mv <= -a.max_drop:
+                    count("no price history" if mv is None else "skipped, price had just dropped")
+                    continue
+                q = info[r["token"]]
                 sent.setdefault(g, {"t": time.time(), "u": {}})["u"][slot] = u
-                mark_sent(a.autolog, r, u)
+                count("alerts sent")
+                mark_sent(a.autolog, r, u, {"pin": {"sk": ref["sk"], "id": ref["id"], "mtype": q.mtype, "team": q.team or q.side,
+                                                    "line": q.line, "ou": q.ou}})
                 d = r.get("depth_usd", 0)
                 tt = f"{u:g}u" + (f" / ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "")
                 usz = f"{u:g}u" + (f" = ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "") + unote
                 passed, status = model_status(a.autolog)
                 alert(f"PM BET {tt}: {r['label']}" if passed else f"PM PICK (track only): {r['label']}",
-                      f"{r['event']}\n{status}\nSuggested size: {usz}\nBuy at {r['ask']:.3f} (all-in {r['all_in']:.3f})\nFair {r['fair']:.3f}  edge {r['edge'] * 100:+.1f} pts  safe {r['safe'] * 100:+.1f}\n"
-                      f"Depth ${0 if d == float('inf') else d:,.0f}  ref {int((time.time() - refs_t) / 60)}m old", "high")
+                      f"{r['event']}\n{status}\nSuggested size: {usz}\nBuy at {r['ask']:.3f}, never above {max_price(r['fair']):.2f}\n"
+                      f"Pinnacle fair {r['fair']:.3f}  edge after fee {r['edge'] * 100:+.1f}c\nDepth ${0 if d == float('inf') else d:,.0f}", "high")
+            pinnacle_closes(now)
             scans += 1
             for t, d in census(events).items():
                 if d["n"] >= cen.get(t, {}).get("n", 0):
                     cen[t] = d
-            if refs and not stale:
+            if refs:
                 top = max(rows, key=lambda r: r["edge"]) if rows else None
                 hist.append({"t": int(time.time()), "pos": len(rows), "bet": len(bets),
                              "e": round(top["edge"], 4) if top else 0, "s": round(top["safe"], 4) if top else -1,
                              "l": top["label"] if top else ""})
             if datetime.now(timezone.utc).hour == 14 and time.time() - last_sum > 20 * 3600 and hist:
                 last_sum = time.time()
-                alert("PM daily summary", auto_text(a.autolog) + "\n\n" + summarize(hist) + "\n\n" + census_text(cen), "default")
+                alert("PM daily summary", auto_text(a.autolog) + "\n\n" + checks_text() + "\n\n" + summarize(hist) + "\n\n" + census_text(cen), "default")
                 cen = {}
+                tally.clear()
             fails = 0
             c = credits()
             print(f"{datetime.now().strftime('%H:%M')} scan: {len(events)} events, {len(refs)} ref games, "

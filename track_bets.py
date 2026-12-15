@@ -151,6 +151,18 @@ def capper_summary(picks):
     return "\n".join(L)
 
 
+def limit_filled(e, start):
+    """Would a fee-free limit order at the bid have filled before the game? Counted only if the price traded below it."""
+    try:
+        s0, s1 = int(datetime.fromisoformat(e["sent_t"]).timestamp()), int(start.timestamp())
+        h = P.http_json(f"{HISTORY}?token_id={e['token']}&start={s0}&end={s1}&bucket_seconds=60").get("data") or []
+        px = [x["price"] for x in h if 0 < x["price"] < 1 and x["timestamp"] <= s1]
+        return min(px) < e["sent_bid"] if px else None
+    except Exception as x:
+        print("  limit check failed:", str(x)[:80])
+        return None
+
+
 def test_groups(auto, picks):
     """Everything on trial: the alerts actually sent, and each capper."""
     g = {"Model alerts": [dict(e, entry_ask=e["sent_ask"]) for e in auto if e.get("sent_ask")]}
@@ -166,8 +178,12 @@ def grade(es):
     n = len(ok)
     mv = sum(100 * (e["close_mid"] - e["entry_ask"]) for e in ok) / n if n else None
     usd = UNIT * sum((e["payout"] - M.buy_cost(e["entry_ask"], RATE)) / M.buy_cost(e["entry_ask"], RATE) for e in st)
-    status = "COLLECTING" if n < NEED_N else "FAIL" if mv < NEED_MOVE else "PASS2" if n >= 100 and usd > 0 else "PASS"
-    return {"n": n, "move": mv, "usd": usd, "won": sum(1 for e in st if e["payout"]), "settled": len(st), "status": status}
+    pin = [100 * (e["pin_close"] - M.buy_cost(e["entry_ask"], RATE)) for e in es if e.get("pin_close") is not None and e.get("entry_ask")]
+    pe = sum(pin) / len(pin) if pin else None
+    bad_pin = len(pin) >= 20 and pe <= 0          # must also beat Pinnacle's closing price after the fee
+    status = "COLLECTING" if n < NEED_N else "FAIL" if mv < NEED_MOVE or bad_pin else "PASS2" if n >= 100 and usd > 0 else "PASS"
+    return {"n": n, "move": mv, "usd": usd, "won": sum(1 for e in st if e["payout"]), "settled": len(st), "status": status,
+            "pin_n": len(pin), "pin": pe}
 
 
 WORDS = {"COLLECTING": "still testing, bet $0", "FAIL": "FAILED the test, don't bet", "PASS": "PASSED, bet 1% of bankroll per pick",
@@ -185,7 +201,14 @@ def scorecard(auto, picks):
             s += f", record {g['won']}-{g['settled'] - g['won']}, {du(g['usd'])} at 1u each"
         if g["settled"] > g["n"]:
             s += f" ({g['settled'] - g['n']} had no game-time price)"
+        if g["pin_n"]:
+            s += f", vs Pinnacle close after fee {g['pin']:+.1f}c ({g['pin_n']})"
         L.append(s + f" -> {WORDS[g['status']]}")
+        lim = [e for e in es if e.get("limit_fill") is not None and e.get("close_mid") is not None]
+        if lim:
+            f = [e for e in lim if e["limit_fill"]]
+            L.append(f"  Limit-order version (no fee): {len(f)}/{len(lim)} filled" +
+                     (f", avg {sum(100 * (e['close_mid'] - e['sent_bid']) for e in f) / len(f):+.1f}c" if f else ""))
     return "\n".join(L)
 
 
@@ -257,6 +280,8 @@ def update(bets, tags, now, need_find, events=None):
                 c = closing_price(b["token"], start)
                 if c:
                     b.update(close_mid=round(c["price"], 4), close_t=datetime.fromtimestamp(c["timestamp"], timezone.utc).isoformat(), close_final=True)
+                    if b.get("sent_bid") and b.get("sent_t"):
+                        b["limit_fill"] = limit_filled(b, start)
                     changed = True
             if now > start + timedelta(hours=2):
                 v = settled_payout(b)

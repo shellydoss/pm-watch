@@ -287,18 +287,59 @@ def fetch_reference(api_key, sport_keys, book_filter=""):
             for (name, pt), f in _avg([u["spreads"] for u in use]).items():
                 sp.setdefault(name, []).append((pt, f))
             refs.append({"sport": M.sport_of(sk), "home": g["home_team"], "away": g["away_team"],
-                         "start": parse_time(g.get("commence_time")), "src": src,
+                         "start": parse_time(g.get("commence_time")), "src": src, "sk": sk, "id": g.get("id"), "got": time.time(),
                          "h2h": _avg([u["h2h"] for u in use]), "spreads": sp,
                          "totals": sorted(_avg([u["totals"] for u in use]).items())})
         time.sleep(0.2)
     return refs
 
 
+def pinnacle_ladder(api_key, ref, slot):
+    """Pinnacle's own price for every line it posts on one game and one market ('side' or 'total').
+    Cost: 2 credits for a side (moneyline + spreads), 1 for a total. -> a ref dict with exact lines only, or None."""
+    mk = "alternate_totals" if slot == "total" else "h2h,alternate_spreads"
+    qs = urllib.parse.urlencode({"apiKey": api_key, "bookmakers": "pinnacle", "markets": mk, "oddsFormat": "decimal"})
+    g = http_json(f"{ODDS}/sports/{ref['sk']}/events/{ref['id']}/odds?{qs}")
+    out = dict(ref, src="pinnacle", h2h={}, spreads={}, totals=[], got=time.time(), seen=None)
+    for bk in g.get("bookmakers", []):
+        if bk["key"] != "pinnacle":
+            continue
+        for m in bk.get("markets", []):
+            o, up = m["outcomes"], parse_time(m.get("last_update"))
+            if up and (out["seen"] is None or up.timestamp() < out["seen"]):
+                out["seen"] = up.timestamp()
+            if m["key"] == "h2h":
+                out["h2h"] = {x["name"]: f for x, f in zip(o, devig_shin([1 / x["price"] for x in o]))}
+            elif m["key"] == "alternate_spreads":
+                px = {(x["name"], x["point"]): x["price"] for x in o}
+                for (n, pt), pr in px.items():
+                    opp = next((v for (n2, p2), v in px.items() if n2 != n and abs(p2 + pt) < 1e-9), None)
+                    if opp:
+                        out["spreads"].setdefault(n, []).append((pt, devig_shin([1 / pr, 1 / opp])[0]))
+            elif m["key"] == "alternate_totals":
+                ov = {x["point"]: x["price"] for x in o if x["name"].lower() == "over"}
+                un = {x["point"]: x["price"] for x in o if x["name"].lower() == "under"}
+                out["totals"] = sorted((pt, devig_shin([1 / ov[pt], 1 / un[pt]])[0]) for pt in ov if pt in un)
+    return out if out["seen"] else None
+
+
+def recent_move(token, minutes=60):
+    """Change in this share's Polymarket price over the last hour, or None if unknown. Free."""
+    now = int(time.time())
+    try:
+        h = http_json(f"https://data-api.polymarket.com/v2/prices-history?token_id={token}&start={now - minutes * 60}&end={now}&bucket_seconds=60").get("data") or []
+    except Exception as e:
+        print("  price history failed:", str(e)[:80])
+        return None
+    h = sorted((x["timestamp"], x["price"]) for x in h if 0 < x["price"] < 1)
+    return h[-1][1] - h[0][1] if h else None
+
+
 def game_for(q, refs):
     if len(q.teams) != 2:
         return None
     for r in refs:
-        if q.start and r["start"] and abs((q.start - r["start"]).total_seconds()) > 36 * 3600:
+        if q.start and r["start"] and abs((q.start - r["start"]).total_seconds()) > 6 * 3600:
             continue
         a, b = M.closest(q.teams[0], [r["home"], r["away"]]), M.closest(q.teams[1], [r["home"], r["away"]])
         if a and b and a != b:
@@ -490,6 +531,7 @@ def confirm(rows, a, now_fn=None, demo=False):
             if sh <= 0:
                 continue
             r["ask"] = asks[0][0]
+            r["bid"] = bids[0][0] if bids else r["bid"]
             r["all_in"] = avg
             r["depth_usd"] = sh * avg
             r["ask_size"] = round(asks[0][1], 1)
