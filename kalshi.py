@@ -40,7 +40,9 @@ def _sim(k, p):
     """Kalshi names the school only; Polymarket adds the nickname."""
     k, p = (NAMES.get(x, x) for x in (" ".join(P._words(k)), " ".join(P._words(p))))
     for short, full in NAMES.items():
-        p = full + p[len(short):] if p.startswith(short + " ") else p
+        if p.startswith(short + " "):
+            p = full + p[len(short):]
+            break
     return 1.0 if p == k or p.startswith(k + " ") else 0.9 * difflib.SequenceMatcher(None, k, p[:len(k) + 2]).ratio()
 
 
