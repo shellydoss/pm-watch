@@ -8,7 +8,7 @@ SERIES = {"cbb": "KXNCAAMB", "cwbb": "KXNCAAWB", "cfb": "KXNCAAF", "nba": "KXNBA
 BY_NAME = ("cbb", "cwbb", "cfb")          # matched on school names; the pro leagues match on team codes
 ESPORTS = {"cs2": "KXCS2GAME", "dota2": "KXDOTA2GAME", "val": "KXVALORANTGAME", "lol": "KXLOLGAME"}
 EXTRA_TAGS = ["esports", "cwbb", "cfb", "nhl"]      # sports only the Kalshi test looks at
-NHL = {"las": "la", "lak": "la", "sjs": "sj", "tbl": "tb", "njd": "nj", "mon": "mtl", "veg": "vgk", "wsh": "was", "nsh": "nsh"}
+NHL = {"cal": "cgy", "utah": "uta", "ari": "uta", "las": "la", "lak": "la", "sjs": "sj", "tbl": "tb", "njd": "nj", "mon": "mtl", "veg": "vgk", "wsh": "was", "nsh": "nsh"}
 ALIAS = {"jax": "jac", "lar": "la", "wsh": "was", "gs": "gsw", "sa": "sas", "ny": "nyk", "no": "nop"}
 
 NAMES = {"nc state": "north carolina state", "uncg": "unc greensboro", "unc": "north carolina", "ole miss": "mississippi", "umass": "massachusetts",

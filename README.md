@@ -29,3 +29,6 @@ Research on past games (Dec 2026), see research/:
   Bigger "gaps" were mostly one-minute glitches or empty books. Forward test with real order-book prices: data/kalshi_test.json.
 - On 17 logged NBA picks from Dec 14, Kalshi's price missed the close by 2.2c on average, our Pinnacle-based fair price by 5.4c.
   Model alerts now also need Kalshi to agree.
+- Same Kalshi test in other sports, Dec 8-15 2026 (468 games): esports has the clearest one-way lag (Polymarket follows Kalshi, not the reverse).
+  Gaps of 3c+ held for 2 minutes gained 1.7c on average (n=37), still about break-even after costs. Soccer had no 3c gaps. Boxing had gaps but almost no money.
+- Kalshi lag picks now cover men's and women's college basketball, NBA, NFL, college football, NHL and esports. Real cost is for a $25 order.
