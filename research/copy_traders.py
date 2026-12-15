@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Does copying top Polymarket sports traders work? For each trader: every game bet of $500+ before the start in the last 60 days,
-the price 3 minutes after they reached $500 (what a copier could get), the price at game start, and the result. Public data, read only.
+the price 1-6 minutes after they reached $500 (what a copier could get; only 5-minute prices are kept past a week), the price at game start, and the result. Public data, read only.
 Prints one ROW per bet; research/copy_traders_read.py turns the rows into a table."""
 import json, random, re, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict
@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 
 D, G = "https://data-api.polymarket.com/v2", "https://gamma-api.polymarket.com"
-DAYS, MIN_USD, PER, PAGES = 60, 500, 120, 24
+DAYS, MIN_USD, PER, PAGES = 60, 500, 200, 24
 NAMED = {"BreakTheBank": "0xf0318c32136c2db7fec88b84869aee6a1106c80c", "Soarin22": "0x84dbb7103982e3617704a2ed7d5b39691952aeeb", "Kch-Temp": "0x924379a79c64b77ad5816ad362122a5f6228658e",
          "primm": "0xd38b71f3e8ed1af71983e5c309eac3dfa9b35029", "Elaran1993": "0xb7271c112cbd83eb4c1ef1b554ff963604ae2a9d", "joblessfinalboss": "0xba389f76b0119aed07c53c9029852664bd97e406", "ndb1": "0xfea31bc088000ff909be1dfd8d0e3f2c7ef2d227"}
 
@@ -39,7 +39,7 @@ def trades(w, since):
 
 
 def hist(tok, a, b):
-    return sorted((x["timestamp"], x["price"]) for x in (g(f"{D}/prices-history?token_id={tok}&start={a}&end={b}&bucket_seconds=60").get("data") or []) if 0 < x["price"] < 1)
+    return sorted((x["timestamp"], x["price"]) for x in (g(f"{D}/prices-history?token_id={tok}&start={a}&end={b}&bucket_seconds=300").get("data") or []) if 0 < x["price"] < 1)
 
 
 def main():
@@ -79,7 +79,7 @@ def main():
         pos, sides, done, mine = defaultdict(float), defaultdict(set), set(), []
         for x in sorted(l, key=lambda x: x["timestamp"]):
             s = start.get(x["event_slug"])
-            if not s or x["timestamp"] > s - 300 or x["side"] != "BUY":
+            if not s or x["timestamp"] > s - 900 or x["side"] != "BUY":
                 continue
             k = x["condition_id"]
             pos[x["token_id"]] += x["usdc_size"]
@@ -96,11 +96,11 @@ def main():
     def look(m):
         w, x, s = m
         t, tok = x["timestamp"], x["token_id"]
-        h = hist(tok, t - 1800, t + 200)
-        a = [p for q, p in h if q <= t - 60]
-        b = [p for q, p in h if q <= t + 180]
-        c = [p for q, p in hist(tok, s - 10800, s) if q <= s]
-        return [w[:10], x["slug"], t, s, x["price"], a[-1] if a else None, b[-1] if b else None, c[-1] if c else None, pay[tok], tok[:12]]
+        h = hist(tok, t - 3600, t + 1500)
+        a = [p for q, p in h if q <= t - 300]
+        b = [p for q, p in h if t + 60 <= q <= s - 300]
+        c = [p for q, p in hist(tok, s - 10800, s) if q <= s - 300]
+        return [w[:10], x["slug"], t, s, x["price"], a[-1] if a else None, b[0] if b else None, c[-1] if c else None, pay[tok], tok[:12]]
     with ThreadPoolExecutor(24) as ex:
         for r in ex.map(look, sig):
             print("XK ROW", json.dumps(r, separators=(",", ":")))
