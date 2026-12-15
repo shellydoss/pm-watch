@@ -203,6 +203,9 @@ def scorecard(auto, picks, kal=()):
             s += f" ({g['settled'] - g['n']} had no game-time price)"
         if g["pin_n"]:
             s += f", vs Pinnacle close after fee {g['pin']:+.1f}c ({g['pin_n']})"
+        kc = [100 * (e["kalshi_close"] - M.buy_cost(e["entry_ask"], RATE)) for e in es if e.get("kalshi_close") is not None]
+        if kc:
+            s += f", vs Kalshi close after fee {sum(kc) / len(kc):+.1f}c ({len(kc)})"
         L.append(s + f" -> {WORDS[g['status']]}")
         lim = [e for e in es if e.get("limit_fill") is not None and e.get("close_mid") is not None]
         if lim:
@@ -297,6 +300,11 @@ def update(bets, tags, now, need_find, events=None):
                 c = closing_price(b["token"], start)
                 if c:
                     b.update(close_mid=round(c["price"], 4), close_t=datetime.fromtimestamp(c["timestamp"], timezone.utc).isoformat(), close_final=True)
+                    if b.get("kt") and b.get("kalshi_close") is None:
+                        import kalshi
+                        kc = kalshi.closing(b["kt"], b.get("kflip"), start)
+                        if kc is not None:
+                            b["kalshi_close"] = round(kc, 4)
                     if b.get("sent_bid") and b.get("sent_t"):
                         b["limit_fill"] = limit_filled(b, start)
                     changed = True

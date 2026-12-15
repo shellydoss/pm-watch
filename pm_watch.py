@@ -147,7 +147,7 @@ def triggers(rows, info, sent, held, now, a):
     return sorted(((g, s, r) for (g, s), r in best.items()), key=lambda x: -x[2]["safe"])
 
 
-def real_cost(token, usd=100.0):
+def real_cost(token, usd=25.0):
     """Average price actually paid to buy `usd` of this share right now, from the live order book, or None if there isn't enough."""
     try:
         asks = sorted(P.book(token)[1])
@@ -171,13 +171,14 @@ def kalshi_lag(path, events, data, seen, now, gap=0.015, hours=8):
     except Exception:
         return []
     have, cache, best, hot = {e["slot"] for e in log}, {}, {}, {}
-    for q in P.parse_events(events):
+    for q in P.parse_events(events) + KA.esports_quotes(events):
         if q.mtype not in ("ml", "spread", "total") or not q.start or not timedelta(minutes=3) < q.start - now <= timedelta(hours=hours) or not .2 <= q.ask <= .8:
             continue
         slot = game_key(q.event, q.start) + "|" + market_class(q.mtype)
         if slot in have:
             continue
-        k = KA.price(q, data, cache)
+        det = {}
+        k = KA.price(q, data, cache, det)
         if not k or k[1] - k[0] > .0201 or (k[0] + k[1]) / 2 - P.buy_cost(q.ask) < gap:
             continue
         hot[q.token] = time.time()
@@ -186,11 +187,11 @@ def kalshi_lag(path, events, data, seen, now, gap=0.015, hours=8):
         c = real_cost(q.token)
         e = (k[0] + k[1]) / 2 - P.buy_cost(c) if c else -1
         if e >= gap and (slot not in best or e > best[slot][0]):
-            best[slot] = (e, q, c, k)
+            best[slot] = (e, q, c, k, det)
     seen.clear()
     seen.update(hot)
     new = [{"id": q.token, "token": q.token, "slot": slot, "label": P.label(q), "event": q.event, "slug": q.slug, "start": q.start.isoformat(),
-            "entry_ask": round(c, 4), "kalshi": round((k[0] + k[1]) / 2, 4), "edge": round(e, 4), "t": now.isoformat()} for slot, (e, q, c, k) in best.items()]
+            "entry_ask": round(c, 4), "kalshi": round((k[0] + k[1]) / 2, 4), "edge": round(e, 4), "sport": q.slug.split("-")[0], "t": now.isoformat(), **det} for slot, (e, q, c, k, det) in best.items()]
     if new:
         json.dump(log + new, open(path, "w"), indent=1)
     return new
@@ -637,7 +638,12 @@ def main(argv=None):
             pinnacle_closes(now)
             if a.autolog:
                 kp = os.path.join(os.path.dirname(a.autolog) or ".", "kalshi_test.json")
-                for e in kalshi_lag(kp, events, kdata, kseen, now):
+                try:
+                    extra = P.fetch_window(KA.EXTRA_TAGS, 6, 9)
+                except Exception as x:
+                    extra = []
+                    print("  extra sports failed:", str(x)[:80])
+                for e in kalshi_lag(kp, events + extra, kdata, kseen, now):
                     print("  kalshi lag:", e["event"], e["label"], "cost", e["entry_ask"], "kalshi", e["kalshi"])
                     passed, status = model_status(kp, "Kalshi lag picks")
                     if passed:
