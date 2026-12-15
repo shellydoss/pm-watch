@@ -509,7 +509,7 @@ def run(a, now=None):
     pmq = []
     try:
         import polymarket_scanner as P
-        pmq = P.parse_events(P.fetch_window(["nba", "nfl", "nhl", "mlb", "ncaab", "ncaaf", "wnba", "games"], 3, LEAD_HOURS + 12))
+        pmq = P.parse_events(P.fetch_window(["nba", "nfl", "nhl", "mlb", "ncaa-basketball", "ncaab", "ncaaf", "wnba", "games"], 3, LEAD_HOURS + 12))
     except Exception as e:
         print("polymarket fetch failed:", str(e)[:100])
     bf_start = (now - timedelta(days=BACKFILL_DAYS)).replace(hour=0, minute=0, second=0, microsecond=0)

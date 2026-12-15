@@ -135,16 +135,16 @@ def triggers(rows, info, sent, held, now, a):
     best = {}
     for r in rows:
         q = info.get(r["token"])
-        if not q or not q.start or r["edge"] < a.hurdle or r.get("depth_usd", 0) < a.min_depth:
+        if not q or not q.start or r["edge"] < a.hurdle or r["safe"] < -0.02 or "pinnacle" not in r["src"] or r.get("depth_usd", 0) < a.min_depth:
             continue
         if not now < q.start <= now + timedelta(hours=a.alert_hours):
             continue
         g, slot = game_key(r["event"], q.start), market_class(q.mtype)
         if slot in sent.get(g, {}) or slot in held(r["event"], q.start):
             continue
-        if (g, slot) not in best or r["edge"] > best[(g, slot)]["edge"]:
+        if (g, slot) not in best or r["safe"] > best[(g, slot)]["safe"]:
             best[(g, slot)] = r
-    return sorted(((g, s, r) for (g, s), r in best.items()), key=lambda x: -x[2]["edge"])
+    return sorted(((g, s, r) for (g, s), r in best.items()), key=lambda x: -x[2]["safe"])
 
 
 def ladder_prob(lad, pin):
@@ -327,6 +327,7 @@ def main(argv=None):
     ap.add_argument("--game-cap", type=float, default=1.5, help="max units across all bets on one game")
     ap.add_argument("--max-ref-age", type=float, default=15, help="never alert on sportsbook prices older than this many minutes")
     ap.add_argument("--alert-hours", type=float, default=8, help="only alert on games starting within this many hours")
+    ap.add_argument("--max-edge", type=float, default=0.07, help="skip edges bigger than this: almost always news or a data error")
     ap.add_argument("--max-drop", type=float, default=0.02, help="skip if this share's price fell this much in the last hour (likely news)")
     a = ap.parse_args(argv)
     if a.ntfy:
@@ -499,8 +500,6 @@ def main(argv=None):
                 for x in refs:      # later first looks on this game now use the exact lines
                     if x is ref:
                         x.update({k: lad[k] for k in (("totals",) if slot == "total" else ("h2h", "spreads")) if lad[k]})
-                        if x["src"] != "pinnacle":
-                            x["src"] = "mixed"
                 if time.time() - lad["seen"] > a.max_ref_age * 60:
                     count("Pinnacle price too old")
                     continue
@@ -514,6 +513,10 @@ def main(argv=None):
                     count("no real edge at the exact line")
                     continue
                 r, g, slot, u, unote = new[0]
+                if r["edge"] > a.max_edge:
+                    count("edge too big to be real, skipped")
+                    print("  suspicious:", r["event"], r["label"], "ask", r["ask"], "fair", round(r["fair"], 3))
+                    continue
                 mv = P.recent_move(r["token"])
                 if mv is None or mv <= -a.max_drop:
                     count("no price history" if mv is None else "skipped, price had just dropped")
@@ -521,7 +524,7 @@ def main(argv=None):
                 q = info[r["token"]]
                 sent.setdefault(g, {"t": time.time(), "u": {}})["u"][slot] = u
                 count("alerts sent")
-                mark_sent(a.autolog, r, u, {"pin": {"sk": ref["sk"], "id": ref["id"], "mtype": q.mtype, "team": q.team or q.side,
+                mark_sent(a.autolog, r, u, {"pin": {"sk": ref["sk"], "id": ref["id"], "mtype": q.mtype, "team": P.book_name(q.team or q.side, q, ref) if slot == "side" else "",
                                                     "line": q.line, "ou": q.ou}})
                 d = r.get("depth_usd", 0)
                 tt = f"{u:g}u" + (f" / ${u * a.unit_dollars:,.2f}" if a.unit_dollars else "")

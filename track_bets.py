@@ -250,7 +250,7 @@ def update(bets, tags, now, need_find, events=None):
             if not need_find:
                 continue
             if events is None:
-                events = P.fetch_window([t for t in tags.split(",") if t], 3, 72)
+                events = P.fetch_window([t for t in tags.split(",") if t], 6, 72)
             q = find_token(b, events)
             if not q:
                 print(f"{b['id']}: market not found yet")
@@ -297,7 +297,7 @@ def main(argv=None):
     ap.add_argument("--file", default="data/my_bets.json")
     ap.add_argument("--auto", default="data/auto_log.json")
     ap.add_argument("--cappers", default="data/capper_picks.json")
-    ap.add_argument("--tags", default="nba,nfl,nhl,mlb,mls,soccer,ufc,mma,games,ncaab,ncaaf,cbb,cfb,college-basketball,college-football")
+    ap.add_argument("--tags", default="nba,nfl,ncaa-basketball,nhl,mlb,mls,soccer,ufc,mma,games,ncaab,ncaaf,cbb,cfb,college-basketball,college-football")
     ap.add_argument("--no-alert", action="store_true")
     a = ap.parse_args(argv)
     now = datetime.now(timezone.utc)

@@ -335,16 +335,63 @@ def recent_move(token, minutes=60):
     return h[-1][1] - h[0][1] if h else None
 
 
-def game_for(q, refs):
-    if len(q.teams) != 2:
+def _words(n):
+    """Normalised words of a team name: 'Arizona St Sun Devils' and 'Arizona State Sun Devils' come out the same."""
+    w = re.sub(r"[^a-z0-9 ]", "", n.lower().replace("-", " ").replace("&", "")).split()
+    return [("state" if x == "st" and i > 0 else {"n": "northern", "mt": "mount", "uconn": "connecticut", "uc": "california",
+             "ut": "texas"}.get(x, x)) for i, x in enumerate(w)]
+
+
+_SIM = {}
+
+
+def name_sim(a, b):
+    """0..1 likeness of two team names; the nickname (last word) counts for half."""
+    k = (a, b)
+    if k not in _SIM:
+        import difflib
+        wa, wb = _words(a), _words(b)
+        ja, jb = " ".join(wa), " ".join(wb)
+        if not wa or not wb:
+            v = 0.0
+        elif ja == jb or wb[-len(wa):] == wa or wa[-len(wb):] == wb:      # 'Knicks' vs 'New York Knicks'
+            v = 1.0
+        else:
+            v = 0.5 * difflib.SequenceMatcher(None, ja, jb).ratio() + 0.5 * (wa[-1] == wb[-1])
+        _SIM[k] = v
+    return _SIM[k]
+
+
+def match_game(teams, start, refs):
+    """-> (ref, {polymarket name: sportsbook name}) or None. Both teams must fit, and fit one game and one way round clearly
+    better than any other, because a wrong match looks exactly like a huge edge."""
+    if len(teams) != 2:
         return None
+    opts = []
     for r in refs:
-        if q.start and r["start"] and abs((q.start - r["start"]).total_seconds()) > 6 * 3600:
+        if start and r["start"] and abs((start - r["start"]).total_seconds()) > 6 * 3600:
             continue
-        a, b = M.closest(q.teams[0], [r["home"], r["away"]]), M.closest(q.teams[1], [r["home"], r["away"]])
-        if a and b and a != b:
-            return r
-    return None
+        for x, y in ((r["home"], r["away"]), (r["away"], r["home"])):
+            s0, s1 = name_sim(teams[0], x), name_sim(teams[1], y)
+            opts.append((s0 + s1, min(s0, s1), r, {teams[0]: x, teams[1]: y}))
+    opts.sort(key=lambda o: -o[0])
+    if not opts or opts[0][1] < 0.6 or (len(opts) > 1 and opts[0][0] - opts[1][0] < 0.2):
+        return None
+    return opts[0][2], opts[0][3]
+
+
+def game_for(q, refs):
+    m = match_game(q.teams, q.start, refs)
+    return m[0] if m else None
+
+
+def book_name(team, q, r):
+    """Sportsbook's name for `team` in game r, using both teams so 'North Carolina State' can't become 'North Carolina'."""
+    m = match_game(q.teams, None, [r])
+    if not m or not team:
+        return None
+    t = max(q.teams, key=lambda x: name_sim(team, x))
+    return m[1][t] if name_sim(team, t) >= 0.6 else None
 
 
 def nearest(pairs, line):
@@ -359,7 +406,7 @@ def ref_prob(q, r):
     p = None
     shift = 0.0
     if q.mtype == "ml" and len(h) == 2:
-        t = M.closest(q.team, list(h))
+        t = book_name(q.team, q, r)
         p = h.get(t) if t else None
     elif q.mtype == "yesno" and len(h) == 3:
         if q.prop == "draw":
@@ -377,7 +424,7 @@ def ref_prob(q, r):
         p = po if q.ou == "over" else 1 - po
         shift = abs(po - n[1])
     elif q.mtype == "spread" and q.line is not None and "gap_spread" in P:
-        t = M.closest(q.team, list(r["spreads"]))
+        t = book_name(q.team, q, r)
         n = nearest(r["spreads"].get(t, []), q.line) if t else None
         if not n or abs(n[0] - q.line) > P["gap_spread"]:
             return None
@@ -670,13 +717,16 @@ def label(q):
 def taker_report(a, events, refs, now, quiet=False):
     """Taker-only board: buy at the ask, pay the fee, rank by edge after fees and after one sd of uncertainty."""
     pr = (lambda *x, **k: None) if quiet else print
-    out = []
+    out, games = [], {}
     for q in parse_events(events):
         if q.liq < a.min_liq or q.ask - q.bid > a.max_spread:
             continue
         if q.start and ((not a.live and q.start <= now) or q.start > now + timedelta(hours=a.max_hours)):
             continue
-        r = game_for(q, refs)
+        gk = (q.event, q.start)
+        if gk not in games:
+            games[gk] = game_for(q, refs)
+        r = games[gk]
         rp = ref_prob(q, r) if r else None
         if not rp:
             continue
@@ -686,12 +736,19 @@ def taker_report(a, events, refs, now, quiet=False):
             continue
         out.append({"type": "reference", "route": "taker", "label": label(q), "event": q.event, "token": q.token,
                     "bid": q.bid, "ask": q.ask, "all_in": cost, "fair": rp[0], "q_sd": rp[1], "rate": rate,
-                    "edge": rp[0] - cost, "ev_pct": 0, "flag": "", "src": rp[2]})
+                    "edge": rp[0] - cost, "ev_pct": 0, "flag": "", "src": rp[2], "mkt": (q.event, q.start, q.mtype == "total")})
     out.sort(key=lambda r: (r["edge"] - a.z * r["q_sd"], r["edge"]), reverse=True)
+    n, keep = {}, []
+    for r in out:      # at most 3 lines per game and market, so one game can't crowd out the rest
+        k = r.pop("mkt")
+        n[k] = n.get(k, 0) + 1
+        if n[k] <= 3:
+            keep.append(r)
+    out = keep
     import copy
     a0 = copy.copy(a)
     a0.z = 0.0
-    rows = confirm(out[:12], a0)  # re-price from the live order book
+    rows = confirm(out[:30], a0)  # re-price from the live order book
     for r in rows:
         r["safe"] = r["edge"] - a.z * r["q_sd"]
     rows.sort(key=lambda r: r["safe"], reverse=True)
