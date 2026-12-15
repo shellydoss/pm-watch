@@ -10,10 +10,13 @@ def g(p, **k):
     print("ERR", p, str(err)[:80]); return {}
 # Polymarket: all games starting in the next 4 days, grouped by slug prefix and market type
 c = collections.defaultdict(list); ev = []
-for i in range(60):
-    b = P.http_json(f"{P.GAMMA}/events?" + urllib.parse.urlencode({"active": "true", "closed": "false", "tag_slug": "games", "limit": 50, "offset": i * 50, "end_date_min": fm(now), "end_date_max": fm(now + timedelta(days=5))})) or []
-    ev += b
-    if len(b) < 50: break
+seen = set()
+for h in range(0, 120, 12):
+    for i in range(40):
+        try: b = P.http_json(f"{P.GAMMA}/events?" + urllib.parse.urlencode({"active": "true", "closed": "false", "tag_slug": "games", "limit": 50, "offset": i * 50, "end_date_min": fm(now + timedelta(hours=h)), "end_date_max": fm(now + timedelta(hours=h + 12))})) or []
+        except RuntimeError: break
+        ev += [e for e in b if e["id"] not in seen]; seen |= {e["id"] for e in b}
+        if len(b) < 50: break
 print("POLY events", len(ev))
 for e in ev:
     for m in e.get("markets", []):
