@@ -21,3 +21,6 @@ Research on past games (Dec 2026), see research/:
 - Daily temperature markets (6,495 events, 49 cities, Sep 30 to Dec 14 2026): free forecasts issued a day ahead looked better than
   Polymarket's price, but only where nobody was trading. On markets with coherent prices the market won in both halves of the data
   and trading the model lost 4-9% of money bet after a 1-2c cost. Dropped.
+- Weather outcomes priced 50-65c at 9am local looked like +2-4c in both halves. All of it came from daily LOW markets (88% winners at ~52c):
+  the low had already happened and sellers had pulled out, so the "price" was the middle of an empty book. Daily highs: -0.6c. Not tradeable.
+  Lesson: never trust a midpoint without checking the order book behind it.
