@@ -32,3 +32,7 @@ Research on past games (Dec 2026), see research/:
 - Same Kalshi test in other sports, Dec 8-15 2026 (468 games): esports has the clearest one-way lag (Polymarket follows Kalshi, not the reverse).
   Gaps of 3c+ held for 2 minutes gained 1.7c on average (n=37), still about break-even after costs. Soccer had no 3c gaps. Boxing had gaps but almost no money.
 - Kalshi lag picks now cover men's and women's college basketball, NBA, NFL, college football, NHL and esports. Real cost is for a $25 order.
+
+## X capper watch (x_watch.py)
+Checks a few X accounts every 2 minutes, reads straight picks, compares them with the live Polymarket price, texts the result and logs it for the CLV test.
+Off until the X_BEARER secret is set (X API bearer token; $0.005 per post read, capped at 100 posts a day). Edit WATCH to change accounts.

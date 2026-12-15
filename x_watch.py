@@ -10,7 +10,7 @@ API = "https://api.x.com/2"
 WATCH = {"better___bett0r": "X Better Bettor", "scottfosterlock": "X Scott Foster", "moneyplayzz": "X CBB guy"}      # handle -> name on the scorecard
 STATE, PICKS = "data/x_state.json", "data/capper_picks.json"
 EVERY = 120             # seconds between checks
-DAILY_CAP = 150         # posts read per day at most, across all accounts (about $0.75)
+DAILY_CAP = 100         # posts read per day at most, across all accounts (about $0.50)
 TAGS = ["ncaa-basketball", "nba", "nfl", "cfb", "nhl"]
 ODDS = r"([+-]\d{3,4})\b"
 
@@ -55,7 +55,8 @@ def parse(text):
     return out
 
 
-SAME = {"st": "state", "unc": "north carolina", "uconn": "connecticut", "ole": "mississippi", "nc": "north carolina"}
+SAME = {"st": "state", "unc": "north carolina", "uconn": "connecticut", "ole": "mississippi", "nc": "north carolina", "cavs": "cavaliers", "mavs": "mavericks", "wolves": "timberwolves",
+        "sixers": "76ers", "niners": "49ers", "bucs": "buccaneers", "pats": "patriots", "jags": "jaguars", "fins": "dolphins", "caps": "capitals", "canes": "hurricanes"}
 
 
 def fit(short, full):
