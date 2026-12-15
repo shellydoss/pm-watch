@@ -164,6 +164,9 @@ def handle_post(name, text, posted, qs, log, now, cost, events=()):
             continue
         tok, m, start, title = f
         allin = M.buy_cost(c, 0.05)
+        if allin > max(2 * his, his + 0.05):          # an empty book, not a price: don't log it
+            out.append(f"- First TD: {p['raw']}: no fair price on Polymarket yet (cheapest {100 * c:.0f}c, his price {100 * his:.1f}%)")
+            continue
         out.append(f"- First TD: {p['raw']}\n  Polymarket: {100 * c:.1f}c, need {100 * allin:.1f}% to break even (his price: {100 * his:.1f}%). " + ("WORSE than his price" if allin > his + 0.002 else "SAME or better"))
         if not any(e.get("token") == tok and e.get("capper") == name for e in log):
             log.append({"id": f"{posted[:10]}-{'-'.join(pname(p['player']))}-ftd", "capper": name, "label": f"{p['player']} first TD", "event": title, "mtype": "first_td", "team": "", "line": None, "ou": "",
