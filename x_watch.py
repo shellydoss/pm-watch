@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Watch a few X accounts, read their picks, compare each with the live Polymarket price, text the result and log it for the CLV test.
 Needs the X_BEARER secret (official X API, pay per post read). Without it this does nothing."""
-import json, os, re, time, unicodedata, urllib.parse, urllib.request
+import html, json, os, re, time, unicodedata, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 import polymarket_scanner as P
 import polymarket_model as M
@@ -32,7 +32,7 @@ def words(n):
 def parse(text):
     """Straight picks in a post -> [{kind, names, line, ou, odds, raw}]. Parlays, props, halves and anything unclear are left out."""
     out = []
-    for raw in re.split(r"[\n;]+", text):
+    for raw in re.split(r"[\n;]+", html.unescape(text)):          # X sends A&M as A&amp;M
         s = raw.replace("−", "-").replace("–", "-").replace("½", ".5").strip()
         if re.search(r"parlay|teaser|\bleg\b|\b(1h|2h|1q|2q|3q|4q|f5)\b|1st half|2nd half|team total|\btt\b|points|rebounds|assists|yards|\btd\b|touchdown|\bwins?\b|\bloss|lost|cash|recap|record|\bytd\b|https?://", s, re.I):
             continue

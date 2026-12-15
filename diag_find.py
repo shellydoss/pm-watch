@@ -1,3 +1,4 @@
-"""Cloud research run: grade X cappers on past posts. Reads about 70 posts ($0.35). No alerts, saves nothing."""
-import sys; sys.path.insert(0, "research")
-import capper_history as H; H.main(["better___bett0r:50", "scottfosterlock:20"])
+"""Cloud dry run of the bet tracker: settles and prices every logged pick, prints the scorecard, sends no alerts and saves nothing."""
+import track_bets as T
+T.main(["--no-alert"])
+print(T.scorecard_from("data"))
