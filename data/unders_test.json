@@ -15,6 +15,24 @@
   "kt": "KXNBAPTS-26DEC15SASCLE-SASDVASSELL24-15",
   "kflip": true,
   "close_mid": 0.585,
-  "close_t": "2026-12-15T23:45:38.719028+00:00"
+  "close_t": "2026-12-15T23:46:55.759739+00:00"
+ },
+ {
+  "id": "110222111342143703775345613647373745409996561626447343992050948691138719746285",
+  "token": "110222111342143703775345613647373745409996561626447343992050948691138719746285",
+  "slot": "Spurs vs. Cavaliers|2026-12-16T01:00:00+00:00|prop Stephon Castle",
+  "label": "Stephon Castle points 19.5 No",
+  "event": "Spurs vs. Cavaliers",
+  "slug": "nba-sas-cle-2026-12-15-points-stephon-castle-19pt5",
+  "start": "2026-12-16T01:00:00+00:00",
+  "entry_ask": 0.51,
+  "kalshi": 0.545,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-15T23:46:43.252043+00:00",
+  "kt": "KXNBAPTS-26DEC15SASCLE-SASSCASTLE5-20",
+  "kflip": true,
+  "close_mid": 0.505,
+  "close_t": "2026-12-15T23:46:55.759739+00:00"
  }
 ]
