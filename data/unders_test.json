@@ -15,7 +15,7 @@
   "kt": "KXNBAPTS-26DEC15SASCLE-SASDVASSELL24-15",
   "kflip": true,
   "close_mid": 0.57,
-  "close_t": "2026-12-16T00:39:03.424169+00:00"
+  "close_t": "2026-12-16T00:40:11.228901+00:00"
  },
  {
   "id": "110222111342143703775345613647373745409996561626447343992050948691138719746285",
@@ -33,6 +33,24 @@
   "kt": "KXNBAPTS-26DEC15SASCLE-SASSCASTLE5-20",
   "kflip": true,
   "close_mid": 0.55,
-  "close_t": "2026-12-16T00:39:03.424169+00:00"
+  "close_t": "2026-12-16T00:40:11.228901+00:00"
+ },
+ {
+  "id": "48189272525842556854522344345951649761844490817634960776756334338546618015382",
+  "token": "48189272525842556854522344345951649761844490817634960776756334338546618015382",
+  "slot": "Spurs vs. Cavaliers|2026-12-16T01:00:00+00:00|prop Julian Champagnie",
+  "label": "Julian Champagnie steals 1.5 No",
+  "event": "Spurs vs. Cavaliers",
+  "slug": "nba-sas-cle-2026-12-15-steals-julian-champagnie-1pt5",
+  "start": "2026-12-16T01:00:00+00:00",
+  "entry_ask": 0.79,
+  "kalshi": 0.77,
+  "kind": "steals",
+  "sport": "nba",
+  "t": "2026-12-16T00:40:03.858969+00:00",
+  "kt": "KXNBASTL-26DEC15SASCLE-SASJCHAMPAGNIE30-2",
+  "kflip": true,
+  "close_mid": 0.76,
+  "close_t": "2026-12-16T00:40:11.228901+00:00"
  }
 ]
