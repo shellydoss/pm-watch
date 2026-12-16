@@ -178,5 +178,37 @@
   "close_t": "2026-12-16T00:59:32+00:00",
   "close_final": true,
   "kalshi_close": 0.625
+ },
+ {
+  "id": "30333309328577283655392727902720481423439138905146541037342374393915056263140",
+  "token": "30333309328577283655392727902720481423439138905146541037342374393915056263140",
+  "slot": "Nuggets vs. Trail Blazers|2026-12-16T04:00:00+00:00|prop Jamal Murray",
+  "label": "Jamal Murray points 24.5 No",
+  "event": "Nuggets vs. Trail Blazers",
+  "slug": "nba-den-por-2026-12-15-points-jamal-murray-24pt5",
+  "start": "2026-12-16T04:00:00+00:00",
+  "entry_ask": 0.48,
+  "kalshi": 0.485,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-16T02:30:04.342109+00:00",
+  "kt": "KXNBAPTS-26DEC15DENPOR-DENJMURRAY27-25",
+  "kflip": true
+ },
+ {
+  "id": "34952969935078945838476153592650966697240393336527411163381711601511633155329",
+  "token": "34952969935078945838476153592650966697240393336527411163381711601511633155329",
+  "slot": "Nuggets vs. Trail Blazers|2026-12-16T04:00:00+00:00|prop Scoot Henderson",
+  "label": "Scoot Henderson points 14.5 No",
+  "event": "Nuggets vs. Trail Blazers",
+  "slug": "nba-den-por-2026-12-15-points-scoot-henderson-14pt5",
+  "start": "2026-12-16T04:00:00+00:00",
+  "entry_ask": 0.46,
+  "kalshi": 0.455,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-16T02:30:04.342109+00:00",
+  "kt": "KXNBAPTS-26DEC15DENPOR-PORSHENDERSON00-15",
+  "kflip": true
  }
 ]
