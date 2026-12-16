@@ -1,0 +1,18 @@
+[
+ {
+  "id": "491110275395810324691857412799142504176304038136953287775330777827872079873",
+  "token": "491110275395810324691857412799142504176304038136953287775330777827872079873",
+  "slot": "Counter-Strike: Iran vs Argentina (BO1) - IESF World Championship Group B|2026-12-16T11:00:00+00:00|side",
+  "label": "Argentina ML",
+  "event": "Counter-Strike: Iran vs Argentina (BO1) - IESF World Championship Group B",
+  "slug": "cs2-irn1-arg1-2026-12-16",
+  "start": "2026-12-16T11:00:00+00:00",
+  "entry_ask": 0.6105,
+  "kalshi": 0.64,
+  "edge": 0.0176,
+  "sport": "cs2",
+  "t": "2026-12-16T08:56:17.887856+00:00",
+  "kt": "KXCS2GAME-26DEC160600ARGIRN-ARG",
+  "kflip": false
+ }
+]
