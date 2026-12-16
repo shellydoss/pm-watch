@@ -100,5 +100,23 @@
   "close_t": "2026-12-16T16:59:26+00:00",
   "close_final": true,
   "kalshi_close": 0.565
+ },
+ {
+  "id": "748763905798754876453966837207404750030294836604142660233227919427532488704",
+  "token": "748763905798754876453966837207404750030294836604142660233227919427532488704",
+  "slot": "Valorant: 9z Team vs Leones (BO5) - VCT Americas Kickoff - LATAM Final Playoffs|2026-12-16T20:00:00+00:00|side",
+  "label": "9z Team ML",
+  "event": "Valorant: 9z Team vs Leones (BO5) - VCT Americas Kickoff - LATAM Final Playoffs",
+  "slug": "val-9z-leones-2026-12-16",
+  "start": "2026-12-16T20:00:00+00:00",
+  "entry_ask": 0.64,
+  "kalshi": 0.67,
+  "edge": 0.0185,
+  "sport": "val",
+  "t": "2026-12-16T19:14:05.260088+00:00",
+  "kt": "KXVALORANTGAME-26DEC161500LEO9Z-9Z",
+  "kflip": false,
+  "close_mid": 0.635,
+  "close_t": "2026-12-16T19:14:25.141381+00:00"
  }
 ]
