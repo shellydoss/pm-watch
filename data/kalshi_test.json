@@ -157,7 +157,9 @@
   "t": "2026-12-16T20:26:49.311674+00:00",
   "kt": "KXCS2GAME-26DEC161330BIGAFCF-BIGA",
   "kflip": false,
-  "close_mid": 0.63,
-  "close_t": "2026-12-16T20:44:56.872524+00:00"
+  "close_mid": 0.595,
+  "close_t": "2026-12-16T20:44:45+00:00",
+  "close_final": true,
+  "kalshi_close": 0.6
  }
 ]
