@@ -138,6 +138,24 @@
   "kt": "KXCS2GAME-26DEC161330BIGAFCF-BIGA",
   "kflip": false,
   "close_mid": 0.575,
-  "close_t": "2026-12-16T20:25:51.002762+00:00"
+  "close_t": "2026-12-16T20:27:03.586322+00:00"
+ },
+ {
+  "id": "743978575128635600170290484708246635844652780806227601960020300117565243393",
+  "token": "743978575128635600170290484708246635844652780806227601960020300117565243393",
+  "slot": "Counter-Strike: FC Famalic\u00e3o Esports vs BIG Academy (BO1) - Roman Imperium Cup Group B|2026-12-16T20:45:00+00:00|side",
+  "label": "BIG Academy ML",
+  "event": "Counter-Strike: FC Famalic\u00e3o Esports vs BIG Academy (BO1) - Roman Imperium Cup Group B",
+  "slug": "cs2-fcf-biga-2026-12-16",
+  "start": "2026-12-16T20:45:00+00:00",
+  "entry_ask": 0.58,
+  "kalshi": 0.615,
+  "edge": 0.0228,
+  "sport": "cs2",
+  "t": "2026-12-16T20:26:49.311674+00:00",
+  "kt": "KXCS2GAME-26DEC161330BIGAFCF-BIGA",
+  "kflip": false,
+  "close_mid": 0.575,
+  "close_t": "2026-12-16T20:27:03.586322+00:00"
  }
 ]
