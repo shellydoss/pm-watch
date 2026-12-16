@@ -14,5 +14,21 @@
   "t": "2026-12-16T08:56:17.887856+00:00",
   "kt": "KXCS2GAME-26DEC160600ARGIRN-ARG",
   "kflip": false
+ },
+ {
+  "id": "609703563664358715643028771016210910603723312634986978661988049408019660800",
+  "token": "609703563664358715643028771016210910603723312634986978661988049408019660800",
+  "slot": "Counter-Strike: Romania vs Australia (BO1) - IESF World Championship Group B|2026-12-16T11:00:00+00:00|side",
+  "label": "Romania ML",
+  "event": "Counter-Strike: Romania vs Australia (BO1) - IESF World Championship Group B",
+  "slug": "cs2-rou-aus1-2026-12-16",
+  "start": "2026-12-16T11:00:00+00:00",
+  "entry_ask": 0.76,
+  "kalshi": 0.79,
+  "edge": 0.0209,
+  "sport": "cs2",
+  "t": "2026-12-16T09:20:38.597727+00:00",
+  "kt": "KXCS2GAME-26DEC160600AUSROU-ROU",
+  "kflip": false
  }
 ]
