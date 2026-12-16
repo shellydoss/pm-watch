@@ -38,5 +38,21 @@
   "close_t": "2026-12-16T10:59:35+00:00",
   "close_final": true,
   "kalshi_close": 0.77
+ },
+ {
+  "id": "771808934062209470407536634848243039553835707282990355782439374922564239360",
+  "token": "771808934062209470407536634848243039553835707282990355782439374922564239360",
+  "slot": "Counter-Strike: WBT Academy vs Inner Circle Academy (BO3) - ESL Challenger League Europe Finals Playoffs|2026-12-16T14:00:00+00:00|side",
+  "label": "WBT Academy ML",
+  "event": "Counter-Strike: WBT Academy vs Inner Circle Academy (BO3) - ESL Challenger League Europe Finals Playoffs",
+  "slug": "cs2-wbta-innerc-2026-12-16",
+  "start": "2026-12-16T14:00:00+00:00",
+  "entry_ask": 0.62,
+  "kalshi": 0.655,
+  "edge": 0.0232,
+  "sport": "cs2",
+  "t": "2026-12-16T12:21:29.700182+00:00",
+  "kt": "KXCS2GAME-26DEC160900INNWBTA-WBTA",
+  "kflip": false
  }
 ]
