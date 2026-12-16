@@ -179,6 +179,8 @@
   "kt": "KXCS2GAME-26DEC161600FCFRBLS-RBLS",
   "kflip": false,
   "close_mid": 0.56,
-  "close_t": "2026-12-16T22:58:57.984677+00:00"
+  "close_t": "2026-12-16T22:59:12+00:00",
+  "close_final": true,
+  "kalshi_close": 0.615
  }
 ]
