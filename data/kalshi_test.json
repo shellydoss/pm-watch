@@ -60,5 +60,23 @@
   "close_t": "2026-12-16T13:59:39+00:00",
   "close_final": true,
   "kalshi_close": 0.6
+ },
+ {
+  "id": "814338575382449467575038296690365597438054530615079289887944777958414090241",
+  "token": "814338575382449467575038296690365597438054530615079289887944777958414090241",
+  "slot": "Counter-Strike: REVENIX vs ASTRAL (BO1) - Roman Imperium Cup Group A|2026-12-16T15:30:00+00:00|side",
+  "label": "ASTRAL ML",
+  "event": "Counter-Strike: REVENIX vs ASTRAL (BO1) - Roman Imperium Cup Group A",
+  "slug": "cs2-rev9-ast-2026-12-16",
+  "start": "2026-12-16T15:30:00+00:00",
+  "entry_ask": 0.74,
+  "kalshi": 0.77,
+  "edge": 0.0204,
+  "sport": "cs2",
+  "t": "2026-12-16T14:34:23.482796+00:00",
+  "kt": "KXCS2GAME-26DEC160900ASTREV-AST",
+  "kflip": false,
+  "close_mid": 0.735,
+  "close_t": "2026-12-16T14:34:30.685852+00:00"
  }
 ]
