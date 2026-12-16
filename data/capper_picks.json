@@ -158,5 +158,41 @@
   "close_t": "2026-12-15T21:59:04+00:00",
   "close_final": true,
   "payout": 0.0
+ },
+ {
+  "id": "2026-12-16-x-cbb-guy-miami-oh-ml-1-18u-118",
+  "capper": "X CBB guy",
+  "label": "Miami OH ML | 1.18u -118",
+  "event": "Miami (OH) RedHawks vs. Bowling Green Falcons",
+  "mtype": "ml",
+  "team": "Miami (OH) RedHawks",
+  "line": null,
+  "ou": "",
+  "entry_ask": 0.54,
+  "their_odds": -118,
+  "posted": "2026-12-16T16:09:37.000Z",
+  "token": "53113016237732687816083896802255194117595802441837157388068236010066665393840",
+  "slug": "cbb-miaoh-bowlgr-2026-12-16",
+  "start": "2026-12-17T00:00:00+00:00",
+  "entry_t": "2026-12-16T16:11:19.142011+00:00",
+  "source": "x_watch"
+ },
+ {
+  "id": "2026-12-16-x-cbb-guy-arkansas-st-7-1-1u-110",
+  "capper": "X CBB guy",
+  "label": "Arkansas St. -7 | 1.1u -110",
+  "event": "South Alabama Jaguars vs. Arkansas State Red Wolves",
+  "mtype": "spread",
+  "team": "Arkansas State Red Wolves",
+  "line": -7.5,
+  "ou": "",
+  "entry_ask": 0.5,
+  "their_odds": -110,
+  "posted": "2026-12-16T16:09:37.000Z",
+  "token": "92306443778650066531255319471974038349346168987060007001178821575901267955931",
+  "slug": "cbb-sala-arkst-2026-12-16-spread-home-7pt5",
+  "start": "2026-12-17T01:00:00+00:00",
+  "entry_t": "2026-12-16T16:11:19.142011+00:00",
+  "source": "x_watch"
  }
 ]
