@@ -2477,6 +2477,24 @@
   "kt": "KXNBA3PT-26DEC16LALMIN-LALAREAVES15-3",
   "kflip": true,
   "close_mid": 0.65,
-  "close_t": "2026-12-17T02:07:49.080828+00:00"
+  "close_t": "2026-12-17T02:09:01.243753+00:00"
+ },
+ {
+  "id": "63187773085540171210711686336545673405975790189061352420167178453979340374044",
+  "token": "63187773085540171210711686336545673405975790189061352420167178453979340374044",
+  "slot": "Lakers vs. Timberwolves|2026-12-17T02:30:00+00:00|prop Rudy Gobert",
+  "label": "Rudy Gobert points 14.5 No",
+  "event": "Lakers vs. Timberwolves",
+  "slug": "nba-lal-min-2026-12-16-points-rudy-gobert-14pt5",
+  "start": "2026-12-17T02:30:00+00:00",
+  "entry_ask": 0.8,
+  "kalshi": 0.79,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-17T02:08:52.172395+00:00",
+  "kt": "KXNBAPTS-26DEC16LALMIN-MINRGOBERT27-15",
+  "kflip": true,
+  "close_mid": 0.785,
+  "close_t": "2026-12-17T02:09:01.243753+00:00"
  }
 ]
