@@ -207,5 +207,21 @@
   "close_final": true,
   "kalshi_close": 0.74,
   "payout": 1.0
+ },
+ {
+  "id": "826372710995987980123871665468268316294275529162566958058258963283360874496",
+  "token": "826372710995987980123871665468268316294275529162566958058258963283360874496",
+  "slot": "Valorant: FUT Esports vs Eternal Fire (BO3) - TESFED Turkish Cup Playoffs|2026-12-17T14:30:00+00:00|side",
+  "label": "FUT Esports ML",
+  "event": "Valorant: FUT Esports vs Eternal Fire (BO3) - TESFED Turkish Cup Playoffs",
+  "slug": "val-fut1-ef-2026-12-17",
+  "start": "2026-12-17T14:30:00+00:00",
+  "entry_ask": 0.67,
+  "kalshi": 0.7,
+  "edge": 0.0189,
+  "sport": "val",
+  "t": "2026-12-17T11:45:39.560159+00:00",
+  "kt": "KXVALORANTGAME-26DEC170930EFFUT-FUT",
+  "kflip": false
  }
 ]
