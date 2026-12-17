@@ -2786,8 +2786,8 @@
   "t": "2026-12-17T22:31:09.637489+00:00",
   "kt": "KXNBAAST-26DEC17PORIND-PORJMORANT1-8",
   "kflip": true,
-  "close_mid": 0.705,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_mid": 0.71,
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "689476380598094371030699451501006906607218488151928557067064678923282415617",
@@ -2804,8 +2804,8 @@
   "t": "2026-12-17T22:31:09.637489+00:00",
   "kt": "KXNBAREB-26DEC17PORIND-PORRWILLIAMS35-8",
   "kflip": true,
-  "close_mid": 0.67,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_mid": 0.675,
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "600765331006291101044312562016496936830567722302276991184817801549366427649",
@@ -2823,7 +2823,7 @@
   "kt": "KXNBAPTS-26DEC17DALPHI-DALCFLAGG32-30",
   "kflip": true,
   "close_mid": 0.575,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "630661866335814393369272708401146278051445537100351970977556655335287029761",
@@ -2841,7 +2841,7 @@
   "kt": "KXNBAREB-26DEC17DALPHI-DALNMARSHALL3-4",
   "kflip": true,
   "close_mid": 0.615,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "826987032327413231768871436620463637523698358728576330576925817166979137537",
@@ -2858,8 +2858,8 @@
   "t": "2026-12-17T22:57:23.487045+00:00",
   "kt": "KXNBAAST-26DEC17PORIND-INDANEMBHARD2-8",
   "kflip": true,
-  "close_mid": 0.655,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_mid": 0.65,
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "627172864289764880847839929725892768159112055806267615010190310501395726337",
@@ -2877,7 +2877,7 @@
   "kt": "KXNBAPTS-26DEC17PORIND-INDOTOPPIN1-10",
   "kflip": true,
   "close_mid": 0.495,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "536062629458324360186615030003232685708957702165484207529440862109287055361",
@@ -2895,7 +2895,7 @@
   "kt": "KXNBAREB-26DEC17DALPHI-DALMJOHNSON14-8",
   "kflip": true,
   "close_mid": 0.595,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "687749437896738307379036602951300863973888659954823450020516677254331236353",
@@ -2913,7 +2913,7 @@
   "kt": "KXNBAREB-26DEC17DALPHI-PHIJEMBIID21-12",
   "kflip": true,
   "close_mid": 0.785,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "592872944147135599396231226920844320344706727051596727096929174226452086785",
@@ -2931,7 +2931,7 @@
   "kt": "KXNBAAST-26DEC17DALPHI-PHIVEDGECOMBE77-6",
   "kflip": true,
   "close_mid": 0.75,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "730430438467084285322916294800196550965057999668600902314259524248452202497",
@@ -2949,7 +2949,7 @@
   "kt": "KXNBA3PT-26DEC17DALPHI-PHILJAMES23-3",
   "kflip": true,
   "close_mid": 0.755,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "527960111162336950265141690389736390712540746077910081811425045935246278657",
@@ -2967,7 +2967,7 @@
   "kt": "KXNBAPTS-26DEC17PORIND-PORDAVDIJA8-30",
   "kflip": true,
   "close_mid": 0.715,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "794013039068779550915702956841415002627321445003468119459035550355233439745",
@@ -2984,8 +2984,8 @@
   "t": "2026-12-17T23:42:12.117424+00:00",
   "kt": "KXNBAREB-26DEC17PORIND-INDIZUBAC40-12",
   "kflip": true,
-  "close_mid": 0.595,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_mid": 0.6,
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "497665980476421110219925059810904272879031391368869866680924375168676003841",
@@ -3003,7 +3003,7 @@
   "kt": "KXNBASTL-26DEC17PORIND-INDPSIAKAM43-2",
   "kflip": true,
   "close_mid": 0.85,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "731755146047658216387150534130773786969069091974102545786373538431883018241",
@@ -3021,7 +3021,7 @@
   "kt": "KXNBASTL-26DEC17DALPHI-PHITMAXEY0-2",
   "kflip": true,
   "close_mid": 0.795,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "689280772523736666771823227042053976286040139667676046164066464981414051841",
@@ -3038,8 +3038,8 @@
   "t": "2026-12-17T23:43:33.787929+00:00",
   "kt": "KXNBAREB-26DEC17PORIND-INDANESMITH23-6",
   "kflip": true,
-  "close_mid": 0.77,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_mid": 0.775,
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
  },
  {
   "id": "721501326633922906332675605360058430272706174514210225681218408276794802177",
@@ -3056,7 +3056,167 @@
   "t": "2026-12-17T23:43:33.787929+00:00",
   "kt": "KXNBAPTS-26DEC17DALPHI-DALCMARTIN16-10",
   "kflip": true,
-  "close_mid": 0.655,
-  "close_t": "2026-12-17T23:45:12.608755+00:00"
+  "close_mid": 0.66,
+  "close_t": "2026-12-17T23:46:40.666912+00:00"
+ },
+ {
+  "id": "728077842427087408184144765474158552024000384610346351319851818775438426113",
+  "token": "728077842427087408184144765474158552024000384610346351319851818775438426113",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Brock Purdy",
+  "label": "Brock Purdy passing touchdowns 1.5 Under",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-ptd-brock-purdy-1pt5",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.3,
+  "kalshi": 0.305,
+  "kind": "passing_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLPASSTDS-26DEC17SFLAC-SFBPURDY13-2",
+  "kflip": true
+ },
+ {
+  "id": "902549843773663094504793284528027053762718065299678994148040524387386916865",
+  "token": "902549843773663094504793284528027053762718065299678994148040524387386916865",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Christian McCaffrey",
+  "label": "Christian McCaffrey rushing yards 89.5 Under",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-ryd-christian-mccaffrey-89pt5",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.77,
+  "kalshi": 0.765,
+  "kind": "rushing_yards",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLRSHYDS-26DEC17SFLAC-SFCMCCAFFREY23-90",
+  "kflip": true
+ },
+ {
+  "id": "650432003808054800163364579800556463328600035888751766532161856637964910593",
+  "token": "650432003808054800163364579800556463328600035888751766532161856637964910593",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Justin Herbert",
+  "label": "Justin Herbert rushing yards 24.5 Under",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-ryd-justin-herbert-24pt5",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.51,
+  "kalshi": 0.495,
+  "kind": "rushing_yards",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLRSHYDS-26DEC17SFLAC-LACJHERBERT10-25",
+  "kflip": true
+ },
+ {
+  "id": "638410572463869828188024924922525365812142902602718051331753613441286275073",
+  "token": "638410572463869828188024924922525365812142902602718051331753613441286275073",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop George Kittle",
+  "label": "George Kittle receiving yards 49.5 Under",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-recyd-george-kittle-49pt5",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.42,
+  "kalshi": 0.425,
+  "kind": "receiving_yards",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLRECYDS-26DEC17SFLAC-SFGKITTLE85-50",
+  "kflip": true
+ },
+ {
+  "id": "795643028223125674605262546682925432998383641301723271572466465079004495873",
+  "token": "795643028223125674605262546682925432998383641301723271572466465079004495873",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Kaelon Black",
+  "label": "Kaelon Black anytime touchdowns No",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-anytime-td-kaelon-black",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.74,
+  "kalshi": 0.725,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLTD-26DEC17SFLAC-SFKBLACK26-1",
+  "kflip": true
+ },
+ {
+  "id": "752681655664759867805863493047980760471791371832446608455925502915471474689",
+  "token": "752681655664759867805863493047980760471791371832446608455925502915471474689",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Keenan Allen",
+  "label": "Keenan Allen anytime touchdowns No",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-anytime-td-keenan-allen",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.74,
+  "kalshi": 0.725,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLTD-26DEC17SFLAC-SFKALLEN10-1",
+  "kflip": true
+ },
+ {
+  "id": "665166056951424705829884401929031546252330989128998134527692463785916760065",
+  "token": "665166056951424705829884401929031546252330989128998134527692463785916760065",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Ladd McConkey",
+  "label": "Ladd McConkey anytime touchdowns No",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-anytime-td-ladd-mcconkey",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.69,
+  "kalshi": 0.675,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLTD-26DEC17SFLAC-LACLMCCONKEY15-1",
+  "kflip": true
+ },
+ {
+  "id": "826108462766555877616404133976243445509302597857941572834658280749186154497",
+  "token": "826108462766555877616404133976243445509302597857941572834658280749186154497",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Omarion Hampton",
+  "label": "Omarion Hampton anytime touchdowns No",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-anytime-td-omarion-hampton",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.59,
+  "kalshi": 0.575,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLTD-26DEC17SFLAC-LACOHAMPTON8-1",
+  "kflip": true
+ },
+ {
+  "id": "483731386455591098247349091573924443597603030401966213323560623159782670337",
+  "token": "483731386455591098247349091573924443597603030401966213323560623159782670337",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Quentin Johnston",
+  "label": "Quentin Johnston anytime touchdowns No",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-anytime-td-quentin-johnston",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.8,
+  "kalshi": 0.795,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLTD-26DEC17SFLAC-LACQJOHNSTON1-1",
+  "kflip": true
+ },
+ {
+  "id": "839037967231707574683864535626472252246532276465056619027028000482745384961",
+  "token": "839037967231707574683864535626472252246532276465056619027028000482745384961",
+  "slot": "49ers vs. Chargers|2026-12-18T01:15:00+00:00|prop Charlie Kolar",
+  "label": "Charlie Kolar receiving yards 9.5 Under",
+  "event": "49ers vs. Chargers",
+  "slug": "nfl-sf-lac-2026-12-18-recyd-charlie-kolar-9pt5",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_ask": 0.58,
+  "kalshi": 0.575,
+  "kind": "receiving_yards",
+  "sport": "nfl",
+  "t": "2026-12-17T23:46:20.568336+00:00",
+  "kt": "KXNFLRECYDS-26DEC17SFLAC-LACCKOLAR88-10",
+  "kflip": true
  }
 ]
