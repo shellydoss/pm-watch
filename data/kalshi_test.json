@@ -228,5 +228,23 @@
   "close_final": true,
   "kalshi_close": 0.65,
   "payout": 1.0
+ },
+ {
+  "id": "535390602059820960974710391269100121980142359894071955392630277846140452864",
+  "token": "535390602059820960974710391269100121980142359894071955392630277846140452864",
+  "slot": "Counter-Strike: TravaMonaco vs BoysBand (BO3) - CCT Europe Contenders #12 Playoffs|2026-12-17T19:00:00+00:00|side",
+  "label": "TravaMonaco ML",
+  "event": "Counter-Strike: TravaMonaco vs BoysBand (BO3) - CCT Europe Contenders #12 Playoffs",
+  "slug": "cs2-travam-boysba-2026-12-17",
+  "start": "2026-12-17T19:00:00+00:00",
+  "entry_ask": 0.53,
+  "kalshi": 0.57,
+  "edge": 0.0275,
+  "sport": "cs2",
+  "t": "2026-12-17T18:53:39.511830+00:00",
+  "kt": "KXCS2GAME-26DEC171400BOYTRA-TRA",
+  "kflip": false,
+  "close_mid": 0.52,
+  "close_t": "2026-12-17T18:53:54.299162+00:00"
  }
 ]
