@@ -223,7 +223,9 @@
   "t": "2026-12-17T11:45:39.560159+00:00",
   "kt": "KXVALORANTGAME-26DEC170930EFFUT-FUT",
   "kflip": false,
-  "close_mid": 0.655,
-  "close_t": "2026-12-17T14:02:23.183900+00:00"
+  "close_mid": 0.65,
+  "close_t": "2026-12-17T14:29:57+00:00",
+  "close_final": true,
+  "kalshi_close": 0.65
  }
 ]
