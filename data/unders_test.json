@@ -2460,5 +2460,23 @@
   "close_t": "2026-12-17T01:29:25+00:00",
   "close_final": true,
   "kalshi_close": 0.765
+ },
+ {
+  "id": "78519182498689481371078087842112300727488268710565019553351033187651822698696",
+  "token": "78519182498689481371078087842112300727488268710565019553351033187651822698696",
+  "slot": "Lakers vs. Timberwolves|2026-12-17T02:30:00+00:00|prop Austin Reaves",
+  "label": "Austin Reaves threes 2.5 No",
+  "event": "Lakers vs. Timberwolves",
+  "slug": "nba-lal-min-2026-12-16-threes-austin-reaves-2pt5",
+  "start": "2026-12-17T02:30:00+00:00",
+  "entry_ask": 0.67,
+  "kalshi": 0.655,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-17T02:06:04.796901+00:00",
+  "kt": "KXNBA3PT-26DEC16LALMIN-LALAREAVES15-3",
+  "kflip": true,
+  "close_mid": 0.65,
+  "close_t": "2026-12-17T02:06:14.834470+00:00"
  }
 ]
