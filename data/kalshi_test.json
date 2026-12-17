@@ -266,6 +266,26 @@
   "kt": "KXVALORANTGAME-26DEC171900ELELEO-LEO",
   "kflip": false,
   "close_mid": 0.365,
-  "close_t": "2026-12-17T23:25:02.877986+00:00"
+  "close_t": "2026-12-17T23:26:24.132378+00:00"
+ },
+ {
+  "id": "509017551313474612111525578288988838614242130898054376760521811149505691648",
+  "token": "509017551313474612111525578288988838614242130898054376760521811149505691648",
+  "slot": "Mavericks vs. 76ers|2026-12-18T00:00:00+00:00|team_totals 76ers",
+  "label": "76ers team total 116.5 Over",
+  "event": "Mavericks vs. 76ers",
+  "slug": "nba-dal-phi-2026-12-17-team-total-phi-116pt5",
+  "start": "2026-12-18T00:00:00+00:00",
+  "entry_ask": 0.47,
+  "kalshi": 0.505,
+  "edge": 0.0225,
+  "sport": "nba",
+  "t": "2026-12-17T23:26:07.715844+00:00",
+  "kt": "KXNBATEAMTOTAL-26DEC17DALPHI-PHI117",
+  "kflip": false,
+  "group": "new",
+  "kind": "team_totals",
+  "close_mid": 0.465,
+  "close_t": "2026-12-17T23:26:24.132378+00:00"
  }
 ]
