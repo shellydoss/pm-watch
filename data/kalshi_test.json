@@ -248,5 +248,21 @@
   "close_t": "2026-12-17T18:59:51+00:00",
   "close_final": true,
   "kalshi_close": 0.56
+ },
+ {
+  "id": "551906829057716430335734626689506072606260512655135884537589995962164576256",
+  "token": "551906829057716430335734626689506072606260512655135884537589995962164576256",
+  "slot": "Valorant: Leones vs Elevate (BO3) - VCT Americas Kickoff: Last Chance Qualifier Group Stage|2026-12-18T00:00:00+00:00|side",
+  "label": "Leones ML",
+  "event": "Valorant: Leones vs Elevate (BO3) - VCT Americas Kickoff: Last Chance Qualifier Group Stage",
+  "slug": "val-leones-ele-2026-12-17",
+  "start": "2026-12-18T00:00:00+00:00",
+  "entry_ask": 0.35,
+  "kalshi": 0.385,
+  "edge": 0.0236,
+  "sport": "val",
+  "t": "2026-12-17T22:38:12.145842+00:00",
+  "kt": "KXVALORANTGAME-26DEC171900ELELEO-LEO",
+  "kflip": false
  }
 ]
