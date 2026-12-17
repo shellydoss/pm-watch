@@ -5734,5 +5734,21 @@
   "close_t": "2026-12-17T02:29:51+00:00",
   "close_final": true,
   "payout": 1.0
+ },
+ {
+  "id": "760332145678991929010517550269263549899766479768188449868277119454642438145",
+  "kind": "LEAN",
+  "label": "North Dakota Fighting Hawks +1.5",
+  "event": "Green Bay Phoenix vs. North Dakota Fighting Hawks",
+  "token": "760332145678991929010517550269263549899766479768188449868277119454642438145",
+  "slug": "cbb-gb-ndak-2026-12-17-spread-away-1pt5",
+  "start": "2026-12-18T01:00:00+00:00",
+  "entry_ask": 0.57,
+  "all_in": 0.5823,
+  "fair": 0.5991,
+  "edge": 0.0168,
+  "safe": -0.0296,
+  "depth": 248,
+  "t": "2026-12-17T15:04:37.527333+00:00"
  }
 ]
