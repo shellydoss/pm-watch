@@ -2477,7 +2477,7 @@
   "kt": "KXNBA3PT-26DEC16LALMIN-LALAREAVES15-3",
   "kflip": true,
   "close_mid": 0.65,
-  "close_t": "2026-12-17T02:11:28.976057+00:00"
+  "close_t": "2026-12-17T02:13:00.259565+00:00"
  },
  {
   "id": "63187773085540171210711686336545673405975790189061352420167178453979340374044",
@@ -2495,7 +2495,7 @@
   "kt": "KXNBAPTS-26DEC16LALMIN-MINRGOBERT27-15",
   "kflip": true,
   "close_mid": 0.78,
-  "close_t": "2026-12-17T02:11:28.976057+00:00"
+  "close_t": "2026-12-17T02:13:00.259565+00:00"
  },
  {
   "id": "55014423762950008068826486604477927778007708141127724424726399666852671629456",
@@ -2512,7 +2512,43 @@
   "t": "2026-12-17T02:11:19.538205+00:00",
   "kt": "KXNBAPTS-26DEC16LALMIN-LALWKESSLER14-15",
   "kflip": true,
-  "close_mid": 0.73,
-  "close_t": "2026-12-17T02:11:28.976057+00:00"
+  "close_mid": 0.725,
+  "close_t": "2026-12-17T02:13:00.259565+00:00"
+ },
+ {
+  "id": "837471793423723567365928001604496039553515088251305149111683216765995939275",
+  "token": "837471793423723567365928001604496039553515088251305149111683216765995939275",
+  "slot": "Lakers vs. Timberwolves|2026-12-17T02:30:00+00:00|prop Jaden McDaniels",
+  "label": "Jaden McDaniels rebounds 7.5 No",
+  "event": "Lakers vs. Timberwolves",
+  "slug": "nba-lal-min-2026-12-16-rebounds-jaden-mcdaniels-7pt5",
+  "start": "2026-12-17T02:30:00+00:00",
+  "entry_ask": 0.77,
+  "kalshi": 0.755,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-17T02:12:50.282475+00:00",
+  "kt": "KXNBAREB-26DEC16LALMIN-MINJMCDANIELS3-8",
+  "kflip": true,
+  "close_mid": 0.755,
+  "close_t": "2026-12-17T02:13:00.259565+00:00"
+ },
+ {
+  "id": "82804628067807493560083749628305010651826502350701608222204815462866708671152",
+  "token": "82804628067807493560083749628305010651826502350701608222204815462866708671152",
+  "slot": "Lakers vs. Timberwolves|2026-12-17T02:30:00+00:00|prop Jonathan Kuminga",
+  "label": "Jonathan Kuminga rebounds 5.5 No",
+  "event": "Lakers vs. Timberwolves",
+  "slug": "nba-lal-min-2026-12-16-rebounds-jonathan-kuminga-5pt5",
+  "start": "2026-12-17T02:30:00+00:00",
+  "entry_ask": 0.55,
+  "kalshi": 0.535,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-17T02:12:50.282475+00:00",
+  "kt": "KXNBAREB-26DEC16LALMIN-MINJKUMINGA0-6",
+  "kflip": true,
+  "close_mid": 0.525,
+  "close_t": "2026-12-17T02:13:00.259565+00:00"
  }
 ]
