@@ -186,5 +186,23 @@
   "close_final": true,
   "kalshi_close": 0.615,
   "payout": 0.0
+ },
+ {
+  "id": "594871665422005391577999310328946537540479596778629823114998957544675737600",
+  "token": "594871665422005391577999310328946537540479596778629823114998957544675737600",
+  "slot": "Counter-Strike: Romania vs Argentina (BO1) - IESF World Championship Group B|2026-12-17T07:30:00+00:00|side",
+  "label": "Romania ML",
+  "event": "Counter-Strike: Romania vs Argentina (BO1) - IESF World Championship Group B",
+  "slug": "cs2-rou-arg1-2026-12-17",
+  "start": "2026-12-17T07:30:00+00:00",
+  "entry_ask": 0.74,
+  "kalshi": 0.775,
+  "edge": 0.0254,
+  "sport": "cs2",
+  "t": "2026-12-17T06:57:40.344671+00:00",
+  "kt": "KXCS2GAME-26DEC170230ARGROU-ROU",
+  "kflip": false,
+  "close_mid": 0.735,
+  "close_t": "2026-12-17T06:57:45.869500+00:00"
  }
 ]
