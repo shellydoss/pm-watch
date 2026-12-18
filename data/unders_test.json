@@ -3547,5 +3547,53 @@
   "close_final": true,
   "kalshi_close": 0.8,
   "payout": 1.0
+ },
+ {
+  "id": "493019701321457990560454006872885930841077529846395960086042500610798911489",
+  "token": "493019701321457990560454006872885930841077529846395960086042500610798911489",
+  "slot": "Thunder vs. Hornets|2026-12-19T00:00:00+00:00|prop Ajay Mitchell",
+  "label": "Ajay Mitchell assists 5.5 No",
+  "event": "Thunder vs. Hornets",
+  "slug": "nba-okc-cha-2026-12-18-assists-ajay-mitchell-5pt5",
+  "start": "2026-12-19T00:00:00+00:00",
+  "entry_ask": 0.7647,
+  "kalshi": 0.775,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-18T22:30:26.607605+00:00",
+  "kt": "KXNBAAST-26DEC18OKCCHA-OKCAMITCHELL25-6",
+  "kflip": true
+ },
+ {
+  "id": "665788315339126258823952587445666464473642804756906777416647746838679519233",
+  "token": "665788315339126258823952587445666464473642804756906777416647746838679519233",
+  "slot": "Thunder vs. Hornets|2026-12-19T00:00:00+00:00|prop Jared McCain",
+  "label": "Jared McCain steals 0.5 No",
+  "event": "Thunder vs. Hornets",
+  "slug": "nba-okc-cha-2026-12-18-steals-jared-mccain-0pt5",
+  "start": "2026-12-19T00:00:00+00:00",
+  "entry_ask": 0.43,
+  "kalshi": 0.42,
+  "kind": "steals",
+  "sport": "nba",
+  "t": "2026-12-18T22:30:26.607605+00:00",
+  "kt": "KXNBASTL-26DEC18OKCCHA-OKCJMCCAIN3-1",
+  "kflip": true
+ },
+ {
+  "id": "539293130954048928947959659439736033101609102145353708261679699949495779329",
+  "token": "539293130954048928947959659439736033101609102145353708261679699949495779329",
+  "slot": "Thunder vs. Hornets|2026-12-19T00:00:00+00:00|prop Naz Reid",
+  "label": "Naz Reid steals 0.5 No",
+  "event": "Thunder vs. Hornets",
+  "slug": "nba-okc-cha-2026-12-18-steals-naz-reid-0pt5",
+  "start": "2026-12-19T00:00:00+00:00",
+  "entry_ask": 0.49,
+  "kalshi": 0.49,
+  "kind": "steals",
+  "sport": "nba",
+  "t": "2026-12-18T22:30:26.607605+00:00",
+  "kt": "KXNBASTL-26DEC18OKCCHA-CHANREID0-1",
+  "kflip": true
  }
 ]
