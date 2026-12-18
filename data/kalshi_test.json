@@ -313,5 +313,21 @@
   "close_t": "2026-12-18T10:00:00+00:00",
   "close_final": true,
   "kalshi_close": 0.585
+ },
+ {
+  "id": "454735468760152506961097094689365379918490036855742739447797199791485616128",
+  "token": "454735468760152506961097094689365379918490036855742739447797199791485616128",
+  "slot": "Counter-Strike: TTG Esports vs fish123 (BO3) - ESEA European Finals Playoffs|2026-12-18T18:30:00+00:00|side",
+  "label": "TTG Esports ML",
+  "event": "Counter-Strike: TTG Esports vs fish123 (BO3) - ESEA European Finals Playoffs",
+  "slug": "cs2-ttgesp-f123-2026-12-18",
+  "start": "2026-12-18T18:30:00+00:00",
+  "entry_ask": 0.43,
+  "kalshi": 0.465,
+  "edge": 0.0227,
+  "sport": "cs2",
+  "t": "2026-12-18T15:31:48.839740+00:00",
+  "kt": "KXCS2GAME-26DEC181330FISTTG-TTG",
+  "kflip": false
  }
 ]
