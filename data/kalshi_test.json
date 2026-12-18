@@ -293,5 +293,23 @@
   "close_final": true,
   "kalshi_close": 0.53,
   "payout": 0.0
+ },
+ {
+  "id": "840893692626741061090900053376433517193533012037389802011608795345684791297",
+  "token": "840893692626741061090900053376433517193533012037389802011608795345684791297",
+  "slot": "Dota 2: Team Synapse vs casinOK (BO3) - EPL Masters Group A|2026-12-18T10:00:00+00:00|side",
+  "label": "casinOK ML",
+  "event": "Dota 2: Team Synapse vs casinOK (BO3) - EPL Masters Group A",
+  "slug": "dota2-synaps-cok-2026-12-18",
+  "start": "2026-12-18T10:00:00+00:00",
+  "entry_ask": 0.5853,
+  "kalshi": 0.615,
+  "edge": 0.0175,
+  "sport": "dota2",
+  "t": "2026-12-18T08:58:03.252247+00:00",
+  "kt": "KXDOTA2GAME-26DEC180500COKSYN-COK",
+  "kflip": false,
+  "close_mid": 0.575,
+  "close_t": "2026-12-18T08:58:07.743451+00:00"
  }
 ]
