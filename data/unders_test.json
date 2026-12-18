@@ -3595,5 +3595,21 @@
   "t": "2026-12-18T22:30:26.607605+00:00",
   "kt": "KXNBASTL-26DEC18OKCCHA-CHANREID0-1",
   "kflip": true
+ },
+ {
+  "id": "523005528170238055821149434970765423553691642252169937267861427839853133825",
+  "token": "523005528170238055821149434970765423553691642252169937267861427839853133825",
+  "slot": "Warriors vs. Raptors|2026-12-19T00:00:00+00:00|prop Brandin Podziemski",
+  "label": "Brandin Podziemski rebounds 5.5 No",
+  "event": "Warriors vs. Raptors",
+  "slug": "nba-gsw-tor-2026-12-18-rebounds-brandin-podziemski-5pt5",
+  "start": "2026-12-19T00:00:00+00:00",
+  "entry_ask": 0.6,
+  "kalshi": 0.585,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-18T22:34:13.849730+00:00",
+  "kt": "KXNBAREB-26DEC18GSWTOR-GSWBPODZIEMSKI2-6",
+  "kflip": true
  }
 ]
