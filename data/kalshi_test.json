@@ -333,5 +333,23 @@
   "close_t": "2026-12-18T18:29:59+00:00",
   "close_final": true,
   "kalshi_close": 0.355
+ },
+ {
+  "id": "837148645495719273513343852758696964203830125610551068857889955646118297600",
+  "token": "837148645495719273513343852758696964203830125610551068857889955646118297600",
+  "slot": "Jazz vs. Celtics|2026-12-19T00:30:00+00:00|team_totals Jazz",
+  "label": "Jazz team total 108.5 Over",
+  "event": "Jazz vs. Celtics",
+  "slug": "nba-uta-bos-2026-12-18-team-total-uta-108pt5",
+  "start": "2026-12-19T00:30:00+00:00",
+  "entry_ask": 0.36,
+  "kalshi": 0.39,
+  "edge": 0.0185,
+  "sport": "nba",
+  "t": "2026-12-18T19:39:22.713290+00:00",
+  "kt": "KXNBATEAMTOTAL-26DEC18UTABOS-UTA109",
+  "kflip": false,
+  "group": "new",
+  "kind": "team_totals"
  }
 ]
