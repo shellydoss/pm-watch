@@ -5923,7 +5923,8 @@
   "pin_min": 14,
   "pin_close": 0.5848,
   "close_final": true,
-  "limit_fill": false
+  "limit_fill": false,
+  "payout": 1.0
  },
  {
   "id": "577634821116935965761965258809936601755326251856213410996454563029505277953",
