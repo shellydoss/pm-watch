@@ -3611,5 +3611,21 @@
   "t": "2026-12-18T22:34:13.849730+00:00",
   "kt": "KXNBAREB-26DEC18GSWTOR-GSWBPODZIEMSKI2-6",
   "kflip": true
+ },
+ {
+  "id": "571091042787262870581302275943095186472752907186662296773110856260564025345",
+  "token": "571091042787262870581302275943095186472752907186662296773110856260564025345",
+  "slot": "Knicks vs. Wizards|2026-12-19T00:00:00+00:00|prop Kyshawn George",
+  "label": "Kyshawn George points 14.5 No",
+  "event": "Knicks vs. Wizards",
+  "slug": "nba-nyk-was-2026-12-18-points-kyshawn-george-14pt5",
+  "start": "2026-12-19T00:00:00+00:00",
+  "entry_ask": 0.53,
+  "kalshi": 0.515,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-18T22:37:59.800363+00:00",
+  "kt": "KXNBAPTS-26DEC18NYKWAS-WASKGEORGE18-15",
+  "kflip": true
  }
 ]
