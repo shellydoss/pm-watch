@@ -266,7 +266,9 @@
   "kt": "KXVALORANTGAME-26DEC171900ELELEO-LEO",
   "kflip": false,
   "close_mid": 0.335,
-  "close_t": "2026-12-17T23:59:31.582376+00:00"
+  "close_t": "2026-12-17T23:59:57+00:00",
+  "close_final": true,
+  "kalshi_close": 0.34
  },
  {
   "id": "509017551313474612111525578288988838614242130898054376760521811149505691648",
@@ -286,6 +288,8 @@
   "group": "new",
   "kind": "team_totals",
   "close_mid": 0.485,
-  "close_t": "2026-12-17T23:59:31.582376+00:00"
+  "close_t": "2026-12-17T23:59:10+00:00",
+  "close_final": true,
+  "kalshi_close": 0.53
  }
 ]
