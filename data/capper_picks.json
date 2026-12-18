@@ -242,7 +242,9 @@
   "slug": "cbb-missr-ind-2026-12-18-spread-home-9pt5",
   "start": "2026-12-18T22:30:00+00:00",
   "entry_t": "2026-12-18T16:48:59.014023+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.545,
+  "close_t": "2026-12-18T21:15:27.217077+00:00"
  },
  {
   "id": "2026-12-18-x-cbb-guy-high-point-9-5-1-15u-115",
