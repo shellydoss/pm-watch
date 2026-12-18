@@ -3627,5 +3627,21 @@
   "t": "2026-12-18T22:37:59.800363+00:00",
   "kt": "KXNBAPTS-26DEC18NYKWAS-WASKGEORGE18-15",
   "kflip": true
+ },
+ {
+  "id": "597966840756981877021595162324323972026834801426941671627312049514828791809",
+  "token": "597966840756981877021595162324323972026834801426941671627312049514828791809",
+  "slot": "Thunder vs. Hornets|2026-12-19T00:00:00+00:00|prop Isaiah Hartenstein",
+  "label": "Isaiah Hartenstein rebounds 9.5 No",
+  "event": "Thunder vs. Hornets",
+  "slug": "nba-okc-cha-2026-12-18-rebounds-isaiah-hartenstein-9pt5",
+  "start": "2026-12-19T00:00:00+00:00",
+  "entry_ask": 0.5189,
+  "kalshi": 0.525,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-18T22:42:58.893300+00:00",
+  "kt": "KXNBAREB-26DEC18OKCCHA-OKCIHARTENSTEIN55-10",
+  "kflip": true
  }
 ]
