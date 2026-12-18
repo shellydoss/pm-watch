@@ -202,5 +202,26 @@
   "close_t": "2026-12-17T00:59:18+00:00",
   "close_final": true,
   "payout": 1.0
+ },
+ {
+  "id": "2026-12-18-keenan-allen-ftd",
+  "capper": "X first-TD guy",
+  "label": "Keenan Allen first TD",
+  "event": "49ers vs. Chargers - First Touchdown Scorer",
+  "mtype": "first_td",
+  "team": "",
+  "line": null,
+  "ou": "",
+  "player": "Keenan Allen",
+  "entry_ask": 0.0799,
+  "their_odds": 1400,
+  "posted": "2026-12-18T00:15:32.000Z",
+  "token": "1329607065820619941053764087590701381556614651050886098910305709752653451264",
+  "slug": "nfl-sf-lac-2026-12-18-first-td-scorer-keenan-allen",
+  "start": "2026-12-18T01:15:00+00:00",
+  "entry_t": "2026-12-18T00:17:26.778518+00:00",
+  "source": "x_watch",
+  "close_mid": 0.045,
+  "close_t": "2026-12-18T00:17:29.402728+00:00"
  }
 ]
