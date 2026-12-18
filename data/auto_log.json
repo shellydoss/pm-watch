@@ -6751,5 +6751,21 @@
   "close_t": "2026-12-18T02:29:10+00:00",
   "close_final": true,
   "payout": 1.0
+ },
+ {
+  "id": "474494917070659098951156287737014021165748232504609466136322941791049351169",
+  "kind": "LEAN",
+  "label": "East Carolina Pirates +1.5",
+  "event": "Campbell Fighting Camels vs. East Carolina Pirates",
+  "token": "474494917070659098951156287737014021165748232504609466136322941791049351169",
+  "slug": "cbb-camp-ecar-2026-12-18-spread-away-1pt5",
+  "start": "2026-12-19T00:00:00+00:00",
+  "entry_ask": 0.54,
+  "all_in": 0.562,
+  "fair": 0.5807,
+  "edge": 0.0187,
+  "safe": -0.0279,
+  "depth": 3168,
+  "t": "2026-12-18T10:16:07.387880+00:00"
  }
 ]
