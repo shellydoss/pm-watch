@@ -401,7 +401,8 @@
   "close_mid": 0.745,
   "close_t": "2026-12-19T12:29:10+00:00",
   "close_final": true,
-  "kalshi_close": 0.735
+  "kalshi_close": 0.735,
+  "payout": 1.0
  },
  {
   "id": "1099049726656491418698168015573069335126078948630823726116054374965745549569",
@@ -423,6 +424,7 @@
   "close_mid": 0.735,
   "close_t": "2026-12-19T12:29:10+00:00",
   "close_final": true,
-  "kalshi_close": 0.725
+  "kalshi_close": 0.725,
+  "payout": 0.0
  }
 ]
