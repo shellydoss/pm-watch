@@ -380,5 +380,23 @@
   "close_final": true,
   "kalshi_close": 0.555,
   "payout": 0.0
+ },
+ {
+  "id": "950393976198451798884054255427703330058967852563852811246092226708199440641",
+  "token": "950393976198451798884054255427703330058967852563852811246092226708199440641",
+  "slot": "Woking FC vs. Eastleigh FC|2026-12-19T12:30:00+00:00|side",
+  "label": "No draw",
+  "event": "Woking FC vs. Eastleigh FC",
+  "slug": "enl-wok-eas-2026-12-19-draw",
+  "start": "2026-12-19T12:30:00+00:00",
+  "entry_ask": 0.6634,
+  "kalshi": 0.715,
+  "edge": 0.0404,
+  "sport": "enl",
+  "t": "2026-12-19T04:31:25.866703+00:00",
+  "kt": "KXENGNLGAME-26DEC19WOKEFC-TIE",
+  "kflip": true,
+  "group": "new",
+  "kind": "moneyline"
  }
 ]
