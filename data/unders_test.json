@@ -6178,6 +6178,22 @@
   "kt": "KXNBAPTS-26DEC19PORCHA-CHAGALLEN8-15",
   "kflip": true,
   "close_mid": 0.69,
-  "close_t": "2026-12-19T22:29:12.145500+00:00"
+  "close_t": "2026-12-19T22:30:27.281814+00:00"
+ },
+ {
+  "id": "735903120990368679517668584441018353950566413567843683094523018797727612929",
+  "token": "735903120990368679517668584441018353950566413567843683094523018797727612929",
+  "slot": "Magic vs. Hawks|2026-12-20T00:00:00+00:00|prop Kevin Porter Jr.",
+  "label": "Kevin Porter Jr. points 9.5 No",
+  "event": "Magic vs. Hawks",
+  "slug": "nba-orl-atl-2026-12-19-points-kevin-porter-jr-9pt5",
+  "start": "2026-12-20T00:00:00+00:00",
+  "entry_ask": 0.44,
+  "kalshi": 0.435,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-19T22:30:13.228659+00:00",
+  "kt": "KXNBAPTS-26DEC19ORLATL-ORLKPORTER7-10",
+  "kflip": true
  }
 ]
