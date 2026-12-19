@@ -426,5 +426,25 @@
   "close_final": true,
   "kalshi_close": 0.725,
   "payout": 0.0
+ },
+ {
+  "id": "823863016199367986731488889763020144762603553479710908020675511289940803585",
+  "token": "823863016199367986731488889763020144762603553479710908020675511289940803585",
+  "slot": "Magic vs. Hawks|2026-12-20T00:00:00+00:00|prop Corey Kispert",
+  "label": "Corey Kispert threes 3.5 No",
+  "event": "Magic vs. Hawks",
+  "slug": "nba-orl-atl-2026-12-19-threes-corey-kispert-3pt5",
+  "start": "2026-12-20T00:00:00+00:00",
+  "entry_ask": 0.77,
+  "kalshi": 0.8,
+  "edge": 0.0211,
+  "sport": "nba",
+  "t": "2026-12-19T23:49:47.972139+00:00",
+  "kt": "KXNBA3PT-26DEC19ORLATL-ATLCKISPERT24-4",
+  "kflip": true,
+  "group": "new",
+  "kind": "threes",
+  "close_mid": 0.765,
+  "close_t": "2026-12-19T23:50:03.690912+00:00"
  }
 ]
