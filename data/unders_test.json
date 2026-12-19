@@ -6198,7 +6198,7 @@
   "kt": "KXNBAPTS-26DEC19ORLATL-ORLKPORTER7-10",
   "kflip": true,
   "close_mid": 0.445,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "773354526324285549233830106398823190671775217790972907737457790212609409025",
@@ -6396,7 +6396,7 @@
   "kt": "KXNBAREB-26DEC19ORLATL-ATLOOKONGWU17-8",
   "kflip": true,
   "close_mid": 0.515,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "539524238588838818687547599935538647439139880877726050916659122449684627457",
@@ -6414,7 +6414,7 @@
   "kt": "KXNBAAST-26DEC19ORLATL-ORLABLACK0-4",
   "kflip": true,
   "close_mid": 0.675,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "721338918860049121427277089307402627536394895516050041876874484511745769473",
@@ -6471,8 +6471,8 @@
   "t": "2026-12-19T23:12:43.634268+00:00",
   "kt": "KXNBASTL-26DEC19ORLATL-ATLDDANIELS5-3",
   "kflip": true,
-  "close_mid": 0.58,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_mid": 0.535,
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "462477865275361487164234611634296547839983921524457019186103449558632628225",
@@ -6490,7 +6490,7 @@
   "kt": "KXNBAAST-26DEC19ORLATL-ORLGBITADZE35-2",
   "kflip": true,
   "close_mid": 0.495,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "554660566057881924770026635760641008566561073757128943014416192969635790849",
@@ -6507,8 +6507,8 @@
   "t": "2026-12-19T23:21:19.477608+00:00",
   "kt": "KXNBA3PT-26DEC19ORLATL-ATLCKISPERT24-3",
   "kflip": true,
-  "close_mid": 0.635,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_mid": 0.585,
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "686985813365957976164025571130627918187519165440958627109305781884469379073",
@@ -6525,8 +6525,8 @@
   "t": "2026-12-19T23:30:38.964705+00:00",
   "kt": "KXNBAPTS-26DEC19CHIDAL-CHIIOKORO35-10",
   "kflip": true,
-  "close_mid": 0.535,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_mid": 0.53,
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "649825040000727451227353868244368963449892431378221638073015812936328806401",
@@ -6543,8 +6543,8 @@
   "t": "2026-12-19T23:41:30.260352+00:00",
   "kt": "KXNBAREB-26DEC19ORLATL-ORLTDASILVA23-6",
   "kflip": true,
-  "close_mid": 0.75,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_mid": 0.755,
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "771435773784692342773984153853060091476273953121444283962864544106277765121",
@@ -6562,7 +6562,7 @@
   "kt": "KXNBA3PT-26DEC19ORLATL-ORLDBANE3-4",
   "kflip": true,
   "close_mid": 0.52,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "888782182585813002520296644232563678699746927222925019652332275989380857857",
@@ -6580,7 +6580,7 @@
   "kt": "KXNBA3PT-26DEC19ORLATL-ORLJSUGGS4-2",
   "kflip": true,
   "close_mid": 0.395,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "823863115905184265989651219175566512365640647988723824223484612600892751873",
@@ -6598,7 +6598,7 @@
   "kt": "KXNBAPTS-26DEC19CHIDAL-DALZRISACHER10-10",
   "kflip": true,
   "close_mid": 0.42,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
  },
  {
   "id": "688863926559151842348045342378260434648090593354869589780065683579911274497",
@@ -6616,6 +6616,150 @@
   "kt": "KXNBAREB-26DEC19CHIDAL-CHIJGIDDEY3-8",
   "kflip": true,
   "close_mid": 0.54,
-  "close_t": "2026-12-19T23:50:03.690912+00:00"
+  "close_t": "2026-12-19T23:51:27.501200+00:00"
+ },
+ {
+  "id": "773820038771616908890223065889489634621414015009251651374090457395264225281",
+  "token": "773820038771616908890223065889489634621414015009251651374090457395264225281",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop Dalton Kincaid",
+  "label": "Dalton Kincaid anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-dalton-kincaid",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.74,
+  "kalshi": 0.725,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-BUFDKINCAID86-1",
+  "kflip": true
+ },
+ {
+  "id": "683662226591130051963947301384731334224212517696919072445739232524331122689",
+  "token": "683662226591130051963947301384731334224212517696919072445739232524331122689",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop DJ Moore",
+  "label": "DJ Moore anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-dj-moore",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.63,
+  "kalshi": 0.625,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-BUFDMOORE2-1",
+  "kflip": true
+ },
+ {
+  "id": "642324864725090678600604437799687412539493263597579652580241464778679123969",
+  "token": "642324864725090678600604437799687412539493263597579652580241464778679123969",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop James Cook III",
+  "label": "James Cook III anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-james-cook-iii",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.36,
+  "kalshi": 0.365,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-BUFJCOOK4-1",
+  "kflip": true
+ },
+ {
+  "id": "890451262290868155086876601236268968183926325869484766897816503309821804545",
+  "token": "890451262290868155086876601236268968183926325869484766897816503309821804545",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop Josh Allen",
+  "label": "Josh Allen anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-josh-allen",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.4,
+  "kalshi": 0.405,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-BUFJALLEN17-1",
+  "kflip": true
+ },
+ {
+  "id": "717020819519192542711287912434493853019485032926744883653003260507445002241",
+  "token": "717020819519192542711287912434493853019485032926744883653003260507445002241",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop Khalil Shakir",
+  "label": "Khalil Shakir anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-khalil-shakir",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.75,
+  "kalshi": 0.735,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-BUFKSHAKIR10-1",
+  "kflip": true
+ },
+ {
+  "id": "748281755114273825108976109361896976830191239995957531720837964440792989697",
+  "token": "748281755114273825108976109361896976830191239995957531720837964440792989697",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop Kyle Monangai",
+  "label": "Kyle Monangai anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-kyle-monangai",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.57,
+  "kalshi": 0.555,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-CHIKMONANGAI25-1",
+  "kflip": true
+ },
+ {
+  "id": "655562698850657306435838207186201252541885303751389006182233502450263785473",
+  "token": "655562698850657306435838207186201252541885303751389006182233502450263785473",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop Luther Burden III",
+  "label": "Luther Burden III anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-luther-burden-iii",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.64,
+  "kalshi": 0.635,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-CHILBURDEN10-1",
+  "kflip": true
+ },
+ {
+  "id": "473479522305946503467204283117349502328736382651360726248071998188690604033",
+  "token": "473479522305946503467204283117349502328736382651360726248071998188690604033",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop Kalif Raymond",
+  "label": "Kalif Raymond anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-kalif-raymond",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.78,
+  "kalshi": 0.775,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-CHIKRAYMOND14-1",
+  "kflip": true
+ },
+ {
+  "id": "521622564143349319752846978809047578585840278945291161310493368796175138817",
+  "token": "521622564143349319752846978809047578585840278945291161310493368796175138817",
+  "slot": "Bears vs. Bills|2026-12-20T01:20:00+00:00|prop D'Andre Swift",
+  "label": "D'Andre Swift anytime touchdowns No",
+  "event": "Bears vs. Bills",
+  "slug": "nfl-chi-buf-2026-12-20-anytime-td-dandre-swift",
+  "start": "2026-12-20T01:20:00+00:00",
+  "entry_ask": 0.51,
+  "kalshi": 0.505,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-19T23:51:09.599797+00:00",
+  "kt": "KXNFLTD-26DEC19CHIBUF-CHIDSWIFT4-1",
+  "kflip": true
  }
 ]
