@@ -347,7 +347,9 @@
   "slug": "cbb-applst-loutch-2026-12-19-spread-home-3pt5",
   "start": "2026-12-19T21:00:00+00:00",
   "entry_t": "2026-12-19T15:50:26.175936+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.455,
+  "close_t": "2026-12-19T19:45:40.411722+00:00"
  },
  {
   "id": "2026-12-19-x-cbb-guy-loyola-marymount-7-1-1u-110",
