@@ -353,6 +353,26 @@
   "group": "new",
   "kind": "team_totals",
   "close_mid": 0.435,
-  "close_t": "2026-12-19T00:09:01.793172+00:00"
+  "close_t": "2026-12-19T00:10:25.840189+00:00"
+ },
+ {
+  "id": "832062660854358337019652721989412873070017325764071649827757753072424583169",
+  "token": "832062660854358337019652721989412873070017325764071649827757753072424583169",
+  "slot": "Cavaliers vs. Pistons|2026-12-19T00:30:00+00:00|prop Daniss Jenkins",
+  "label": "Daniss Jenkins threes 2.5 No",
+  "event": "Cavaliers vs. Pistons",
+  "slug": "nba-cle-det-2026-12-18-threes-daniss-jenkins-2pt5",
+  "start": "2026-12-19T00:30:00+00:00",
+  "entry_ask": 0.52,
+  "kalshi": 0.55,
+  "edge": 0.0175,
+  "sport": "nba",
+  "t": "2026-12-19T00:10:10.223488+00:00",
+  "kt": "KXNBA3PT-26DEC18CLEDET-DETDJENKINS24-3",
+  "kflip": true,
+  "group": "new",
+  "kind": "threes",
+  "close_mid": 0.515,
+  "close_t": "2026-12-19T00:10:25.840189+00:00"
  }
 ]
