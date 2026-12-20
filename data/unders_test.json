@@ -8202,7 +8202,7 @@
   "kt": "KXNBAAST-26DEC20HOUTOR-TORJSHEAD1-8",
   "kflip": true,
   "close_mid": 0.68,
-  "close_t": "2026-12-20T19:38:34.831719+00:00"
+  "close_t": "2026-12-20T19:39:25.967307+00:00"
  },
  {
   "id": "696760834088855781472505813911734957454938403934777534170951298807307960321",
@@ -8236,7 +8236,7 @@
   "kt": "KXNBAPTS-26DEC20WASBKN-WASKGEORGE18-20",
   "kflip": true,
   "close_mid": 0.855,
-  "close_t": "2026-12-20T19:38:34.831719+00:00"
+  "close_t": "2026-12-20T19:39:25.967307+00:00"
  },
  {
   "id": "830934350709528706884487591852656697019578931921669538109694195790497447937",
@@ -8286,6 +8286,78 @@
   "kt": "KXNBAREB-26DEC20WASBKN-WASTYOUNG3-4",
   "kflip": true,
   "close_mid": 0.775,
-  "close_t": "2026-12-20T19:38:34.831719+00:00"
+  "close_t": "2026-12-20T19:39:25.967307+00:00"
+ },
+ {
+  "id": "872790983751896517905005667743147609521424319890694625234508438630951813121",
+  "token": "872790983751896517905005667743147609521424319890694625234508438630951813121",
+  "slot": "Wizards vs. Nets|2026-12-20T20:00:00+00:00|prop Danny Wolf",
+  "label": "Danny Wolf rebounds 7.5 No",
+  "event": "Wizards vs. Nets",
+  "slug": "nba-was-bkn-2026-12-20-rebounds-danny-wolf-7pt5",
+  "start": "2026-12-20T20:00:00+00:00",
+  "entry_ask": 0.77,
+  "kalshi": 0.76,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-20T19:39:04.298731+00:00",
+  "kt": "KXNBAREB-26DEC20WASBKN-BKNDWOLF2-8",
+  "kflip": true,
+  "close_mid": 0.75,
+  "close_t": "2026-12-20T19:39:25.967307+00:00"
+ },
+ {
+  "id": "623888096627119085801637752097437346643128148146749441555412508236568330241",
+  "token": "623888096627119085801637752097437346643128148146749441555412508236568330241",
+  "slot": "Wizards vs. Nets|2026-12-20T20:00:00+00:00|prop Day'Ron Sharpe",
+  "label": "Day'Ron Sharpe rebounds 11.5 No",
+  "event": "Wizards vs. Nets",
+  "slug": "nba-was-bkn-2026-12-20-rebounds-dayron-sharpe-11pt5",
+  "start": "2026-12-20T20:00:00+00:00",
+  "entry_ask": 0.76,
+  "kalshi": 0.75,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-20T19:39:04.298731+00:00",
+  "kt": "KXNBAREB-26DEC20WASBKN-BKNDSHARPE20-12",
+  "kflip": true,
+  "close_mid": 0.745,
+  "close_t": "2026-12-20T19:39:25.967307+00:00"
+ },
+ {
+  "id": "686636559828277416150288068749848149437079475243462998120992924094932451329",
+  "token": "686636559828277416150288068749848149437079475243462998120992924094932451329",
+  "slot": "Wizards vs. Nets|2026-12-20T20:00:00+00:00|prop Julius Randle",
+  "label": "Julius Randle assists 5.5 No",
+  "event": "Wizards vs. Nets",
+  "slug": "nba-was-bkn-2026-12-20-assists-julius-randle-5pt5",
+  "start": "2026-12-20T20:00:00+00:00",
+  "entry_ask": 0.74,
+  "kalshi": 0.72,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-20T19:39:04.298731+00:00",
+  "kt": "KXNBAAST-26DEC20WASBKN-BKNJRANDLE30-6",
+  "kflip": true,
+  "close_mid": 0.72,
+  "close_t": "2026-12-20T19:39:25.967307+00:00"
+ },
+ {
+  "id": "586977610714138877807816766885077753913961042085556871080248489387533271041",
+  "token": "586977610714138877807816766885077753913961042085556871080248489387533271041",
+  "slot": "Wizards vs. Nets|2026-12-20T20:00:00+00:00|prop Mikel Brown Jr.",
+  "label": "Mikel Brown Jr. threes 3.5 No",
+  "event": "Wizards vs. Nets",
+  "slug": "nba-was-bkn-2026-12-20-threes-mikel-brown-jr-3pt5",
+  "start": "2026-12-20T20:00:00+00:00",
+  "entry_ask": 0.73,
+  "kalshi": 0.715,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-20T19:39:04.298731+00:00",
+  "kt": "KXNBA3PT-26DEC20WASBKN-BKNMBROWN0-4",
+  "kflip": true,
+  "close_mid": 0.71,
+  "close_t": "2026-12-20T19:39:25.967307+00:00"
  }
 ]
