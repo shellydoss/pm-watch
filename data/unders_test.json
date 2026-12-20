@@ -8202,7 +8202,7 @@
   "kt": "KXNBAAST-26DEC20HOUTOR-TORJSHEAD1-8",
   "kflip": true,
   "close_mid": 0.68,
-  "close_t": "2026-12-20T19:34:20.503135+00:00"
+  "close_t": "2026-12-20T19:35:45.019592+00:00"
  },
  {
   "id": "696760834088855781472505813911734957454938403934777534170951298807307960321",
@@ -8218,6 +8218,56 @@
   "sport": "nba",
   "t": "2026-12-20T19:31:12.131773+00:00",
   "kt": "KXNBAREB-26DEC20PHXMEM-MEMCCOWARD23-8",
+  "kflip": true
+ },
+ {
+  "id": "616574821874483131569558021280100057358597325904888140968754728465204248577",
+  "token": "616574821874483131569558021280100057358597325904888140968754728465204248577",
+  "slot": "Wizards vs. Nets|2026-12-20T20:00:00+00:00|prop Kyshawn George",
+  "label": "Kyshawn George points 19.5 No",
+  "event": "Wizards vs. Nets",
+  "slug": "nba-was-bkn-2026-12-20-points-kyshawn-george-19pt5",
+  "start": "2026-12-20T20:00:00+00:00",
+  "entry_ask": 0.78,
+  "kalshi": 0.76,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-20T19:35:22.838857+00:00",
+  "kt": "KXNBAPTS-26DEC20WASBKN-WASKGEORGE18-20",
+  "kflip": true,
+  "close_mid": 0.755,
+  "close_t": "2026-12-20T19:35:45.019592+00:00"
+ },
+ {
+  "id": "830934350709528706884487591852656697019578931921669538109694195790497447937",
+  "token": "830934350709528706884487591852656697019578931921669538109694195790497447937",
+  "slot": "Jets vs. Cardinals|2026-12-20T21:05:00+00:00|prop Harrison Wallace III",
+  "label": "Harrison Wallace III receiving yards 59.5 Under",
+  "event": "Jets vs. Cardinals",
+  "slug": "nfl-nyj-ari-2026-12-20-recyd-harrison-wallace-iii-59pt5",
+  "start": "2026-12-20T21:05:00+00:00",
+  "entry_ask": 0.66,
+  "kalshi": 0.655,
+  "kind": "receiving_yards",
+  "sport": "nfl",
+  "t": "2026-12-20T19:35:22.838857+00:00",
+  "kt": "KXNFLRECYDS-26DEC20NYJARI-ARIHWALLACE30-60",
+  "kflip": true
+ },
+ {
+  "id": "618895915848242458750265296549523669093662751212581988159543094592650870785",
+  "token": "618895915848242458750265296549523669093662751212581988159543094592650870785",
+  "slot": "Jets vs. Cardinals|2026-12-20T21:05:00+00:00|prop Tyler Allgeier",
+  "label": "Tyler Allgeier rushing yards 59.5 Under",
+  "event": "Jets vs. Cardinals",
+  "slug": "nfl-nyj-ari-2026-12-20-ryd-tyler-allgeier-59pt5",
+  "start": "2026-12-20T21:05:00+00:00",
+  "entry_ask": 0.54,
+  "kalshi": 0.555,
+  "kind": "rushing_yards",
+  "sport": "nfl",
+  "t": "2026-12-20T19:35:22.838857+00:00",
+  "kt": "KXNFLRSHYDS-26DEC20NYJARI-ARITALLGEIER22-60",
   "kflip": true
  }
 ]
