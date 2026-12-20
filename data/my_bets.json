@@ -138,5 +138,23 @@
   "source": "X first-TD guy",
   "price_assumed": false,
   "payout": 0.0
+ },
+ {
+  "id": "harvey-first-td-2026-12-20",
+  "label": "RJ Harvey first TD",
+  "event": "Broncos vs. Raiders",
+  "mtype": "first_td",
+  "team": "",
+  "line": null,
+  "ou": "",
+  "player": "RJ Harvey",
+  "token": "967937355231393760221375339259302831239540267590269707691578641855817976832",
+  "slug": "nfl-den-lv-2026-12-20-first-td-scorer-rj-harvey",
+  "start": "2026-12-20T21:25:00+00:00",
+  "entry_ask": 0.08,
+  "entry_t": "2026-12-20T21:13:00+00:00",
+  "stake": 5,
+  "source": "own pick",
+  "price_assumed": false
  }
 ]
