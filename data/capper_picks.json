@@ -372,6 +372,8 @@
   "slug": "cbb-csu-loymry-2026-12-19-spread-home-7pt5",
   "start": "2026-12-20T02:00:00+00:00",
   "entry_t": "2026-12-19T15:50:26.175936+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.475,
+  "close_t": "2026-12-20T00:46:18.120902+00:00"
  }
 ]
