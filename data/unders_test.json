@@ -8202,7 +8202,7 @@
   "kt": "KXNBAAST-26DEC20HOUTOR-TORJSHEAD1-8",
   "kflip": true,
   "close_mid": 0.68,
-  "close_t": "2026-12-20T20:05:15.807831+00:00"
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
  },
  {
   "id": "696760834088855781472505813911734957454938403934777534170951298807307960321",
@@ -8220,7 +8220,7 @@
   "kt": "KXNBAREB-26DEC20PHXMEM-MEMCCOWARD23-8",
   "kflip": true,
   "close_mid": 0.485,
-  "close_t": "2026-12-20T20:05:15.807831+00:00"
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
  },
  {
   "id": "616574821874483131569558021280100057358597325904888140968754728465204248577",
@@ -8258,7 +8258,7 @@
   "kt": "KXNFLRECYDS-26DEC20NYJARI-ARIHWALLACE30-60",
   "kflip": true,
   "close_mid": 0.64,
-  "close_t": "2026-12-20T20:05:15.807831+00:00"
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
  },
  {
   "id": "618895915848242458750265296549523669093662751212581988159543094592650870785",
@@ -8276,7 +8276,7 @@
   "kt": "KXNFLRSHYDS-26DEC20NYJARI-ARITALLGEIER22-60",
   "kflip": true,
   "close_mid": 0.535,
-  "close_t": "2026-12-20T20:05:15.807831+00:00"
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
  },
  {
   "id": "845243638883271844814963061911190555034863511984802827200074289556085538817",
@@ -8434,7 +8434,7 @@
   "kt": "KXNBAAST-26DEC20HOUTOR-HOUASENGUN28-8",
   "kflip": true,
   "close_mid": 0.615,
-  "close_t": "2026-12-20T20:05:15.807831+00:00"
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
  },
  {
   "id": "486179757880288191809592141252961681883455987361830766878927730364347580417",
@@ -8500,6 +8500,78 @@
   "kt": "KXNBAREB-26DEC20PHXMEM-MEMZEDEY14-8",
   "kflip": true,
   "close_mid": 0.445,
-  "close_t": "2026-12-20T20:05:15.807831+00:00"
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
+ },
+ {
+  "id": "585114764622691498232582809832694611665490389448445514163467704231744503809",
+  "token": "585114764622691498232582809832694611665490389448445514163467704231744503809",
+  "slot": "Rockets vs. Raptors|2026-12-20T20:30:00+00:00|prop Tari Eason",
+  "label": "Tari Eason rebounds 5.5 No",
+  "event": "Rockets vs. Raptors",
+  "slug": "nba-hou-tor-2026-12-20-rebounds-tari-eason-5pt5",
+  "start": "2026-12-20T20:30:00+00:00",
+  "entry_ask": 0.53,
+  "kalshi": 0.54,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-20T20:06:24.587113+00:00",
+  "kt": "KXNBAREB-26DEC20HOUTOR-HOUTEASON17-6",
+  "kflip": true,
+  "close_mid": 0.525,
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
+ },
+ {
+  "id": "835612507769296516119136918144581525595003388396280390874195570405507334145",
+  "token": "835612507769296516119136918144581525595003388396280390874195570405507334145",
+  "slot": "Rockets vs. Raptors|2026-12-20T20:30:00+00:00|prop Immanuel Quickley",
+  "label": "Immanuel Quickley rebounds 5.5 No",
+  "event": "Rockets vs. Raptors",
+  "slug": "nba-hou-tor-2026-12-20-rebounds-immanuel-quickley-5pt5",
+  "start": "2026-12-20T20:30:00+00:00",
+  "entry_ask": 0.78,
+  "kalshi": 0.76,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-20T20:06:24.587113+00:00",
+  "kt": "KXNBAREB-26DEC20HOUTOR-TORIQUICKLEY5-6",
+  "kflip": true,
+  "close_mid": 0.755,
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
+ },
+ {
+  "id": "827660946801515123532096542766988286267029002657999026587223833841485479937",
+  "token": "827660946801515123532096542766988286267029002657999026587223833841485479937",
+  "slot": "Rockets vs. Raptors|2026-12-20T20:30:00+00:00|prop Jabari Smith Jr.",
+  "label": "Jabari Smith Jr. threes 2.5 No",
+  "event": "Rockets vs. Raptors",
+  "slug": "nba-hou-tor-2026-12-20-threes-jabari-smith-jr-2pt5",
+  "start": "2026-12-20T20:30:00+00:00",
+  "entry_ask": 0.76,
+  "kalshi": 0.745,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-20T20:06:24.587113+00:00",
+  "kt": "KXNBA3PT-26DEC20HOUTOR-HOUJSMITH10-3",
+  "kflip": true,
+  "close_mid": 0.745,
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
+ },
+ {
+  "id": "629772502240861732475153373216428875267696286601174262648905588747060379649",
+  "token": "629772502240861732475153373216428875267696286601174262648905588747060379649",
+  "slot": "Rockets vs. Raptors|2026-12-20T20:30:00+00:00|prop RJ Barrett",
+  "label": "RJ Barrett threes 2.5 No",
+  "event": "Rockets vs. Raptors",
+  "slug": "nba-hou-tor-2026-12-20-threes-rj-barrett-2pt5",
+  "start": "2026-12-20T20:30:00+00:00",
+  "entry_ask": 0.75,
+  "kalshi": 0.73,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-20T20:06:24.587113+00:00",
+  "kt": "KXNBA3PT-26DEC20HOUTOR-TORRBARRETT9-3",
+  "kflip": true,
+  "close_mid": 0.72,
+  "close_t": "2026-12-20T20:06:44.758716+00:00"
  }
 ]
