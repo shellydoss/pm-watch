@@ -7493,5 +7493,21 @@
   "t": "2026-12-20T16:34:23.664779+00:00",
   "kt": "KXNFLRSHYDS-26DEC20CINCAR-CINCBROWN30-50",
   "kflip": true
+ },
+ {
+  "id": "505189631640429008763941996562322596573052218438947844963973567266695413761",
+  "token": "505189631640429008763941996562322596573052218438947844963973567266695413761",
+  "slot": "Bengals vs. Panthers|2026-12-20T18:00:00+00:00|prop Samaje Perine",
+  "label": "Samaje Perine anytime touchdowns No",
+  "event": "Bengals vs. Panthers",
+  "slug": "nfl-cin-car-2026-12-20-anytime-td-samaje-perine",
+  "start": "2026-12-20T18:00:00+00:00",
+  "entry_ask": 0.76,
+  "kalshi": 0.755,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-20T16:37:01.315066+00:00",
+  "kt": "KXNFLTD-26DEC20CINCAR-CINSPERINE34-1",
+  "kflip": true
  }
 ]
