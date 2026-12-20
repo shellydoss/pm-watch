@@ -7477,5 +7477,21 @@
   "t": "2026-12-20T16:30:23.129695+00:00",
   "kt": "KXNFLRECYDS-26DEC20JACHOU-HOUKBOUTTE14-10",
   "kflip": true
+ },
+ {
+  "id": "754641020426917376994810443256036777179896889676250306825624618783280726017",
+  "token": "754641020426917376994810443256036777179896889676250306825624618783280726017",
+  "slot": "Bengals vs. Panthers|2026-12-20T18:00:00+00:00|prop Chase Brown",
+  "label": "Chase Brown rushing yards 49.5 Under",
+  "event": "Bengals vs. Panthers",
+  "slug": "nfl-cin-car-2026-12-20-ryd-chase-brown-49pt5",
+  "start": "2026-12-20T18:00:00+00:00",
+  "entry_ask": 0.44,
+  "kalshi": 0.455,
+  "kind": "rushing_yards",
+  "sport": "nfl",
+  "t": "2026-12-20T16:34:23.664779+00:00",
+  "kt": "KXNFLRSHYDS-26DEC20CINCAR-CINCBROWN30-50",
+  "kflip": true
  }
 ]
