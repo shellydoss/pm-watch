@@ -8202,6 +8202,22 @@
   "kt": "KXNBAAST-26DEC20HOUTOR-TORJSHEAD1-8",
   "kflip": true,
   "close_mid": 0.68,
-  "close_t": "2026-12-20T19:30:09.274078+00:00"
+  "close_t": "2026-12-20T19:31:32.367314+00:00"
+ },
+ {
+  "id": "696760834088855781472505813911734957454938403934777534170951298807307960321",
+  "token": "696760834088855781472505813911734957454938403934777534170951298807307960321",
+  "slot": "Suns vs. Grizzlies|2026-12-20T21:00:00+00:00|prop Cedric Coward",
+  "label": "Cedric Coward rebounds 7.5 No",
+  "event": "Suns vs. Grizzlies",
+  "slug": "nba-phx-mem-2026-12-20-rebounds-cedric-coward-7pt5",
+  "start": "2026-12-20T21:00:00+00:00",
+  "entry_ask": 0.49,
+  "kalshi": 0.5,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-20T19:31:12.131773+00:00",
+  "kt": "KXNBAREB-26DEC20PHXMEM-MEMCCOWARD23-8",
+  "kflip": true
  }
 ]
