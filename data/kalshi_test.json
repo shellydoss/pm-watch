@@ -493,5 +493,25 @@
   "close_t": "2026-12-20T20:59:01+00:00",
   "close_final": true,
   "kalshi_close": 0.565
+ },
+ {
+  "id": "508466720670488687519088478509903315776606914643556627292612470152915582977",
+  "token": "508466720670488687519088478509903315776606914643556627292612470152915582977",
+  "slot": "Jazz vs. Cavaliers|2026-12-20T23:00:00+00:00|prop Lauri Markkanen",
+  "label": "Lauri Markkanen threes 2.5 No",
+  "event": "Jazz vs. Cavaliers",
+  "slug": "nba-uta-cle-2026-12-20-threes-lauri-markkanen-2pt5",
+  "start": "2026-12-20T23:00:00+00:00",
+  "entry_ask": 0.43,
+  "kalshi": 0.46,
+  "edge": 0.0177,
+  "sport": "nba",
+  "t": "2026-12-20T22:47:57.255228+00:00",
+  "kt": "KXNBA3PT-26DEC20UTACLE-UTALMARKKANEN23-3",
+  "kflip": true,
+  "group": "new",
+  "kind": "threes",
+  "close_mid": 0.425,
+  "close_t": "2026-12-20T22:48:08.555330+00:00"
  }
 ]
