@@ -8185,5 +8185,23 @@
   "close_t": "2026-12-20T17:59:20+00:00",
   "close_final": true,
   "kalshi_close": 0.765
+ },
+ {
+  "id": "902322773575303021932836599964572193368656312086963966304441439670375546881",
+  "token": "902322773575303021932836599964572193368656312086963966304441439670375546881",
+  "slot": "Rockets vs. Raptors|2026-12-20T20:30:00+00:00|prop Jamal Shead",
+  "label": "Jamal Shead assists 7.5 No",
+  "event": "Rockets vs. Raptors",
+  "slug": "nba-hou-tor-2026-12-20-assists-jamal-shead-7pt5",
+  "start": "2026-12-20T20:30:00+00:00",
+  "entry_ask": 0.69,
+  "kalshi": 0.685,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-20T19:29:47.796628+00:00",
+  "kt": "KXNBAAST-26DEC20HOUTOR-TORJSHEAD1-8",
+  "kflip": true,
+  "close_mid": 0.68,
+  "close_t": "2026-12-20T19:30:09.274078+00:00"
  }
 ]
