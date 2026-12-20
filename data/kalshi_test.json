@@ -515,5 +515,25 @@
   "close_t": "2026-12-20T22:59:10+00:00",
   "close_final": true,
   "kalshi_close": 0.46
+ },
+ {
+  "id": "467151431339247602130829576261471273495158743281428819328003795697648271361",
+  "token": "467151431339247602130829576261471273495158743281428819328003795697648271361",
+  "slot": "Thunder vs. Hawks|2026-12-21T00:00:00+00:00|prop Shai Gilgeous-Alexander",
+  "label": "Shai Gilgeous-Alexander points 39.5 No",
+  "event": "Thunder vs. Hawks",
+  "slug": "nba-okc-atl-2026-12-20-points-shai-gilgeous-alexander-39pt5",
+  "start": "2026-12-21T00:00:00+00:00",
+  "entry_ask": 0.79,
+  "kalshi": 0.815,
+  "edge": 0.0167,
+  "sport": "nba",
+  "t": "2026-12-20T23:18:28.300412+00:00",
+  "kt": "KXNBAPTS-26DEC20OKCATL-OKCSGILGEOUSALEXANDER2-40",
+  "kflip": true,
+  "group": "new",
+  "kind": "points",
+  "close_mid": 0.785,
+  "close_t": "2026-12-20T23:18:38.551585+00:00"
  }
 ]
