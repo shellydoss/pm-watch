@@ -354,7 +354,8 @@
   "source": "x_watch",
   "close_mid": 0.5,
   "close_t": "2026-12-19T20:59:41+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 0.0
  },
  {
   "id": "2026-12-19-x-cbb-guy-loyola-marymount-7-1-1u-110",
@@ -374,6 +375,6 @@
   "entry_t": "2026-12-19T15:50:26.175936+00:00",
   "source": "x_watch",
   "close_mid": 0.48,
-  "close_t": "2026-12-20T01:11:39.738013+00:00"
+  "close_t": "2026-12-20T01:12:58.373279+00:00"
  }
 ]
