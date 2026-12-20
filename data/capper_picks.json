@@ -399,7 +399,8 @@
   "source": "x_watch",
   "close_mid": 0.545,
   "close_t": "2026-12-20T17:59:10+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 1.0
  },
  {
   "id": "2026-12-20-x-cbb-guy-giants-2-5-1-1u-110",
@@ -463,7 +464,8 @@
   "source": "x_watch",
   "close_mid": 0.475,
   "close_t": "2026-12-20T17:59:10+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 1.0
  },
  {
   "id": "2026-12-20-josh-jacobs-ftd",
