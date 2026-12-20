@@ -471,5 +471,25 @@
   "close_t": "2026-12-20T20:29:40+00:00",
   "close_final": true,
   "kalshi_close": 0.73
+ },
+ {
+  "id": "473826393767659716933020540216228179616786288422660162535728747582884675585",
+  "token": "473826393767659716933020540216228179616786288422660162535728747582884675585",
+  "slot": "Suns vs. Grizzlies|2026-12-20T21:00:00+00:00|prop Devin Booker",
+  "label": "Devin Booker threes 2.5 No",
+  "event": "Suns vs. Grizzlies",
+  "slug": "nba-phx-mem-2026-12-20-threes-devin-booker-2pt5",
+  "start": "2026-12-20T21:00:00+00:00",
+  "entry_ask": 0.54,
+  "kalshi": 0.57,
+  "edge": 0.0176,
+  "sport": "nba",
+  "t": "2026-12-20T20:53:54.909952+00:00",
+  "kt": "KXNBA3PT-26DEC20PHXMEM-PHXDBOOKER15-3",
+  "kflip": true,
+  "group": "new",
+  "kind": "threes",
+  "close_mid": 0.56,
+  "close_t": "2026-12-20T20:54:17.247509+00:00"
  }
 ]
