@@ -157,6 +157,7 @@
   "source": "own pick",
   "price_assumed": false,
   "close_mid": 0.085,
-  "close_t": "2026-12-20T21:24:17.880768+00:00"
+  "close_t": "2026-12-20T21:23:54+00:00",
+  "close_final": true
  }
 ]
