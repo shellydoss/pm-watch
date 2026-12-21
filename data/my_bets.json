@@ -158,6 +158,7 @@
   "price_assumed": false,
   "close_mid": 0.085,
   "close_t": "2026-12-20T21:23:54+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 0.0
  }
 ]
