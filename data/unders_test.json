@@ -10453,5 +10453,21 @@
   "close_t": "2026-12-21T01:19:10+00:00",
   "close_final": true,
   "kalshi_close": 0.595
+ },
+ {
+  "id": "784908785183479890973981191137898613033849898845230369237706631389357539329",
+  "token": "784908785183479890973981191137898613033849898845230369237706631389357539329",
+  "slot": "Pacers vs. Clippers|2026-12-21T03:00:00+00:00|prop Obi Toppin",
+  "label": "Obi Toppin assists 1.5 No",
+  "event": "Pacers vs. Clippers",
+  "slug": "nba-ind-lac-2026-12-20-assists-obi-toppin-1pt5",
+  "start": "2026-12-21T03:00:00+00:00",
+  "entry_ask": 0.5706,
+  "kalshi": 0.57,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-21T01:31:00.783034+00:00",
+  "kt": "KXNBAAST-26DEC20INDLAC-INDOTOPPIN1-2",
+  "kflip": true
  }
 ]
