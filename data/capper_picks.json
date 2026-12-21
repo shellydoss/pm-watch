@@ -443,7 +443,8 @@
   "source": "x_watch",
   "close_mid": 0.495,
   "close_t": "2026-12-20T21:24:10+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 0.0
  },
  {
   "id": "2026-12-20-x-cbb-guy-panthers-3-5-1-15u-115",
