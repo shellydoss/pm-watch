@@ -10469,7 +10469,9 @@
   "sport": "nba",
   "t": "2026-12-21T01:31:00.783034+00:00",
   "kt": "KXNBAAST-26DEC20INDLAC-INDOTOPPIN1-2",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.53,
+  "close_t": "2026-12-21T01:45:11.980932+00:00"
  },
  {
   "id": "629096379088162211001486341953231254688436392324502267423650685474681389057",
@@ -10485,7 +10487,9 @@
   "sport": "nba",
   "t": "2026-12-21T01:34:26.674428+00:00",
   "kt": "KXNBAREB-26DEC20INDLAC-LACDGARLAND10-4",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.735,
+  "close_t": "2026-12-21T01:45:11.980932+00:00"
  },
  {
   "id": "883069771396517160736463885003133830386131591310500047684850603918075363329",
@@ -10501,6 +10505,26 @@
   "sport": "nba",
   "t": "2026-12-21T01:41:55.073880+00:00",
   "kt": "KXNBA3PT-26DEC20INDLAC-LACKSANDERS4-3",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.725,
+  "close_t": "2026-12-21T01:45:11.980932+00:00"
+ },
+ {
+  "id": "694428986098326889022486301064178474758721468974961455294467848193456472065",
+  "token": "694428986098326889022486301064178474758721468974961455294467848193456472065",
+  "slot": "Pacers vs. Clippers|2026-12-21T03:00:00+00:00|prop T.J. McConnell",
+  "label": "T.J. McConnell assists 5.5 No",
+  "event": "Pacers vs. Clippers",
+  "slug": "nba-ind-lac-2026-12-20-assists-tj-mcconnell-5pt5",
+  "start": "2026-12-21T03:00:00+00:00",
+  "entry_ask": 0.56,
+  "kalshi": 0.55,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-21T01:45:06.234870+00:00",
+  "kt": "KXNBAAST-26DEC20INDLAC-INDTMCCONNELL9-6",
+  "kflip": true,
+  "close_mid": 0.54,
+  "close_t": "2026-12-21T01:45:11.980932+00:00"
  }
 ]
