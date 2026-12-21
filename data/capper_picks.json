@@ -612,6 +612,8 @@
   "slug": "cbb-ekent-airf-2026-12-21-spread-home-6pt5",
   "start": "2026-12-21T20:00:00+00:00",
   "entry_t": "2026-12-21T17:05:19.996350+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.505,
+  "close_t": "2026-12-21T18:45:15.451727+00:00"
  }
 ]
