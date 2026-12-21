@@ -535,7 +535,9 @@
   "kflip": true,
   "group": "new",
   "kind": "points",
-  "close_mid": 0.885,
-  "close_t": "2026-12-20T23:57:28.926447+00:00"
+  "close_mid": 0.895,
+  "close_t": "2026-12-20T23:59:59+00:00",
+  "close_final": true,
+  "kalshi_close": 0.815
  }
 ]
