@@ -554,6 +554,9 @@
   "slug": "nfl-det-min-2026-12-21-first-td-scorer-tj-hockenson",
   "start": "2026-12-21T01:20:00+00:00",
   "entry_t": "2026-12-21T00:25:47.113907+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.055,
+  "close_t": "2026-12-21T01:19:10+00:00",
+  "close_final": true
  }
 ]
