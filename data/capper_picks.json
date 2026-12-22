@@ -621,7 +621,8 @@
   "source": "x_watch",
   "close_mid": 0.515,
   "close_t": "2026-12-21T19:59:10+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 0.0
  },
  {
   "id": "2026-12-22-kenneth-walker-ftd",
