@@ -12949,6 +12949,8 @@
   "sport": "nba",
   "t": "2026-12-22T22:30:46.804181+00:00",
   "kt": "KXNBAAST-26DEC22TORWAS-WASKGEORGE18-4",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.455,
+  "close_t": "2026-12-22T22:45:07.696026+00:00"
  }
 ]
