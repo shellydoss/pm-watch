@@ -12951,6 +12951,24 @@
   "kt": "KXNBAAST-26DEC22TORWAS-WASKGEORGE18-4",
   "kflip": true,
   "close_mid": 0.455,
-  "close_t": "2026-12-22T22:55:05.787774+00:00"
+  "close_t": "2026-12-22T22:56:20.990447+00:00"
+ },
+ {
+  "id": "656843442942776575248714641396707732357160296168015455558821466490726776833",
+  "token": "656843442942776575248714641396707732357160296168015455558821466490726776833",
+  "slot": "Raptors vs. Wizards|2026-12-23T00:00:00+00:00|prop Allen Graves",
+  "label": "Allen Graves rebounds 5.5 No",
+  "event": "Raptors vs. Wizards",
+  "slug": "nba-tor-was-2026-12-22-rebounds-allen-graves-5pt5",
+  "start": "2026-12-23T00:00:00+00:00",
+  "entry_ask": 0.442,
+  "kalshi": 0.435,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-22T22:56:08.792198+00:00",
+  "kt": "KXNBAREB-26DEC22TORWAS-TORAGRAVES22-6",
+  "kflip": true,
+  "close_mid": 0.435,
+  "close_t": "2026-12-22T22:56:20.990447+00:00"
  }
 ]
