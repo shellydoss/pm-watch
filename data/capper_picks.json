@@ -641,6 +641,8 @@
   "slug": "nfl-ne-kc-2026-12-22-first-td-scorer-kenneth-walker",
   "start": "2026-12-22T01:15:00+00:00",
   "entry_t": "2026-12-22T00:05:11.913359+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.24,
+  "close_t": "2026-12-22T00:45:30.194043+00:00"
  }
 ]
