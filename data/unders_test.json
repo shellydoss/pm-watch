@@ -13634,5 +13634,21 @@
   "t": "2026-12-23T22:30:41.102360+00:00",
   "kt": "KXNBA3PT-26DEC23CLEWAS-CLESMERRILL5-3",
   "kflip": true
+ },
+ {
+  "id": "691216818656948444296327838233056544963319881012388508314469669791126781953",
+  "token": "691216818656948444296327838233056544963319881012388508314469669791126781953",
+  "slot": "Pistons vs. Hawks|2026-12-24T00:00:00+00:00|prop Nickeil Alexander-Walker",
+  "label": "Nickeil Alexander-Walker points 24.5 No",
+  "event": "Pistons vs. Hawks",
+  "slug": "nba-det-atl-2026-12-23-points-nickeil-alexander-walker-24pt5",
+  "start": "2026-12-24T00:00:00+00:00",
+  "entry_ask": 0.6,
+  "kalshi": 0.585,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-23T22:38:24.463554+00:00",
+  "kt": "KXNBAPTS-26DEC23DETATL-ATLNALEXANDERWALKER7-25",
+  "kflip": true
  }
 ]
