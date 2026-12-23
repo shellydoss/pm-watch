@@ -13078,5 +13078,23 @@
   "kflip": true,
   "close_mid": 0.83,
   "close_t": "2026-12-22T23:58:37.719110+00:00"
+ },
+ {
+  "id": "524449054212939864307160365784749594530702185825948322734210197966907506689",
+  "token": "524449054212939864307160365784749594530702185825948322734210197966907506689",
+  "slot": "Pistons vs. Thunder|2026-12-23T01:00:00+00:00|prop Paul Reed",
+  "label": "Paul Reed points 14.5 No",
+  "event": "Pistons vs. Thunder",
+  "slug": "nba-det-okc-2026-12-22-points-paul-reed-14pt5",
+  "start": "2026-12-23T01:00:00+00:00",
+  "entry_ask": 0.8293,
+  "kalshi": 0.82,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-23T00:03:46.687539+00:00",
+  "kt": "KXNBAPTS-26DEC22DETOKC-DETPREED7-15",
+  "kflip": true,
+  "close_mid": 0.795,
+  "close_t": "2026-12-23T00:03:54.976971+00:00"
  }
 ]
