@@ -602,6 +602,8 @@
   "group": "new",
   "kind": "first_half_spreads",
   "close_mid": 0.165,
-  "close_t": "2026-12-23T03:28:51.533437+00:00"
+  "close_t": "2026-12-23T03:29:03+00:00",
+  "close_final": true,
+  "kalshi_close": 0.16
  }
 ]
