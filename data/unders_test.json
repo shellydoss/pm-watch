@@ -13339,7 +13339,7 @@
   "kt": "KXNBAAST-26DEC22DALGSW-DALZRISACHER10-2",
   "kflip": true,
   "close_mid": 0.61,
-  "close_t": "2026-12-23T03:11:25.412045+00:00"
+  "close_t": "2026-12-23T03:12:35.486683+00:00"
  },
  {
   "id": "465345343783051143990664576673153120333048522892403025090933886560954744833",
@@ -13357,6 +13357,24 @@
   "kt": "KXNBAPTS-26DEC22DALGSW-GSWBWILLIAMS10-20",
   "kflip": true,
   "close_mid": 0.765,
-  "close_t": "2026-12-23T03:11:25.412045+00:00"
+  "close_t": "2026-12-23T03:12:35.486683+00:00"
+ },
+ {
+  "id": "556499725701313065427768324702286146480680759630755219263673973556956364801",
+  "token": "556499725701313065427768324702286146480680759630755219263673973556956364801",
+  "slot": "Mavericks vs. Warriors|2026-12-23T03:30:00+00:00|prop Yaxel Lendeborg",
+  "label": "Yaxel Lendeborg rebounds 7.5 No",
+  "event": "Mavericks vs. Warriors",
+  "slug": "nba-dal-gsw-2026-12-22-rebounds-yaxel-lendeborg-7pt5",
+  "start": "2026-12-23T03:30:00+00:00",
+  "entry_ask": 0.59,
+  "kalshi": 0.575,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-23T03:12:28.993408+00:00",
+  "kt": "KXNBAREB-26DEC22DALGSW-GSWYLENDEBORG1-8",
+  "kflip": true,
+  "close_mid": 0.57,
+  "close_t": "2026-12-23T03:12:35.486683+00:00"
  }
 ]
