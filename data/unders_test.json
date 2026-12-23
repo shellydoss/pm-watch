@@ -13314,5 +13314,23 @@
   "close_t": "2026-12-23T00:59:43+00:00",
   "close_final": true,
   "kalshi_close": 0.735
+ },
+ {
+  "id": "704921788836230172151636759015030181204891727876949909962794721180699852801",
+  "token": "704921788836230172151636759015030181204891727876949909962794721180699852801",
+  "slot": "Mavericks vs. Warriors|2026-12-23T03:30:00+00:00|prop Zaccharie Risacher",
+  "label": "Zaccharie Risacher assists 1.5 No",
+  "event": "Mavericks vs. Warriors",
+  "slug": "nba-dal-gsw-2026-12-22-assists-zaccharie-risacher-1pt5",
+  "start": "2026-12-23T03:30:00+00:00",
+  "entry_ask": 0.62,
+  "kalshi": 0.615,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-23T03:06:29.258817+00:00",
+  "kt": "KXNBAAST-26DEC22DALGSW-DALZRISACHER10-2",
+  "kflip": true,
+  "close_mid": 0.61,
+  "close_t": "2026-12-23T03:06:36.038515+00:00"
  }
 ]
