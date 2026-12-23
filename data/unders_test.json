@@ -13513,6 +13513,7 @@
   "close_mid": 0.48,
   "close_t": "2026-12-23T03:29:16+00:00",
   "close_final": true,
-  "kalshi_close": 0.485
+  "kalshi_close": 0.485,
+  "payout": 0.0
  }
 ]
