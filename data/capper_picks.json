@@ -714,5 +714,41 @@
   "close_t": "2026-12-22T23:59:29+00:00",
   "close_final": true,
   "payout": 0.0
+ },
+ {
+  "id": "2026-12-23-x-cbb-guy-oregon-st-2-5-1-1u-110",
+  "capper": "X CBB guy",
+  "label": "Oregon St. -2.5 | 1.1u -110",
+  "event": "Stanford vs. Oregon State",
+  "mtype": "spread",
+  "team": "Oregon State",
+  "line": -2.5,
+  "ou": "",
+  "entry_ask": 0.48,
+  "their_odds": -110,
+  "posted": "2026-12-23T15:12:37.000Z",
+  "token": "819610216930164058067031864336713265268219410001558717514296476640565264384",
+  "slug": "cfb-stan-oregst-2026-12-23-spread-home-2pt5",
+  "start": "2026-12-24T00:30:00+00:00",
+  "entry_t": "2026-12-23T15:14:28.156724+00:00",
+  "source": "x_watch"
+ },
+ {
+  "id": "2026-12-23-x-cbb-guy-georgetown-14-1-1u-110",
+  "capper": "X CBB guy",
+  "label": "Georgetown +14 | 1.1u -110",
+  "event": "Georgetown Hoyas vs. Connecticut Huskies",
+  "mtype": "spread",
+  "team": "Georgetown Hoyas",
+  "line": 13.5,
+  "ou": "",
+  "entry_ask": 0.52,
+  "their_odds": -110,
+  "posted": "2026-12-23T15:12:37.000Z",
+  "token": "903209133680464192794575042761307704065629441897974890770410805087073992705",
+  "slug": "cbb-george-uconn-2026-12-23-spread-home-13pt5",
+  "start": "2026-12-23T20:00:00+00:00",
+  "entry_t": "2026-12-23T15:14:28.156724+00:00",
+  "source": "x_watch"
  }
 ]
