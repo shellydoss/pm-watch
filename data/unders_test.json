@@ -14119,7 +14119,7 @@
   "kt": "KXNBAAST-26DEC23OKCNOP-NOPJGREEN4-4",
   "kflip": true,
   "close_mid": 0.44,
-  "close_t": "2026-12-24T00:40:10.660362+00:00"
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
  },
  {
   "id": "453998887128402476195329990576457689694151279290918978843821724736872775681",
@@ -14137,7 +14137,7 @@
   "kt": "KXNBASTL-26DEC23OKCNOP-OKCIHARTENSTEIN55-1",
   "kflip": true,
   "close_mid": 0.385,
-  "close_t": "2026-12-24T00:40:10.660362+00:00"
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
  },
  {
   "id": "815390523028528581546119550332867400515460941730354463350933637139213058049",
@@ -14153,7 +14153,9 @@
   "sport": "nba",
   "t": "2026-12-23T23:30:43.484007+00:00",
   "kt": "KXNBAAST-26DEC23OKCNOP-OKCJMCCAIN3-2",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.455,
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
  },
  {
   "id": "741338579049085967408840902492267433242599114870704790727558336836175659009",
@@ -15048,8 +15050,8 @@
   "t": "2026-12-24T00:38:49.719422+00:00",
   "kt": "KXNBAPTS-26DEC23MINMIL-MINJKUMINGA0-20",
   "kflip": true,
-  "close_mid": 0.73,
-  "close_t": "2026-12-24T00:40:10.660362+00:00"
+  "close_mid": 0.735,
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
  },
  {
   "id": "536500740288268149941553992654651742881516471561034477320309259100433154049",
@@ -15084,7 +15086,77 @@
   "t": "2026-12-24T00:38:49.719422+00:00",
   "kt": "KXNBAPTS-26DEC23OKCNOP-NOPDQUEEN22-15",
   "kflip": true,
-  "close_mid": 0.63,
-  "close_t": "2026-12-24T00:40:10.660362+00:00"
+  "close_mid": 0.645,
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
+ },
+ {
+  "id": "555869428660435260195262693133157994051918646873269195967757035863202070529",
+  "token": "555869428660435260195262693133157994051918646873269195967757035863202070529",
+  "slot": "Timberwolves vs. Bucks|2026-12-24T01:00:00+00:00|prop Rudy Gobert",
+  "label": "Rudy Gobert points 14.5 No",
+  "event": "Timberwolves vs. Bucks",
+  "slug": "nba-min-mil-2026-12-23-points-rudy-gobert-14pt5",
+  "start": "2026-12-24T01:00:00+00:00",
+  "entry_ask": 0.78,
+  "kalshi": 0.77,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T00:41:11.918035+00:00",
+  "kt": "KXNBAPTS-26DEC23MINMIL-MINRGOBERT27-15",
+  "kflip": true,
+  "close_mid": 0.765,
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
+ },
+ {
+  "id": "842675568960991470424195254107384864602236461743550639811222581816179294209",
+  "token": "842675568960991470424195254107384864602236461743550639811222581816179294209",
+  "slot": "Timberwolves vs. Bucks|2026-12-24T01:00:00+00:00|prop Ryan Rollins",
+  "label": "Ryan Rollins assists 7.5 No",
+  "event": "Timberwolves vs. Bucks",
+  "slug": "nba-min-mil-2026-12-23-assists-ryan-rollins-7pt5",
+  "start": "2026-12-24T01:00:00+00:00",
+  "entry_ask": 0.79,
+  "kalshi": 0.775,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-24T00:41:11.918035+00:00",
+  "kt": "KXNBAAST-26DEC23MINMIL-MILRROLLINS13-8",
+  "kflip": true,
+  "close_mid": 0.775,
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
+ },
+ {
+  "id": "645345312420557563028203646083475204060138462854957378424948675003738488833",
+  "token": "645345312420557563028203646083475204060138462854957378424948675003738488833",
+  "slot": "Timberwolves vs. Bucks|2026-12-24T01:00:00+00:00|prop AJ Green",
+  "label": "AJ Green points 9.5 No",
+  "event": "Timberwolves vs. Bucks",
+  "slug": "nba-min-mil-2026-12-23-points-aj-green-9pt5",
+  "start": "2026-12-24T01:00:00+00:00",
+  "entry_ask": 0.61,
+  "kalshi": 0.63,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T00:41:11.918035+00:00",
+  "kt": "KXNBAPTS-26DEC23MINMIL-MILAGREEN20-10",
+  "kflip": true,
+  "close_mid": 0.6,
+  "close_t": "2026-12-24T00:41:22.059543+00:00"
+ },
+ {
+  "id": "501477710293441308094087430501473274195584770655896390078236670652042969089",
+  "token": "501477710293441308094087430501473274195584770655896390078236670652042969089",
+  "slot": "Pacers vs. Suns|2026-12-24T02:00:00+00:00|prop Devin Booker",
+  "label": "Devin Booker points 29.5 No",
+  "event": "Pacers vs. Suns",
+  "slug": "nba-ind-phx-2026-12-23-points-devin-booker-29pt5",
+  "start": "2026-12-24T02:00:00+00:00",
+  "entry_ask": 0.52,
+  "kalshi": 0.505,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T00:41:11.918035+00:00",
+  "kt": "KXNBAPTS-26DEC23INDPHX-PHXDBOOKER15-30",
+  "kflip": true
  }
 ]
