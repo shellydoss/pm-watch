@@ -732,8 +732,8 @@
   "start": "2026-12-24T00:30:00+00:00",
   "entry_t": "2026-12-23T15:14:28.156724+00:00",
   "source": "x_watch",
-  "close_mid": 0.475,
-  "close_t": "2026-12-24T00:23:06.445308+00:00"
+  "close_mid": 0.465,
+  "close_t": "2026-12-24T00:24:35.352382+00:00"
  },
  {
   "id": "2026-12-23-x-cbb-guy-georgetown-14-1-1u-110",
@@ -754,6 +754,7 @@
   "source": "x_watch",
   "close_mid": 0.525,
   "close_t": "2026-12-23T19:59:29+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 0.0
  }
 ]
