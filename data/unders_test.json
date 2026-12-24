@@ -16088,6 +16088,42 @@
   "kt": "KXNBAREB-26DEC23GSWLAC-LACBINGRAM7-6",
   "kflip": true,
   "close_mid": 0.565,
-  "close_t": "2026-12-24T03:07:47.272427+00:00"
+  "close_t": "2026-12-24T03:08:58.439530+00:00"
+ },
+ {
+  "id": "617001314100831083504726537818498840486717087021198036484690939415839637505",
+  "token": "617001314100831083504726537818498840486717087021198036484690939415839637505",
+  "slot": "Warriors vs. Clippers|2026-12-24T03:30:00+00:00|prop Brandin Podziemski",
+  "label": "Brandin Podziemski points 19.5 No",
+  "event": "Warriors vs. Clippers",
+  "slug": "nba-gsw-lac-2026-12-23-points-brandin-podziemski-19pt5",
+  "start": "2026-12-24T03:30:00+00:00",
+  "entry_ask": 0.75,
+  "kalshi": 0.735,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T03:08:51.358877+00:00",
+  "kt": "KXNBAPTS-26DEC23GSWLAC-GSWBPODZIEMSKI2-20",
+  "kflip": true,
+  "close_mid": 0.735,
+  "close_t": "2026-12-24T03:08:58.439530+00:00"
+ },
+ {
+  "id": "668710729124680504152988993466425776305502112399707022980107171497934585857",
+  "token": "668710729124680504152988993466425776305502112399707022980107171497934585857",
+  "slot": "Warriors vs. Clippers|2026-12-24T03:30:00+00:00|prop Gui Santos",
+  "label": "Gui Santos threes 1.5 No",
+  "event": "Warriors vs. Clippers",
+  "slug": "nba-gsw-lac-2026-12-23-threes-gui-santos-1pt5",
+  "start": "2026-12-24T03:30:00+00:00",
+  "entry_ask": 0.72,
+  "kalshi": 0.705,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-24T03:08:51.358877+00:00",
+  "kt": "KXNBA3PT-26DEC23GSWLAC-GSWGSANTOS15-2",
+  "kflip": true,
+  "close_mid": 0.7,
+  "close_t": "2026-12-24T03:08:58.439530+00:00"
  }
 ]
