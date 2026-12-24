@@ -15179,7 +15179,7 @@
   "kt": "KXNBAPTS-26DEC23INDPHX-PHXDBOOKER15-30",
   "kflip": true,
   "close_mid": 0.505,
-  "close_t": "2026-12-24T01:37:30.607309+00:00"
+  "close_t": "2026-12-24T01:38:41.911635+00:00"
  },
  {
   "id": "540777289617734629129525988386998435854801028839223768805223154758990168065",
@@ -15317,7 +15317,7 @@
   "kt": "KXNBAPTS-26DEC23INDPHX-PHXDMURRAY5-15",
   "kflip": true,
   "close_mid": 0.41,
-  "close_t": "2026-12-24T01:37:30.607309+00:00"
+  "close_t": "2026-12-24T01:38:41.911635+00:00"
  },
  {
   "id": "545756488419916216083682243257729928697819500985973316485585638154620108801",
@@ -15455,7 +15455,7 @@
   "kt": "KXNBAREB-26DEC23INDPHX-PHXRDUNN0-4",
   "kflip": true,
   "close_mid": 0.37,
-  "close_t": "2026-12-24T01:37:30.607309+00:00"
+  "close_t": "2026-12-24T01:38:41.911635+00:00"
  },
  {
   "id": "845783610674552457679351900817247081883820598084636036025362973388772999169",
@@ -15513,7 +15513,7 @@
   "kt": "KXNBAAST-26DEC23INDPHX-PHXKMALUACH10-2",
   "kflip": true,
   "close_mid": 0.76,
-  "close_t": "2026-12-24T01:37:30.607309+00:00"
+  "close_t": "2026-12-24T01:38:41.911635+00:00"
  },
  {
   "id": "895645571316235637584773531230346533441867160840060664734853880505253756929",
@@ -15613,6 +15613,56 @@
   "sport": "nba",
   "t": "2026-12-24T01:30:04.159652+00:00",
   "kt": "KXNBAAST-26DEC23DALSAC-DALSALDAMA34-2",
+  "kflip": true
+ },
+ {
+  "id": "820599134494703655032481154754541593609850328615535586614029199017819242497",
+  "token": "820599134494703655032481154754541593609850328615535586614029199017819242497",
+  "slot": "Pacers vs. Suns|2026-12-24T02:00:00+00:00|prop Aaron Nesmith",
+  "label": "Aaron Nesmith assists 3.5 No",
+  "event": "Pacers vs. Suns",
+  "slug": "nba-ind-phx-2026-12-23-assists-aaron-nesmith-3pt5",
+  "start": "2026-12-24T02:00:00+00:00",
+  "entry_ask": 0.8,
+  "kalshi": 0.79,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-24T01:38:31.027150+00:00",
+  "kt": "KXNBAAST-26DEC23INDPHX-INDANESMITH23-4",
+  "kflip": true,
+  "close_mid": 0.785,
+  "close_t": "2026-12-24T01:38:41.911635+00:00"
+ },
+ {
+  "id": "834654363090302001263893611387461944682985866278658779843347146440093728769",
+  "token": "834654363090302001263893611387461944682985866278658779843347146440093728769",
+  "slot": "Nuggets vs. Lakers|2026-12-24T03:00:00+00:00|prop Christian Braun",
+  "label": "Christian Braun steals 0.5 No",
+  "event": "Nuggets vs. Lakers",
+  "slug": "nba-den-lal-2026-12-23-steals-christian-braun-0pt5",
+  "start": "2026-12-24T03:00:00+00:00",
+  "entry_ask": 0.35,
+  "kalshi": 0.335,
+  "kind": "steals",
+  "sport": "nba",
+  "t": "2026-12-24T01:38:31.027150+00:00",
+  "kt": "KXNBASTL-26DEC23DENLAL-DENCBRAUN0-1",
+  "kflip": true
+ },
+ {
+  "id": "685842834356831808386697698758191615634725240758172590319321723760453615617",
+  "token": "685842834356831808386697698758191615634725240758172590319321723760453615617",
+  "slot": "Nuggets vs. Lakers|2026-12-24T03:00:00+00:00|prop Kris Dunn",
+  "label": "Kris Dunn threes 0.5 No",
+  "event": "Nuggets vs. Lakers",
+  "slug": "nba-den-lal-2026-12-23-threes-kris-dunn-0pt5",
+  "start": "2026-12-24T03:00:00+00:00",
+  "entry_ask": 0.55,
+  "kalshi": 0.555,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-24T01:38:31.027150+00:00",
+  "kt": "KXNBA3PT-26DEC23DENLAL-DENKDUNN8-1",
   "kflip": true
  }
 ]
