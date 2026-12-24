@@ -14119,7 +14119,7 @@
   "kt": "KXNBAAST-26DEC23OKCNOP-NOPJGREEN4-4",
   "kflip": true,
   "close_mid": 0.445,
-  "close_t": "2026-12-24T00:37:49.417552+00:00"
+  "close_t": "2026-12-24T00:39:00.378698+00:00"
  },
  {
   "id": "453998887128402476195329990576457689694151279290918978843821724736872775681",
@@ -14137,7 +14137,7 @@
   "kt": "KXNBASTL-26DEC23OKCNOP-OKCIHARTENSTEIN55-1",
   "kflip": true,
   "close_mid": 0.385,
-  "close_t": "2026-12-24T00:37:49.417552+00:00"
+  "close_t": "2026-12-24T00:39:00.378698+00:00"
  },
  {
   "id": "815390523028528581546119550332867400515460941730354463350933637139213058049",
@@ -15032,5 +15032,59 @@
   "close_t": "2026-12-24T00:29:36+00:00",
   "close_final": true,
   "kalshi_close": 0.505
+ },
+ {
+  "id": "651996236058794181211388469824358715113619667200234817477470298405462867969",
+  "token": "651996236058794181211388469824358715113619667200234817477470298405462867969",
+  "slot": "Timberwolves vs. Bucks|2026-12-24T01:00:00+00:00|prop Jonathan Kuminga",
+  "label": "Jonathan Kuminga points 19.5 No",
+  "event": "Timberwolves vs. Bucks",
+  "slug": "nba-min-mil-2026-12-23-points-jonathan-kuminga-19pt5",
+  "start": "2026-12-24T01:00:00+00:00",
+  "entry_ask": 0.75,
+  "kalshi": 0.74,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T00:38:49.719422+00:00",
+  "kt": "KXNBAPTS-26DEC23MINMIL-MINJKUMINGA0-20",
+  "kflip": true,
+  "close_mid": 0.73,
+  "close_t": "2026-12-24T00:39:00.378698+00:00"
+ },
+ {
+  "id": "536500740288268149941553992654651742881516471561034477320309259100433154049",
+  "token": "536500740288268149941553992654651742881516471561034477320309259100433154049",
+  "slot": "Timberwolves vs. Bucks|2026-12-24T01:00:00+00:00|prop Kyle Kuzma",
+  "label": "Kyle Kuzma threes 2.5 No",
+  "event": "Timberwolves vs. Bucks",
+  "slug": "nba-min-mil-2026-12-23-threes-kyle-kuzma-2pt5",
+  "start": "2026-12-24T01:00:00+00:00",
+  "entry_ask": 0.79,
+  "kalshi": 0.78,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-24T00:38:49.719422+00:00",
+  "kt": "KXNBA3PT-26DEC23MINMIL-MILKKUZMA18-3",
+  "kflip": true,
+  "close_mid": 0.765,
+  "close_t": "2026-12-24T00:39:00.378698+00:00"
+ },
+ {
+  "id": "718793239660276285297873439598194650883276800692625666530484777430124855297",
+  "token": "718793239660276285297873439598194650883276800692625666530484777430124855297",
+  "slot": "Thunder vs. Pelicans|2026-12-24T01:00:00+00:00|prop Derik Queen",
+  "label": "Derik Queen points 14.5 No",
+  "event": "Thunder vs. Pelicans",
+  "slug": "nba-okc-nop-2026-12-23-points-derik-queen-14pt5",
+  "start": "2026-12-24T01:00:00+00:00",
+  "entry_ask": 0.64,
+  "kalshi": 0.64,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T00:38:49.719422+00:00",
+  "kt": "KXNBAPTS-26DEC23OKCNOP-NOPDQUEEN22-15",
+  "kflip": true,
+  "close_mid": 0.625,
+  "close_t": "2026-12-24T00:39:00.378698+00:00"
  }
 ]
