@@ -15179,7 +15179,7 @@
   "kt": "KXNBAPTS-26DEC23INDPHX-PHXDBOOKER15-30",
   "kflip": true,
   "close_mid": 0.725,
-  "close_t": "2026-12-24T01:29:03.794256+00:00"
+  "close_t": "2026-12-24T01:30:16.256777+00:00"
  },
  {
   "id": "540777289617734629129525988386998435854801028839223768805223154758990168065",
@@ -15317,7 +15317,7 @@
   "kt": "KXNBAPTS-26DEC23INDPHX-PHXDMURRAY5-15",
   "kflip": true,
   "close_mid": 0.41,
-  "close_t": "2026-12-24T01:29:03.794256+00:00"
+  "close_t": "2026-12-24T01:30:16.256777+00:00"
  },
  {
   "id": "545756488419916216083682243257729928697819500985973316485585638154620108801",
@@ -15455,7 +15455,7 @@
   "kt": "KXNBAREB-26DEC23INDPHX-PHXRDUNN0-4",
   "kflip": true,
   "close_mid": 0.365,
-  "close_t": "2026-12-24T01:29:03.794256+00:00"
+  "close_t": "2026-12-24T01:30:16.256777+00:00"
  },
  {
   "id": "845783610674552457679351900817247081883820598084636036025362973388772999169",
@@ -15549,6 +15549,70 @@
   "kt": "KXNBASTL-26DEC23INDPHX-PHXOIGHODARO11-1",
   "kflip": true,
   "close_mid": 0.54,
-  "close_t": "2026-12-24T01:29:03.794256+00:00"
+  "close_t": "2026-12-24T01:30:16.256777+00:00"
+ },
+ {
+  "id": "702905971611628386331178750116009888947894126172421204788038275332069916673",
+  "token": "702905971611628386331178750116009888947894126172421204788038275332069916673",
+  "slot": "Nuggets vs. Lakers|2026-12-24T03:00:00+00:00|prop Luka Don\u010di\u0107",
+  "label": "Luka Don\u010di\u0107 assists 7.5 No",
+  "event": "Nuggets vs. Lakers",
+  "slug": "nba-den-lal-2026-12-23-assists-luka-doncic-7pt5",
+  "start": "2026-12-24T03:00:00+00:00",
+  "entry_ask": 0.46,
+  "kalshi": 0.465,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-24T01:30:04.159652+00:00",
+  "kt": "KXNBAAST-26DEC23DENLAL-LALLDONCIC77-8",
+  "kflip": true
+ },
+ {
+  "id": "895911686177983869237624783382552039305932594779937275881994661743852257281",
+  "token": "895911686177983869237624783382552039305932594779937275881994661743852257281",
+  "slot": "Nuggets vs. Lakers|2026-12-24T03:00:00+00:00|prop Jamal Murray",
+  "label": "Jamal Murray points 24.5 No",
+  "event": "Nuggets vs. Lakers",
+  "slug": "nba-den-lal-2026-12-23-points-jamal-murray-24pt5",
+  "start": "2026-12-24T03:00:00+00:00",
+  "entry_ask": 0.6,
+  "kalshi": 0.595,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T01:30:04.159652+00:00",
+  "kt": "KXNBAPTS-26DEC23DENLAL-DENJMURRAY27-25",
+  "kflip": true
+ },
+ {
+  "id": "458521061045204450522933086200297562912067154456573091915817427124166328321",
+  "token": "458521061045204450522933086200297562912067154456573091915817427124166328321",
+  "slot": "Nuggets vs. Lakers|2026-12-24T03:00:00+00:00|prop Nikola Joki\u0107",
+  "label": "Nikola Joki\u0107 points 24.5 No",
+  "event": "Nuggets vs. Lakers",
+  "slug": "nba-den-lal-2026-12-23-points-nikola-jokic-24pt5",
+  "start": "2026-12-24T03:00:00+00:00",
+  "entry_ask": 0.54,
+  "kalshi": 0.545,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-24T01:30:04.159652+00:00",
+  "kt": "KXNBAPTS-26DEC23DENLAL-DENNJOKIC15-25",
+  "kflip": true
+ },
+ {
+  "id": "689320945518047040043469092071715409927511175913040633810466168107748556801",
+  "token": "689320945518047040043469092071715409927511175913040633810466168107748556801",
+  "slot": "Mavericks vs. Kings|2026-12-24T03:00:00+00:00|prop Santi Aldama",
+  "label": "Santi Aldama assists 1.5 No",
+  "event": "Mavericks vs. Kings",
+  "slug": "nba-dal-sac-2026-12-23-assists-santi-aldama-1pt5",
+  "start": "2026-12-24T03:00:00+00:00",
+  "entry_ask": 0.43,
+  "kalshi": 0.425,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-24T01:30:04.159652+00:00",
+  "kt": "KXNBAAST-26DEC23DALSAC-DALSALDAMA34-2",
+  "kflip": true
  }
 ]
