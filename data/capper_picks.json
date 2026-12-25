@@ -798,7 +798,9 @@
   "slug": "nfl-buf-den-2026-12-25-spread-away-2pt5",
   "start": "2026-12-25T21:30:00+00:00",
   "entry_t": "2026-12-25T15:41:31.254928+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.455,
+  "close_t": "2026-12-25T20:15:51.291991+00:00"
  },
  {
   "id": "2026-12-25-dandre-swift-ftd",
