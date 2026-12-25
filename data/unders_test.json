@@ -16458,7 +16458,7 @@
   "kt": "KXNBAAST-26DEC25SASNYK-NYKJBRUNSON11-6",
   "kflip": true,
   "close_mid": 0.45,
-  "close_t": "2026-12-25T16:41:24.736538+00:00"
+  "close_t": "2026-12-25T16:42:27.727054+00:00"
  },
  {
   "id": "472706329123810649662249259025220126051207664952526951711309216069659394049",
@@ -16476,7 +16476,7 @@
   "kt": "KXNBAPTS-26DEC25SASNYK-SASVWEMBANYAMA1-30",
   "kflip": true,
   "close_mid": 0.51,
-  "close_t": "2026-12-25T16:41:24.736538+00:00"
+  "close_t": "2026-12-25T16:42:27.727054+00:00"
  },
  {
   "id": "559462142050249210061491737421258007257684728064753603701396538167123771393",
@@ -16494,7 +16494,7 @@
   "kt": "KXNBAAST-26DEC25SASNYK-SASDVASSELL24-4",
   "kflip": true,
   "close_mid": 0.72,
-  "close_t": "2026-12-25T16:41:24.736538+00:00"
+  "close_t": "2026-12-25T16:42:27.727054+00:00"
  },
  {
   "id": "610598592904573595736582393027918675494672421935867170126820374311226834945",
@@ -16672,6 +16672,60 @@
   "kt": "KXNBAAST-26DEC25SASNYK-SASSCASTLE5-10",
   "kflip": true,
   "close_mid": 0.75,
-  "close_t": "2026-12-25T16:41:24.736538+00:00"
+  "close_t": "2026-12-25T16:42:27.727054+00:00"
+ },
+ {
+  "id": "624947256749440191165866876643657011214559159425895957741896202257554210817",
+  "token": "624947256749440191165866876643657011214559159425895957741896202257554210817",
+  "slot": "Spurs vs. Knicks|2026-12-25T17:00:00+00:00|prop Karl-Anthony Towns",
+  "label": "Karl-Anthony Towns assists 3.5 No",
+  "event": "Spurs vs. Knicks",
+  "slug": "nba-sas-nyk-2026-12-25-assists-karl-anthony-towns-3pt5",
+  "start": "2026-12-25T17:00:00+00:00",
+  "entry_ask": 0.55,
+  "kalshi": 0.535,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-25T16:42:20.448627+00:00",
+  "kt": "KXNBAAST-26DEC25SASNYK-NYKKTOWNS32-4",
+  "kflip": true,
+  "close_mid": 0.53,
+  "close_t": "2026-12-25T16:42:27.727054+00:00"
+ },
+ {
+  "id": "680589303751462863602466380665586695928140840232426695261981593870966718465",
+  "token": "680589303751462863602466380665586695928140840232426695261981593870966718465",
+  "slot": "Spurs vs. Knicks|2026-12-25T17:00:00+00:00|prop OG Anunoby",
+  "label": "OG Anunoby steals 1.5 No",
+  "event": "Spurs vs. Knicks",
+  "slug": "nba-sas-nyk-2026-12-25-steals-og-anunoby-1pt5",
+  "start": "2026-12-25T17:00:00+00:00",
+  "entry_ask": 0.68,
+  "kalshi": 0.665,
+  "kind": "steals",
+  "sport": "nba",
+  "t": "2026-12-25T16:42:20.448627+00:00",
+  "kt": "KXNBASTL-26DEC25SASNYK-NYKOANUNOBY8-2",
+  "kflip": true,
+  "close_mid": 0.66,
+  "close_t": "2026-12-25T16:42:27.727054+00:00"
+ },
+ {
+  "id": "499632587463812996435009097062897876787143470027958620159778274665912336385",
+  "token": "499632587463812996435009097062897876787143470027958620159778274665912336385",
+  "slot": "Spurs vs. Knicks|2026-12-25T17:00:00+00:00|prop Tobias Harris",
+  "label": "Tobias Harris points 9.5 No",
+  "event": "Spurs vs. Knicks",
+  "slug": "nba-sas-nyk-2026-12-25-points-tobias-harris-9pt5",
+  "start": "2026-12-25T17:00:00+00:00",
+  "entry_ask": 0.55,
+  "kalshi": 0.545,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-25T16:42:20.448627+00:00",
+  "kt": "KXNBAPTS-26DEC25SASNYK-SASTHARRIS23-10",
+  "kflip": true,
+  "close_mid": 0.53,
+  "close_t": "2026-12-25T16:42:27.727054+00:00"
  }
 ]
