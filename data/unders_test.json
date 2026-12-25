@@ -17523,5 +17523,21 @@
   "t": "2026-12-25T23:30:25.082564+00:00",
   "kt": "KXNBABLK-26DEC25OKCMIN-OKCIHARTENSTEIN55-1",
   "kflip": true
+ },
+ {
+  "id": "834245644676609078375340147173230000474556002358296799589259501215112232961",
+  "token": "834245644676609078375340147173230000474556002358296799589259501215112232961",
+  "slot": "Thunder vs. Timberwolves|2026-12-26T01:00:00+00:00|prop LaMelo Ball",
+  "label": "LaMelo Ball assists 7.5 No",
+  "event": "Thunder vs. Timberwolves",
+  "slug": "nba-okc-min-2026-12-25-assists-lamelo-ball-7pt5",
+  "start": "2026-12-26T01:00:00+00:00",
+  "entry_ask": 0.48,
+  "kalshi": 0.495,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-25T23:40:31.724671+00:00",
+  "kt": "KXNBAAST-26DEC25OKCMIN-MINLBALL1-8",
+  "kflip": true
  }
 ]
