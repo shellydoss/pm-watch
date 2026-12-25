@@ -16876,6 +16876,8 @@
   "sport": "nba",
   "t": "2026-12-25T18:12:51.801664+00:00",
   "kt": "KXNBAAST-26DEC25MIABOS-BOSNQUETA88-2",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.375,
+  "close_t": "2026-12-25T18:15:14.311992+00:00"
  }
 ]
