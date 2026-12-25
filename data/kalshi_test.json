@@ -625,6 +625,8 @@
   "group": "new",
   "kind": "threes",
   "close_mid": 0.795,
-  "close_t": "2026-12-25T19:29:05.873677+00:00"
+  "close_t": "2026-12-25T19:29:29+00:00",
+  "close_final": true,
+  "kalshi_close": 0.825
  }
 ]
