@@ -16456,6 +16456,8 @@
   "sport": "nba",
   "t": "2026-12-25T15:41:22.967321+00:00",
   "kt": "KXNBAAST-26DEC25SASNYK-NYKJBRUNSON11-6",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.45,
+  "close_t": "2026-12-25T15:45:51.828700+00:00"
  }
 ]
