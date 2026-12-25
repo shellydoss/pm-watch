@@ -16457,8 +16457,8 @@
   "t": "2026-12-25T15:41:22.967321+00:00",
   "kt": "KXNBAAST-26DEC25SASNYK-NYKJBRUNSON11-6",
   "kflip": true,
-  "close_mid": 0.445,
-  "close_t": "2026-12-25T16:15:55.907623+00:00"
+  "close_mid": 0.45,
+  "close_t": "2026-12-25T16:17:02.999722+00:00"
  },
  {
   "id": "472706329123810649662249259025220126051207664952526951711309216069659394049",
@@ -16476,6 +16476,24 @@
   "kt": "KXNBAPTS-26DEC25SASNYK-SASVWEMBANYAMA1-30",
   "kflip": true,
   "close_mid": 0.665,
-  "close_t": "2026-12-25T16:15:55.907623+00:00"
+  "close_t": "2026-12-25T16:17:02.999722+00:00"
+ },
+ {
+  "id": "559462142050249210061491737421258007257684728064753603701396538167123771393",
+  "token": "559462142050249210061491737421258007257684728064753603701396538167123771393",
+  "slot": "Spurs vs. Knicks|2026-12-25T17:00:00+00:00|prop Devin Vassell",
+  "label": "Devin Vassell assists 3.5 No",
+  "event": "Spurs vs. Knicks",
+  "slug": "nba-sas-nyk-2026-12-25-assists-devin-vassell-3pt5",
+  "start": "2026-12-25T17:00:00+00:00",
+  "entry_ask": 0.71,
+  "kalshi": 0.705,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-25T16:16:53.934449+00:00",
+  "kt": "KXNBAAST-26DEC25SASNYK-SASDVASSELL24-4",
+  "kflip": true,
+  "close_mid": 0.7,
+  "close_t": "2026-12-25T16:17:02.999722+00:00"
  }
 ]
