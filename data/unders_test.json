@@ -17491,5 +17491,37 @@
   "close_t": "2026-12-25T21:59:19+00:00",
   "close_final": true,
   "kalshi_close": 0.645
+ },
+ {
+  "id": "595410598371663694499200710567352665443805604931419389630089825115877408769",
+  "token": "595410598371663694499200710567352665443805604931419389630089825115877408769",
+  "slot": "Thunder vs. Timberwolves|2026-12-26T01:00:00+00:00|prop Jared McCain",
+  "label": "Jared McCain points 19.5 No",
+  "event": "Thunder vs. Timberwolves",
+  "slug": "nba-okc-min-2026-12-25-points-jared-mccain-19pt5",
+  "start": "2026-12-26T01:00:00+00:00",
+  "entry_ask": 0.68,
+  "kalshi": 0.69,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-25T23:30:25.082564+00:00",
+  "kt": "KXNBAPTS-26DEC25OKCMIN-OKCJMCCAIN3-20",
+  "kflip": true
+ },
+ {
+  "id": "632330313306635155434389062680673380434498278031486351309151076632011735041",
+  "token": "632330313306635155434389062680673380434498278031486351309151076632011735041",
+  "slot": "Thunder vs. Timberwolves|2026-12-26T01:00:00+00:00|prop Isaiah Hartenstein",
+  "label": "Isaiah Hartenstein blocks 0.5 No",
+  "event": "Thunder vs. Timberwolves",
+  "slug": "nba-okc-min-2026-12-25-blocks-isaiah-hartenstein-0pt5",
+  "start": "2026-12-26T01:00:00+00:00",
+  "entry_ask": 0.46,
+  "kalshi": 0.475,
+  "kind": "blocks",
+  "sport": "nba",
+  "t": "2026-12-25T23:30:25.082564+00:00",
+  "kt": "KXNBABLK-26DEC25OKCMIN-OKCIHARTENSTEIN55-1",
+  "kflip": true
  }
 ]
