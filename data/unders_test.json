@@ -16878,6 +16878,24 @@
   "kt": "KXNBAAST-26DEC25MIABOS-BOSNQUETA88-2",
   "kflip": true,
   "close_mid": 0.64,
-  "close_t": "2026-12-25T18:23:54.437186+00:00"
+  "close_t": "2026-12-25T18:24:59.137101+00:00"
+ },
+ {
+  "id": "476836751114185871107835775323514159560887870822503003531981018730286022657",
+  "token": "476836751114185871107835775323514159560887870822503003531981018730286022657",
+  "slot": "Heat vs. Celtics|2026-12-25T19:30:00+00:00|prop Davion Mitchell",
+  "label": "Davion Mitchell assists 7.5 No",
+  "event": "Heat vs. Celtics",
+  "slug": "nba-mia-bos-2026-12-25-assists-davion-mitchell-7pt5",
+  "start": "2026-12-25T19:30:00+00:00",
+  "entry_ask": 0.46,
+  "kalshi": 0.465,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-25T18:24:51.281473+00:00",
+  "kt": "KXNBAAST-26DEC25MIABOS-MIADMITCHELL2-8",
+  "kflip": true,
+  "close_mid": 0.455,
+  "close_t": "2026-12-25T18:24:59.137101+00:00"
  }
 ]
