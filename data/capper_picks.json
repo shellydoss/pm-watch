@@ -781,5 +781,23 @@
   "close_t": "2026-12-25T01:14:29+00:00",
   "close_final": true,
   "payout": 0.0
+ },
+ {
+  "id": "2026-12-25-x-cbb-guy-broncos-3-1-5u-100",
+  "capper": "X CBB guy",
+  "label": "Broncos +3 | 1.5u +100",
+  "event": "Bills vs. Broncos",
+  "mtype": "spread",
+  "team": "Broncos",
+  "line": 2.5,
+  "ou": "",
+  "entry_ask": 0.44,
+  "their_odds": 100,
+  "posted": "2026-12-25T14:48:45.000Z",
+  "token": "634624736795426200211787467191722204591835834806651293305884391904697647105",
+  "slug": "nfl-buf-den-2026-12-25-spread-away-2pt5",
+  "start": "2026-12-25T21:30:00+00:00",
+  "entry_t": "2026-12-25T15:41:31.254928+00:00",
+  "source": "x_watch"
  }
 ]

@@ -16441,5 +16441,21 @@
   "close_final": true,
   "kalshi_close": 0.675,
   "payout": 0.0
+ },
+ {
+  "id": "741870467757645267184427196710331601146196695721728119148649848350573592577",
+  "token": "741870467757645267184427196710331601146196695721728119148649848350573592577",
+  "slot": "Spurs vs. Knicks|2026-12-25T17:00:00+00:00|prop Jalen Brunson",
+  "label": "Jalen Brunson assists 5.5 No",
+  "event": "Spurs vs. Knicks",
+  "slug": "nba-sas-nyk-2026-12-25-assists-jalen-brunson-5pt5",
+  "start": "2026-12-25T17:00:00+00:00",
+  "entry_ask": 0.46,
+  "kalshi": 0.455,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-25T15:41:22.967321+00:00",
+  "kt": "KXNBAAST-26DEC25SASNYK-NYKJBRUNSON11-6",
+  "kflip": true
  }
 ]
