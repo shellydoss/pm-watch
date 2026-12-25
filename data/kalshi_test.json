@@ -606,5 +606,25 @@
   "close_final": true,
   "kalshi_close": 0.16,
   "payout": 0.0
+ },
+ {
+  "id": "759743037530400824762197094310605931983292822013098023520936921054071226369",
+  "token": "759743037530400824762197094310605931983292822013098023520936921054071226369",
+  "slot": "Heat vs. Celtics|2026-12-25T19:30:00+00:00|prop Bam Adebayo",
+  "label": "Bam Adebayo threes 2.5 No",
+  "event": "Heat vs. Celtics",
+  "slug": "nba-mia-bos-2026-12-25-threes-bam-adebayo-2pt5",
+  "start": "2026-12-25T19:30:00+00:00",
+  "entry_ask": 0.8,
+  "kalshi": 0.825,
+  "edge": 0.017,
+  "sport": "nba",
+  "t": "2026-12-25T19:23:51.974116+00:00",
+  "kt": "KXNBA3PT-26DEC25MIABOS-MIABADEBAYO13-3",
+  "kflip": true,
+  "group": "new",
+  "kind": "threes",
+  "close_mid": 0.795,
+  "close_t": "2026-12-25T19:23:57.392032+00:00"
  }
 ]
