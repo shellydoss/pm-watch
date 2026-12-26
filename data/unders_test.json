@@ -18671,7 +18671,7 @@
   "kt": "KXNBAPTS-26DEC26INDUTA-UTAABAILEY19-15",
   "kflip": true,
   "close_mid": 0.545,
-  "close_t": "2026-12-26T21:30:08.881674+00:00"
+  "close_t": "2026-12-26T21:31:12.008112+00:00"
  },
  {
   "id": "670852083801218042810184501529927356784059858314043899983608120383650136065",
@@ -18689,7 +18689,7 @@
   "kt": "KXNBAAST-26DEC26INDUTA-INDOTOPPIN1-2",
   "kflip": true,
   "close_mid": 0.555,
-  "close_t": "2026-12-26T21:30:08.881674+00:00"
+  "close_t": "2026-12-26T21:31:12.008112+00:00"
  },
  {
   "id": "491652777555614287903459196932317375372929310526000518929511647655267139585",
@@ -18708,5 +18708,37 @@
   "kflip": true,
   "close_mid": 0.84,
   "close_t": "2026-12-26T21:29:02.250206+00:00"
+ },
+ {
+  "id": "641340673488161552459531954240574767265944700740087095294092062077703159809",
+  "token": "641340673488161552459531954240574767265944700740087095294092062077703159809",
+  "slot": "Pelicans vs. Nets|2026-12-26T23:00:00+00:00|prop Day'Ron Sharpe",
+  "label": "Day'Ron Sharpe rebounds 9.5 No",
+  "event": "Pelicans vs. Nets",
+  "slug": "nba-nop-bkn-2026-12-26-rebounds-dayron-sharpe-9pt5",
+  "start": "2026-12-26T23:00:00+00:00",
+  "entry_ask": 0.6,
+  "kalshi": 0.595,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-26T21:30:55.974318+00:00",
+  "kt": "KXNBAREB-26DEC26NOPBKN-BKNDSHARPE20-10",
+  "kflip": true
+ },
+ {
+  "id": "879578540698042544160042507247709290086799116135988706337043217257947201537",
+  "token": "879578540698042544160042507247709290086799116135988706337043217257947201537",
+  "slot": "Pelicans vs. Nets|2026-12-26T23:00:00+00:00|prop Mikel Brown Jr.",
+  "label": "Mikel Brown Jr. rebounds 3.5 No",
+  "event": "Pelicans vs. Nets",
+  "slug": "nba-nop-bkn-2026-12-26-rebounds-mikel-brown-jr-3pt5",
+  "start": "2026-12-26T23:00:00+00:00",
+  "entry_ask": 0.68,
+  "kalshi": 0.685,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-26T21:30:55.974318+00:00",
+  "kt": "KXNBAREB-26DEC26NOPBKN-BKNMBROWN0-4",
+  "kflip": true
  }
 ]
