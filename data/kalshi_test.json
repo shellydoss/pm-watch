@@ -629,5 +629,25 @@
   "close_final": true,
   "kalshi_close": 0.825,
   "payout": 1.0
+ },
+ {
+  "id": "937874707498967993213469003148387798530233952792676470207373414154891165696",
+  "token": "937874707498967993213469003148387798530233952792676470207373414154891165696",
+  "slot": "Tranmere Rovers FC vs. Accrington Stanley FC|2026-12-26T15:00:00+00:00|side",
+  "label": "Tranmere: win",
+  "event": "Tranmere Rovers FC vs. Accrington Stanley FC",
+  "slug": "el2-tra-ast-2026-12-26-tra",
+  "start": "2026-12-26T15:00:00+00:00",
+  "entry_ask": 0.44,
+  "kalshi": 0.475,
+  "edge": 0.0227,
+  "sport": "el2",
+  "t": "2026-12-26T13:56:24.842568+00:00",
+  "kt": "KXEFLL2GAME-26DEC26TRAACS-TRA",
+  "kflip": false,
+  "group": "new",
+  "kind": "moneyline",
+  "close_mid": 0.435,
+  "close_t": "2026-12-26T13:56:47.112786+00:00"
  }
 ]
