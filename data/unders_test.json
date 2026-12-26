@@ -18205,5 +18205,21 @@
   "close_final": true,
   "kalshi_close": 0.495,
   "payout": 1.0
+ },
+ {
+  "id": "508594673125411210704142582280880116074609067412580313065906830282734960641",
+  "token": "508594673125411210704142582280880116074609067412580313065906830282734960641",
+  "slot": "Trail Blazers vs. Wizards|2026-12-26T18:00:00+00:00|prop Ja Morant",
+  "label": "Ja Morant assists 5.5 No",
+  "event": "Trail Blazers vs. Wizards",
+  "slug": "nba-por-was-2026-12-26-assists-ja-morant-5pt5",
+  "start": "2026-12-26T18:00:00+00:00",
+  "entry_ask": 0.43,
+  "kalshi": 0.425,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-26T16:30:46.755874+00:00",
+  "kt": "KXNBAAST-26DEC26PORWAS-PORJMORANT1-6",
+  "kflip": true
  }
 ]
