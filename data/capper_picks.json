@@ -847,6 +847,7 @@
   "source": "x_watch",
   "close_mid": 0.075,
   "close_t": "2026-12-25T21:28:29+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 1.0
  }
 ]
