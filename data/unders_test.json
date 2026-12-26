@@ -18956,7 +18956,7 @@
   "kt": "KXNBAAST-26DEC26TORORL-ORLDBANE3-4",
   "kflip": true,
   "close_mid": 0.545,
-  "close_t": "2026-12-26T23:34:17.770783+00:00"
+  "close_t": "2026-12-26T23:35:11.736515+00:00"
  },
  {
   "id": "490753053094045225439031012796644519003785705380706763352877273976796086273",
@@ -19113,8 +19113,8 @@
   "t": "2026-12-26T23:02:57.587018+00:00",
   "kt": "KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-4",
   "kflip": true,
-  "close_mid": 0.65,
-  "close_t": "2026-12-26T23:34:17.770783+00:00"
+  "close_mid": 0.675,
+  "close_t": "2026-12-26T23:35:11.736515+00:00"
  },
  {
   "id": "879858740836076884625765919275790938971594892423726111032202044172018909185",
@@ -19258,6 +19258,22 @@
   "sport": "nfl",
   "t": "2026-12-26T23:30:27.039487+00:00",
   "kt": "KXNFLTD-26DEC26WASMIN-MINAJONES33-1",
+  "kflip": true
+ },
+ {
+  "id": "896227364453342817708889596152034029539162208333924975391107734811726315521",
+  "token": "896227364453342817708889596152034029539162208333924975391107734811726315521",
+  "slot": "Commanders vs. Vikings|2026-12-27T01:00:00+00:00|prop Jordan Addison",
+  "label": "Jordan Addison receiving yards 49.5 Under",
+  "event": "Commanders vs. Vikings",
+  "slug": "nfl-was-min-2026-12-27-recyd-jordan-addison-49pt5",
+  "start": "2026-12-27T01:00:00+00:00",
+  "entry_ask": 0.5,
+  "kalshi": 0.505,
+  "kind": "receiving_yards",
+  "sport": "nfl",
+  "t": "2026-12-26T23:35:05.034264+00:00",
+  "kt": "KXNFLRECYDS-26DEC26WASMIN-MINJADDISON3-50",
   "kflip": true
  }
 ]
