@@ -18220,6 +18220,8 @@
   "sport": "nba",
   "t": "2026-12-26T16:30:46.755874+00:00",
   "kt": "KXNBAAST-26DEC26PORWAS-PORJMORANT1-6",
-  "kflip": true
+  "kflip": true,
+  "close_mid": 0.42,
+  "close_t": "2026-12-26T16:45:45.821372+00:00"
  }
 ]
