@@ -18944,7 +18944,7 @@
   "kt": "KXNBAAST-26DEC26TORORL-ORLDBANE3-4",
   "kflip": true,
   "close_mid": 0.55,
-  "close_t": "2026-12-26T23:02:09.697517+00:00"
+  "close_t": "2026-12-26T23:03:08.318024+00:00"
  },
  {
   "id": "490753053094045225439031012796644519003785705380706763352877273976796086273",
@@ -19071,5 +19071,23 @@
   "kflip": true,
   "close_mid": 0.885,
   "close_t": "2026-12-26T22:58:10.084485+00:00"
+ },
+ {
+  "id": "515837454193733191238237883051916272334881345157951261813525412230494945281",
+  "token": "515837454193733191238237883051916272334881345157951261813525412230494945281",
+  "slot": "Raptors vs. Magic|2026-12-27T00:00:00+00:00|prop Collin Murray-Boyles",
+  "label": "Collin Murray-Boyles assists 3.5 No",
+  "event": "Raptors vs. Magic",
+  "slug": "nba-tor-orl-2026-12-26-assists-collin-murray-boyles-3pt5",
+  "start": "2026-12-27T00:00:00+00:00",
+  "entry_ask": 0.72,
+  "kalshi": 0.725,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-26T23:02:57.587018+00:00",
+  "kt": "KXNBAAST-26DEC26TORORL-TORCMURRAYBOYLES30-4",
+  "kflip": true,
+  "close_mid": 0.715,
+  "close_t": "2026-12-26T23:03:08.318024+00:00"
  }
 ]
