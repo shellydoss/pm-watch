@@ -17929,7 +17929,7 @@
   "kt": "KXNBAPTS-26DEC25DENGSW-GSWBPODZIEMSKI2-15",
   "kflip": true,
   "close_mid": 0.45,
-  "close_t": "2026-12-26T02:54:11.337307+00:00"
+  "close_t": "2026-12-26T02:55:14.217742+00:00"
  },
  {
   "id": "810787476066461934320309723883161805485136801297662689179996831106071527425",
@@ -17947,6 +17947,24 @@
   "kt": "KXNBAPTS-26DEC25DENGSW-GSWBWILLIAMS10-10",
   "kflip": true,
   "close_mid": 0.495,
-  "close_t": "2026-12-26T02:54:11.337307+00:00"
+  "close_t": "2026-12-26T02:55:14.217742+00:00"
+ },
+ {
+  "id": "903774054826757876916009387772637095566257442104720232634978354595234840577",
+  "token": "903774054826757876916009387772637095566257442104720232634978354595234840577",
+  "slot": "Nuggets vs. Warriors|2026-12-26T03:30:00+00:00|prop Stephen Curry",
+  "label": "Stephen Curry threes 4.5 No",
+  "event": "Nuggets vs. Warriors",
+  "slug": "nba-den-gsw-2026-12-25-threes-stephen-curry-4pt5",
+  "start": "2026-12-26T03:30:00+00:00",
+  "entry_ask": 0.53,
+  "kalshi": 0.54,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-26T02:55:08.652245+00:00",
+  "kt": "KXNBA3PT-26DEC25DENGSW-GSWSCURRY30-5",
+  "kflip": true,
+  "close_mid": 0.525,
+  "close_t": "2026-12-26T02:55:14.217742+00:00"
  }
 ]
