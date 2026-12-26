@@ -18222,7 +18222,7 @@
   "kt": "KXNBAAST-26DEC26PORWAS-PORJMORANT1-6",
   "kflip": true,
   "close_mid": 0.415,
-  "close_t": "2026-12-26T17:04:05.135485+00:00"
+  "close_t": "2026-12-26T17:05:23.866213+00:00"
  },
  {
   "id": "824991037051104055735015122407289203667765678006747630818080120001582333953",
@@ -18239,7 +18239,25 @@
   "t": "2026-12-26T17:02:26.426822+00:00",
   "kt": "KXNBAPTS-26DEC26PORWAS-WASTYOUNG3-20",
   "kflip": true,
-  "close_mid": 0.565,
-  "close_t": "2026-12-26T17:04:05.135485+00:00"
+  "close_mid": 0.55,
+  "close_t": "2026-12-26T17:05:23.866213+00:00"
+ },
+ {
+  "id": "635402253288098024131720105378820597846267055542150019296260723093427716097",
+  "token": "635402253288098024131720105378820597846267055542150019296260723093427716097",
+  "slot": "Trail Blazers vs. Wizards|2026-12-26T18:00:00+00:00|prop AJ Dybantsa",
+  "label": "AJ Dybantsa assists 3.5 No",
+  "event": "Trail Blazers vs. Wizards",
+  "slug": "nba-por-was-2026-12-26-assists-aj-dybantsa-3pt5",
+  "start": "2026-12-26T18:00:00+00:00",
+  "entry_ask": 0.5,
+  "kalshi": 0.515,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-26T17:05:05.097184+00:00",
+  "kt": "KXNBAAST-26DEC26PORWAS-WASADYBANTSA4-4",
+  "kflip": true,
+  "close_mid": 0.495,
+  "close_t": "2026-12-26T17:05:23.866213+00:00"
  }
 ]
