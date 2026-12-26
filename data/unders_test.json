@@ -17912,5 +17912,41 @@
   "close_t": "2026-12-26T01:14:29+00:00",
   "close_final": true,
   "kalshi_close": 0.795
+ },
+ {
+  "id": "800745117386303197880634893762917366973680452671781486983695008937816358913",
+  "token": "800745117386303197880634893762917366973680452671781486983695008937816358913",
+  "slot": "Nuggets vs. Warriors|2026-12-26T03:30:00+00:00|prop Brandin Podziemski",
+  "label": "Brandin Podziemski points 14.5 No",
+  "event": "Nuggets vs. Warriors",
+  "slug": "nba-den-gsw-2026-12-25-points-brandin-podziemski-14pt5",
+  "start": "2026-12-26T03:30:00+00:00",
+  "entry_ask": 0.46,
+  "kalshi": 0.455,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-26T02:24:44.179257+00:00",
+  "kt": "KXNBAPTS-26DEC25DENGSW-GSWBPODZIEMSKI2-15",
+  "kflip": true,
+  "close_mid": 0.45,
+  "close_t": "2026-12-26T02:24:48.460594+00:00"
+ },
+ {
+  "id": "810787476066461934320309723883161805485136801297662689179996831106071527425",
+  "token": "810787476066461934320309723883161805485136801297662689179996831106071527425",
+  "slot": "Nuggets vs. Warriors|2026-12-26T03:30:00+00:00|prop Brandon Williams",
+  "label": "Brandon Williams points 9.5 No",
+  "event": "Nuggets vs. Warriors",
+  "slug": "nba-den-gsw-2026-12-25-points-brandon-williams-9pt5",
+  "start": "2026-12-26T03:30:00+00:00",
+  "entry_ask": 0.5,
+  "kalshi": 0.505,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-26T02:24:44.179257+00:00",
+  "kt": "KXNBAPTS-26DEC25DENGSW-GSWBWILLIAMS10-10",
+  "kflip": true,
+  "close_mid": 0.495,
+  "close_t": "2026-12-26T02:24:48.460594+00:00"
  }
 ]
