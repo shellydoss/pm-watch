@@ -871,5 +871,24 @@
   "start": "2026-12-27T01:00:00+00:00",
   "entry_t": "2026-12-26T16:13:57.903934+00:00",
   "source": "x_watch"
+ },
+ {
+  "id": "2026-12-26-anthony-richardson-ftd",
+  "capper": "X first-TD guy",
+  "label": "Anthony Richardson first TD",
+  "event": "Bengals vs. Colts - First Touchdown Scorer",
+  "mtype": "first_td",
+  "team": "",
+  "line": null,
+  "ou": "",
+  "player": "Anthony Richardson",
+  "entry_ask": 0.09,
+  "their_odds": 1300,
+  "posted": "2026-12-26T19:32:08.000Z",
+  "token": "1243496211220553189804758551755984378623586556081713567974195197979620540672",
+  "slug": "nfl-cin-ind-2026-12-27-first-td-scorer-anthony-richardson-sr",
+  "start": "2026-12-26T21:30:00+00:00",
+  "entry_t": "2026-12-26T19:32:55.138009+00:00",
+  "source": "x_watch"
  }
 ]

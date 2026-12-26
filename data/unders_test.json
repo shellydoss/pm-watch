@@ -18345,5 +18345,41 @@
   "close_t": "2026-12-26T17:59:29+00:00",
   "close_final": true,
   "kalshi_close": 0.625
+ },
+ {
+  "id": "587606201477722366382264563761931952902126220681333019878915247144676884481",
+  "token": "587606201477722366382264563761931952902126220681333019878915247144676884481",
+  "slot": "Hornets vs. Hawks|2026-12-26T20:30:00+00:00|prop Naz Reid",
+  "label": "Naz Reid assists 3.5 No",
+  "event": "Hornets vs. Hawks",
+  "slug": "nba-cha-atl-2026-12-26-assists-naz-reid-3pt5",
+  "start": "2026-12-26T20:30:00+00:00",
+  "entry_ask": 0.66,
+  "kalshi": 0.66,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-26T19:32:35.398465+00:00",
+  "kt": "KXNBAAST-26DEC26CHAATL-CHANREID0-4",
+  "kflip": true,
+  "close_mid": 0.65,
+  "close_t": "2026-12-26T19:32:59.420241+00:00"
+ },
+ {
+  "id": "454708470519100124829756878702616665945977487936246718141664822676563165185",
+  "token": "454708470519100124829756878702616665945977487936246718141664822676563165185",
+  "slot": "Hornets vs. Hawks|2026-12-26T20:30:00+00:00|prop Onyeka Okongwu",
+  "label": "Onyeka Okongwu assists 3.5 No",
+  "event": "Hornets vs. Hawks",
+  "slug": "nba-cha-atl-2026-12-26-assists-onyeka-okongwu-3pt5",
+  "start": "2026-12-26T20:30:00+00:00",
+  "entry_ask": 0.7,
+  "kalshi": 0.705,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-26T19:32:35.398465+00:00",
+  "kt": "KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-4",
+  "kflip": true,
+  "close_mid": 0.695,
+  "close_t": "2026-12-26T19:32:59.420241+00:00"
  }
 ]
