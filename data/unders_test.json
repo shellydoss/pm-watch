@@ -18362,8 +18362,8 @@
   "t": "2026-12-26T19:32:35.398465+00:00",
   "kt": "KXNBAAST-26DEC26CHAATL-CHANREID0-4",
   "kflip": true,
-  "close_mid": 0.68,
-  "close_t": "2026-12-26T20:09:41.628679+00:00"
+  "close_mid": 0.685,
+  "close_t": "2026-12-26T20:10:49.204204+00:00"
  },
  {
   "id": "454708470519100124829756878702616665945977487936246718141664822676563165185",
@@ -18380,8 +18380,8 @@
   "t": "2026-12-26T19:32:35.398465+00:00",
   "kt": "KXNBAAST-26DEC26CHAATL-ATLOOKONGWU17-4",
   "kflip": true,
-  "close_mid": 0.7,
-  "close_t": "2026-12-26T20:09:41.628679+00:00"
+  "close_mid": 0.705,
+  "close_t": "2026-12-26T20:10:49.204204+00:00"
  },
  {
   "id": "771038276891753060218353194693265661655490234291073208014130160971762630657",
@@ -18510,5 +18510,77 @@
   "t": "2026-12-26T20:00:16.831007+00:00",
   "kt": "KXNFLTD-26DEC26CININD-CINSPERINE34-1",
   "kflip": true
+ },
+ {
+  "id": "707237672156535304752584798461276526145922341857504161559434727585738653697",
+  "token": "707237672156535304752584798461276526145922341857504161559434727585738653697",
+  "slot": "Hornets vs. Hawks|2026-12-26T20:30:00+00:00|prop Dyson Daniels",
+  "label": "Dyson Daniels rebounds 9.5 No",
+  "event": "Hornets vs. Hawks",
+  "slug": "nba-cha-atl-2026-12-26-rebounds-dyson-daniels-9pt5",
+  "start": "2026-12-26T20:30:00+00:00",
+  "entry_ask": 0.73,
+  "kalshi": 0.71,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-26T20:10:30.147822+00:00",
+  "kt": "KXNBAREB-26DEC26CHAATL-ATLDDANIELS5-10",
+  "kflip": true,
+  "close_mid": 0.715,
+  "close_t": "2026-12-26T20:10:49.204204+00:00"
+ },
+ {
+  "id": "568458498374952238810865946764139968960155614064870058303136032513991901185",
+  "token": "568458498374952238810865946764139968960155614064870058303136032513991901185",
+  "slot": "Hornets vs. Hawks|2026-12-26T20:30:00+00:00|prop Luguentz Dort",
+  "label": "Luguentz Dort rebounds 5.5 No",
+  "event": "Hornets vs. Hawks",
+  "slug": "nba-cha-atl-2026-12-26-rebounds-luguentz-dort-5pt5",
+  "start": "2026-12-26T20:30:00+00:00",
+  "entry_ask": 0.78,
+  "kalshi": 0.765,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-26T20:10:30.147822+00:00",
+  "kt": "KXNBAREB-26DEC26CHAATL-ATLLDORT0-6",
+  "kflip": true,
+  "close_mid": 0.765,
+  "close_t": "2026-12-26T20:10:49.204204+00:00"
+ },
+ {
+  "id": "472916337908893580247573642010864546766602065902440419084903506419914899457",
+  "token": "472916337908893580247573642010864546766602065902440419084903506419914899457",
+  "slot": "Hornets vs. Hawks|2026-12-26T20:30:00+00:00|prop Kingston Flemings",
+  "label": "Kingston Flemings steals 1.5 No",
+  "event": "Hornets vs. Hawks",
+  "slug": "nba-cha-atl-2026-12-26-steals-kingston-flemings-1pt5",
+  "start": "2026-12-26T20:30:00+00:00",
+  "entry_ask": 0.75,
+  "kalshi": 0.74,
+  "kind": "steals",
+  "sport": "nba",
+  "t": "2026-12-26T20:10:30.147822+00:00",
+  "kt": "KXNBASTL-26DEC26CHAATL-ATLKFLEMINGS4-2",
+  "kflip": true,
+  "close_mid": 0.735,
+  "close_t": "2026-12-26T20:10:49.204204+00:00"
+ },
+ {
+  "id": "483479896720223575935869339123863397498312686856751788735967157737683419137",
+  "token": "483479896720223575935869339123863397498312686856751788735967157737683419137",
+  "slot": "Hornets vs. Hawks|2026-12-26T20:30:00+00:00|prop Dennis Schr\u00f6der",
+  "label": "Dennis Schr\u00f6der steals 1.5 No",
+  "event": "Hornets vs. Hawks",
+  "slug": "nba-cha-atl-2026-12-26-steals-dennis-schroder-1pt5",
+  "start": "2026-12-26T20:30:00+00:00",
+  "entry_ask": 0.79,
+  "kalshi": 0.77,
+  "kind": "steals",
+  "sport": "nba",
+  "t": "2026-12-26T20:10:30.147822+00:00",
+  "kt": "KXNBASTL-26DEC26CHAATL-CHADSCHRODERPG-2",
+  "kflip": true,
+  "close_mid": 0.765,
+  "close_t": "2026-12-26T20:10:49.204204+00:00"
  }
 ]
