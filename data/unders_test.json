@@ -21059,5 +21059,21 @@
   "close_t": "2026-12-27T18:00:00+00:00",
   "close_final": true,
   "kalshi_close": 0.72
+ },
+ {
+  "id": "716648611665880556454233905937245817224434408156033538095909407123436470273",
+  "token": "716648611665880556454233905937245817224434408156033538095909407123436470273",
+  "slot": "Thunder vs. Rockets|2026-12-27T20:30:00+00:00|prop Aday Mara",
+  "label": "Aday Mara assists 3.5 No",
+  "event": "Thunder vs. Rockets",
+  "slug": "nba-okc-hou-2026-12-27-assists-aday-mara-3pt5",
+  "start": "2026-12-27T20:30:00+00:00",
+  "entry_ask": 0.63,
+  "kalshi": 0.645,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-27T19:00:53.557276+00:00",
+  "kt": "KXNBAAST-26DEC27OKCHOU-OKCAMARA15-4",
+  "kflip": true
  }
 ]
