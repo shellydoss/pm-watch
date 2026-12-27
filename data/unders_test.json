@@ -19941,5 +19941,21 @@
   "t": "2026-12-27T02:00:00.512520+00:00",
   "kt": "KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-15",
   "kflip": true
+ },
+ {
+  "id": "848826395272794335109841424407474656669635805671632691782072620114270748673",
+  "token": "848826395272794335109841424407474656669635805671632691782072620114270748673",
+  "slot": "Grizzlies vs. Clippers|2026-12-27T03:30:00+00:00|prop Brook Lopez",
+  "label": "Brook Lopez points 9.5 No",
+  "event": "Grizzlies vs. Clippers",
+  "slug": "nba-mem-lac-2026-12-26-points-brook-lopez-9pt5",
+  "start": "2026-12-27T03:30:00+00:00",
+  "entry_ask": 0.55,
+  "kalshi": 0.555,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-27T02:10:43.918062+00:00",
+  "kt": "KXNBAPTS-26DEC26MEMLAC-LACBLOPEZ11-10",
+  "kflip": true
  }
 ]
