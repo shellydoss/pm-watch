@@ -652,5 +652,23 @@
   "close_final": true,
   "kalshi_close": 0.425,
   "payout": 1.0
+ },
+ {
+  "id": "704305604001631684170077492960893452346156323792072471171578481005327024129",
+  "token": "704305604001631684170077492960893452346156323792072471171578481005327024129",
+  "slot": "Dota 2: Daxak Club vs NS Club (BO3) - Winline Star Series Playoffs|2026-12-27T13:00:00+00:00|side",
+  "label": "NS Club ML",
+  "event": "Dota 2: Daxak Club vs NS Club (BO3) - Winline Star Series Playoffs",
+  "slug": "dota2-daxakc-nsclub-2026-12-27",
+  "start": "2026-12-27T13:00:00+00:00",
+  "entry_ask": 0.61,
+  "kalshi": 0.645,
+  "edge": 0.0231,
+  "sport": "dota2",
+  "t": "2026-12-27T12:10:50.230471+00:00",
+  "kt": "KXDOTA2GAME-26DEC270500DAXNSC-NSC",
+  "kflip": false,
+  "close_mid": 0.605,
+  "close_t": "2026-12-27T12:11:02.980942+00:00"
  }
 ]
