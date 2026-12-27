@@ -1021,5 +1021,24 @@
   "close_mid": 0.095,
   "close_t": "2026-12-27T17:59:29+00:00",
   "close_final": true
+ },
+ {
+  "id": "2026-12-27-parker-washington-ftd",
+  "capper": "X first-TD guy",
+  "label": "Parker Washington first TD",
+  "event": "Jaguars vs. Cowboys - First Touchdown Scorer",
+  "mtype": "first_td",
+  "team": "",
+  "line": null,
+  "ou": "",
+  "player": "Parker Washington",
+  "entry_ask": 0.1007,
+  "their_odds": 900,
+  "posted": "2026-12-27T18:40:20.000Z",
+  "token": "1094838414490818857402155668855202171082132398535110721061165834449375465984",
+  "slug": "nfl-jax-dal-2026-12-28-first-td-scorer-parker-washington",
+  "start": "2026-12-28T01:20:00+00:00",
+  "entry_t": "2026-12-27T18:42:33.977815+00:00",
+  "source": "x_watch"
  }
 ]
