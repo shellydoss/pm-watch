@@ -21720,7 +21720,7 @@
   "kt": "KXNBAAST-26DEC27WASCLE-WASTYOUNG3-10",
   "kflip": true,
   "close_mid": 0.545,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "479565318493542974460036919586765082862762949464568246845093173953575256065",
@@ -21738,7 +21738,7 @@
   "kt": "KXNBA3PT-26DEC27WASCLE-CLEJHARDEN1-3",
   "kflip": true,
   "close_mid": 0.485,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "585392544409129622824346215384699010575003785738147961859102022584863031297",
@@ -21756,7 +21756,7 @@
   "kt": "KXNBAAST-26DEC27WASCLE-WASADYBANTSA4-4",
   "kflip": true,
   "close_mid": 0.515,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "853027152523935625609533907104012345353280878729431094804942958439161659393",
@@ -21774,7 +21774,7 @@
   "kt": "KXNBAREB-26DEC27WASCLE-WASADAVIS23-12",
   "kflip": true,
   "close_mid": 0.57,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "454708270571403974717740871662678869517317671724508875742508172273577361409",
@@ -21792,7 +21792,7 @@
   "kt": "KXNBAPTS-26DEC27CHAMIA-MIAGANTETOKOUNMPO7-25",
   "kflip": true,
   "close_mid": 0.43,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "605294646429833287991237413833985814310538084200455364248659938346094559233",
@@ -21810,7 +21810,7 @@
   "kt": "KXNBAPTS-26DEC27MILORL-MILTHERRO11-20",
   "kflip": true,
   "close_mid": 0.505,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "693370127201448705465948802893381015026338322644487974786631440000037683201",
@@ -21828,7 +21828,7 @@
   "kt": "KXNBAREB-26DEC27MILORL-MILBBURRIES0-6",
   "kflip": true,
   "close_mid": 0.55,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "611231284844908666761976229972536134806983683222706106819024180920803393537",
@@ -21846,7 +21846,7 @@
   "kt": "KXNBAAST-26DEC27CHAMIA-CHADSCHRODERPG-6",
   "kflip": true,
   "close_mid": 0.78,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  },
  {
   "id": "851554542771153202164288080290980874042328565137146975184938197567747915777",
@@ -21863,7 +21863,223 @@
   "t": "2026-12-27T22:00:47.610793+00:00",
   "kt": "KXNBAAST-26DEC27UTASAC-SACDSABONIS11-4",
   "kflip": true,
-  "close_mid": 0.455,
-  "close_t": "2026-12-27T22:27:38.042481+00:00"
+  "close_mid": 0.45,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "751941304234014610497550516629277617971820400341743411845784579924220182529",
+  "token": "751941304234014610497550516629277617971820400341743411845784579924220182529",
+  "slot": "Wizards vs. Cavaliers|2026-12-27T23:00:00+00:00|prop Evan Mobley",
+  "label": "Evan Mobley rebounds 9.5 No",
+  "event": "Wizards vs. Cavaliers",
+  "slug": "nba-was-cle-2026-12-27-rebounds-evan-mobley-9pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.6,
+  "kalshi": 0.605,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAREB-26DEC27WASCLE-CLEEMOBLEY4-10",
+  "kflip": true,
+  "close_mid": 0.595,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "662959645015324587006597136215997526315602163088109347135452168203735662593",
+  "token": "662959645015324587006597136215997526315602163088109347135452168203735662593",
+  "slot": "Wizards vs. Cavaliers|2026-12-27T23:00:00+00:00|prop Jarrett Allen",
+  "label": "Jarrett Allen points 14.5 No",
+  "event": "Wizards vs. Cavaliers",
+  "slug": "nba-was-cle-2026-12-27-points-jarrett-allen-14pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.62,
+  "kalshi": 0.62,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAPTS-26DEC27WASCLE-CLEJALLEN31-15",
+  "kflip": true,
+  "close_mid": 0.61,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "823850282957473836789415606823597857179017211252784654063354170480256876545",
+  "token": "823850282957473836789415606823597857179017211252784654063354170480256876545",
+  "slot": "Wizards vs. Cavaliers|2026-12-27T23:00:00+00:00|prop Donovan Mitchell",
+  "label": "Donovan Mitchell threes 2.5 No",
+  "event": "Wizards vs. Cavaliers",
+  "slug": "nba-was-cle-2026-12-27-threes-donovan-mitchell-2pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.54,
+  "kalshi": 0.535,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBA3PT-26DEC27WASCLE-CLEDMITCHELL45-3",
+  "kflip": true,
+  "close_mid": 0.535,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "481159409225493302838878924690780726609469362032501738845520180373216034817",
+  "token": "481159409225493302838878924690780726609469362032501738845520180373216034817",
+  "slot": "Hornets vs. Heat|2026-12-27T23:00:00+00:00|prop Davion Mitchell",
+  "label": "Davion Mitchell assists 7.5 No",
+  "event": "Hornets vs. Heat",
+  "slug": "nba-cha-mia-2026-12-27-assists-davion-mitchell-7pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.54,
+  "kalshi": 0.545,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAAST-26DEC27CHAMIA-MIADMITCHELL2-8",
+  "kflip": true,
+  "close_mid": 0.535,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "877652070069630123049548847422213297991803292355651453411781863483792949249",
+  "token": "877652070069630123049548847422213297991803292355651453411781863483792949249",
+  "slot": "Nets vs. Knicks|2026-12-27T23:00:00+00:00|prop Jalen Brunson",
+  "label": "Jalen Brunson rebounds 3.5 No",
+  "event": "Nets vs. Knicks",
+  "slug": "nba-bkn-nyk-2026-12-27-rebounds-jalen-brunson-3pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.66,
+  "kalshi": 0.655,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAREB-26DEC27BKNNYK-NYKJBRUNSON11-4",
+  "kflip": true,
+  "close_mid": 0.65,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "654787922047578412355938834410384127639987902710602380048473374418790252545",
+  "token": "654787922047578412355938834410384127639987902710602380048473374418790252545",
+  "slot": "Nets vs. Knicks|2026-12-27T23:00:00+00:00|prop Josh Hart",
+  "label": "Josh Hart threes 2.5 No",
+  "event": "Nets vs. Knicks",
+  "slug": "nba-bkn-nyk-2026-12-27-threes-josh-hart-2pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.8,
+  "kalshi": 0.805,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBA3PT-26DEC27BKNNYK-NYKJHART3-3",
+  "kflip": true,
+  "close_mid": 0.795,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "856035511871379097408418358967974914569664214529035833243913356564469121025",
+  "token": "856035511871379097408418358967974914569664214529035833243913356564469121025",
+  "slot": "Nets vs. Knicks|2026-12-27T23:00:00+00:00|prop Mikel Brown Jr.",
+  "label": "Mikel Brown Jr. points 14.5 No",
+  "event": "Nets vs. Knicks",
+  "slug": "nba-bkn-nyk-2026-12-27-points-mikel-brown-jr-14pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.54,
+  "kalshi": 0.545,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAPTS-26DEC27BKNNYK-BKNMBROWN0-15",
+  "kflip": true,
+  "close_mid": 0.535,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "748245616170104070831082727200814996250315975495414528499686831442521751553",
+  "token": "748245616170104070831082727200814996250315975495414528499686831442521751553",
+  "slot": "Nets vs. Knicks|2026-12-27T23:00:00+00:00|prop Trey Murphy III",
+  "label": "Trey Murphy III threes 2.5 No",
+  "event": "Nets vs. Knicks",
+  "slug": "nba-bkn-nyk-2026-12-27-threes-trey-murphy-iii-2pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.55,
+  "kalshi": 0.535,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBA3PT-26DEC27BKNNYK-BKNTMURPHY25-3",
+  "kflip": true,
+  "close_mid": 0.535,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "811158142585200644543188191812511195863936820802794988284775652547746594817",
+  "token": "811158142585200644543188191812511195863936820802794988284775652547746594817",
+  "slot": "Nets vs. Knicks|2026-12-27T23:00:00+00:00|prop Landry Shamet",
+  "label": "Landry Shamet threes 1.5 No",
+  "event": "Nets vs. Knicks",
+  "slug": "nba-bkn-nyk-2026-12-27-threes-landry-shamet-1pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.47,
+  "kalshi": 0.465,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBA3PT-26DEC27BKNNYK-NYKLSHAMET44-2",
+  "kflip": true,
+  "close_mid": 0.45,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "706961529885679896719273361661691034498114302781487247244848213924935368705",
+  "token": "706961529885679896719273361661691034498114302781487247244848213924935368705",
+  "slot": "Jazz vs. Kings|2026-12-27T23:00:00+00:00|prop Darius Acuff Jr.",
+  "label": "Darius Acuff Jr. assists 7.5 No",
+  "event": "Jazz vs. Kings",
+  "slug": "nba-uta-sac-2026-12-27-assists-darius-acuff-jr-7pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.51,
+  "kalshi": 0.5,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAAST-26DEC27UTASAC-SACDACUFF5-8",
+  "kflip": true,
+  "close_mid": 0.505,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "493008450605127319074539341850404418649305101590451606028367947228843606017",
+  "token": "493008450605127319074539341850404418649305101590451606028367947228843606017",
+  "slot": "Jazz vs. Kings|2026-12-27T23:00:00+00:00|prop Brice Sensabaugh",
+  "label": "Brice Sensabaugh rebounds 3.5 No",
+  "event": "Jazz vs. Kings",
+  "slug": "nba-uta-sac-2026-12-27-rebounds-brice-sensabaugh-3pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.54,
+  "kalshi": 0.525,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAREB-26DEC27UTASAC-UTABSENSABAUGH28-4",
+  "kflip": true,
+  "close_mid": 0.525,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
+ },
+ {
+  "id": "648049839552013406228560050712016438099556374095323722345832736330449158145",
+  "token": "648049839552013406228560050712016438099556374095323722345832736330449158145",
+  "slot": "Jazz vs. Kings|2026-12-27T23:00:00+00:00|prop Jaxson Hayes",
+  "label": "Jaxson Hayes points 9.5 No",
+  "event": "Jazz vs. Kings",
+  "slug": "nba-uta-sac-2026-12-27-points-jaxson-hayes-9pt5",
+  "start": "2026-12-27T23:00:00+00:00",
+  "entry_ask": 0.58,
+  "kalshi": 0.575,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-27T22:28:30.761249+00:00",
+  "kt": "KXNBAPTS-26DEC27UTASAC-UTAJHAYES11-10",
+  "kflip": true,
+  "close_mid": 0.57,
+  "close_t": "2026-12-27T22:28:52.602227+00:00"
  }
 ]
