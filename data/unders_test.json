@@ -20675,5 +20675,21 @@
   "t": "2026-12-27T16:34:24.811197+00:00",
   "kt": "KXNFLTD-26DEC27ARINO-ARITALLGEIER22-1",
   "kflip": true
+ },
+ {
+  "id": "593876922173218075247708389659046938950627475532366817532614963843903258625",
+  "token": "593876922173218075247708389659046938950627475532366817532614963843903258625",
+  "slot": "Panthers vs. Steelers|2026-12-27T18:00:00+00:00|prop Tommy Tremble",
+  "label": "Tommy Tremble receptions 3.5 Under",
+  "event": "Panthers vs. Steelers",
+  "slug": "nfl-car-pit-2026-12-27-rec-tommy-tremble-3pt5",
+  "start": "2026-12-27T18:00:00+00:00",
+  "entry_ask": 0.47,
+  "kalshi": 0.455,
+  "kind": "receptions",
+  "sport": "nfl",
+  "t": "2026-12-27T16:44:43.179489+00:00",
+  "kt": "KXNFLREC-26DEC27CARPIT-CARTTREMBLE82-4",
+  "kflip": true
  }
 ]
