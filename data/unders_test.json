@@ -18980,7 +18980,8 @@
   "close_mid": 0.525,
   "close_t": "2026-12-26T23:59:29+00:00",
   "close_final": true,
-  "kalshi_close": 0.53
+  "kalshi_close": 0.53,
+  "payout": 0.0
  },
  {
   "id": "490753053094045225439031012796644519003785705380706763352877273976796086273",
@@ -19905,5 +19906,37 @@
   "close_t": "2026-12-27T00:59:37+00:00",
   "close_final": true,
   "kalshi_close": 0.775
+ },
+ {
+  "id": "618006699509244760507198031595487974321499808268260210083650572705289207809",
+  "token": "618006699509244760507198031595487974321499808268260210083650572705289207809",
+  "slot": "Grizzlies vs. Clippers|2026-12-27T03:30:00+00:00|prop Jaylen Wells",
+  "label": "Jaylen Wells points 9.5 No",
+  "event": "Grizzlies vs. Clippers",
+  "slug": "nba-mem-lac-2026-12-26-points-jaylen-wells-9pt5",
+  "start": "2026-12-27T03:30:00+00:00",
+  "entry_ask": 0.58,
+  "kalshi": 0.575,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-27T02:00:00.512520+00:00",
+  "kt": "KXNBAPTS-26DEC26MEMLAC-MEMJWELLS0-10",
+  "kflip": true
+ },
+ {
+  "id": "604955215079045785902316594350355233044693813960020674435285735105846312961",
+  "token": "604955215079045785902316594350355233044693813960020674435285735105846312961",
+  "slot": "Grizzlies vs. Clippers|2026-12-27T03:30:00+00:00|prop Cameron Boozer",
+  "label": "Cameron Boozer points 14.5 No",
+  "event": "Grizzlies vs. Clippers",
+  "slug": "nba-mem-lac-2026-12-26-points-cameron-boozer-14pt5",
+  "start": "2026-12-27T03:30:00+00:00",
+  "entry_ask": 0.62,
+  "kalshi": 0.62,
+  "kind": "points",
+  "sport": "nba",
+  "t": "2026-12-27T02:00:00.512520+00:00",
+  "kt": "KXNBAPTS-26DEC26MEMLAC-MEMCBOOZER27-15",
+  "kflip": true
  }
 ]
