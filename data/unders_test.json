@@ -20659,5 +20659,21 @@
   "t": "2026-12-27T16:30:12.066619+00:00",
   "kt": "KXNFLTD-26DEC27CLEBAL-BALZFLOWERS4-1",
   "kflip": true
+ },
+ {
+  "id": "654036678912857145946069351176945821482549899335052024843528435398103531521",
+  "token": "654036678912857145946069351176945821482549899335052024843528435398103531521",
+  "slot": "Cardinals vs. Saints|2026-12-27T18:00:00+00:00|prop Tyler Allgeier",
+  "label": "Tyler Allgeier anytime touchdowns No",
+  "event": "Cardinals vs. Saints",
+  "slug": "nfl-ari-no-2026-12-27-anytime-td-tyler-allgeier",
+  "start": "2026-12-27T18:00:00+00:00",
+  "entry_ask": 0.69,
+  "kalshi": 0.675,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T16:34:24.811197+00:00",
+  "kt": "KXNFLTD-26DEC27ARINO-ARITALLGEIER22-1",
+  "kflip": true
  }
 ]
