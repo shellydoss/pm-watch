@@ -669,6 +669,8 @@
   "kt": "KXDOTA2GAME-26DEC270500DAXNSC-NSC",
   "kflip": false,
   "close_mid": 0.615,
-  "close_t": "2026-12-27T12:59:59.103052+00:00"
+  "close_t": "2026-12-27T12:59:29+00:00",
+  "close_final": true,
+  "kalshi_close": 0.63
  }
 ]
