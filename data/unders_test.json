@@ -21076,7 +21076,7 @@
   "kt": "KXNBAAST-26DEC27OKCHOU-OKCAMARA15-4",
   "kflip": true,
   "close_mid": 0.625,
-  "close_t": "2026-12-27T19:34:13.800636+00:00"
+  "close_t": "2026-12-27T19:35:20.723558+00:00"
  },
  {
   "id": "572283673128602370896540145882874793891164863239823327014437956760945819649",
@@ -21094,7 +21094,7 @@
   "kt": "KXNBAREB-26DEC27OKCHOU-OKCBSTIRTZ14-4",
   "kflip": true,
   "close_mid": 0.69,
-  "close_t": "2026-12-27T19:34:13.800636+00:00"
+  "close_t": "2026-12-27T19:35:20.723558+00:00"
  },
  {
   "id": "455379829501328239960086100971361691278980915608350581796428493276626026497",
@@ -21112,7 +21112,7 @@
   "kt": "KXNBAAST-26DEC27OKCHOU-HOUATHOMPSON1-4",
   "kflip": true,
   "close_mid": 0.57,
-  "close_t": "2026-12-27T19:34:13.800636+00:00"
+  "close_t": "2026-12-27T19:35:20.723558+00:00"
  },
  {
   "id": "661114193139016531847689633409662510563351694805389910956296454941580460033",
@@ -21130,7 +21130,7 @@
   "kt": "KXNBA3PT-26DEC27OKCHOU-HOUMSMART36-2",
   "kflip": true,
   "close_mid": 0.565,
-  "close_t": "2026-12-27T19:34:13.800636+00:00"
+  "close_t": "2026-12-27T19:35:20.723558+00:00"
  },
  {
   "id": "548610835882372047438912648489385000581176226247302883247884879357395599361",
@@ -21148,7 +21148,7 @@
   "kt": "KXNBAPTS-26DEC27OKCHOU-OKCJMCCAIN3-15",
   "kflip": true,
   "close_mid": 0.4805,
-  "close_t": "2026-12-27T19:34:13.800636+00:00"
+  "close_t": "2026-12-27T19:35:20.723558+00:00"
  },
  {
   "id": "605885166397989727208052829135999816198414118727094263250437099342947942401",
@@ -21166,6 +21166,166 @@
   "kt": "KXNBAPTS-26DEC27OKCHOU-OKCKWILLIAMSSF-15",
   "kflip": true,
   "close_mid": 0.65,
-  "close_t": "2026-12-27T19:34:13.800636+00:00"
+  "close_t": "2026-12-27T19:35:20.723558+00:00"
+ },
+ {
+  "id": "682123131564195766445276842729989732224843879477094052754582297709981466625",
+  "token": "682123131564195766445276842729989732224843879477094052754582297709981466625",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Fernando Mendoza",
+  "label": "Fernando Mendoza rushing yards 19.5 Under",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-ryd-fernando-mendoza-19pt5",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.48,
+  "kalshi": 0.495,
+  "kind": "rushing_yards",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLRSHYDS-26DEC27TENLV-LVFMENDOZA15-20",
+  "kflip": true
+ },
+ {
+  "id": "712516369203253268926014414009257999180917261606888943884758297890871312385",
+  "token": "712516369203253268926014414009257999180917261606888943884758297890871312385",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Ashton Jeanty",
+  "label": "Ashton Jeanty anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-ashton-jeanty",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.41,
+  "kalshi": 0.405,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-LVAJEANTY2-1",
+  "kflip": true
+ },
+ {
+  "id": "607021449194467286069972356946409570724407430294949910254301106674297995265",
+  "token": "607021449194467286069972356946409570724407430294949910254301106674297995265",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Cam Ward",
+  "label": "Cam Ward anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-cam-ward",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.77,
+  "kalshi": 0.755,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-TENCWARD1-1",
+  "kflip": true
+ },
+ {
+  "id": "759992176993024749458531416219781924047376561099906619478624843234159886337",
+  "token": "759992176993024749458531416219781924047376561099906619478624843234159886337",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Elic Ayomanor",
+  "label": "Elic Ayomanor anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-elic-ayomanor",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.7,
+  "kalshi": 0.685,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-TENEAYOMANOR5-1",
+  "kflip": true
+ },
+ {
+  "id": "698418504114548341804209765496768202040864001629318845050073687942993281025",
+  "token": "698418504114548341804209765496768202040864001629318845050073687942993281025",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Gunnar Helm",
+  "label": "Gunnar Helm anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-gunnar-helm",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.7,
+  "kalshi": 0.685,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-TENGHELM84-1",
+  "kflip": true
+ },
+ {
+  "id": "527215258065933314600421546487388150090077889794365529047072994733873692673",
+  "token": "527215258065933314600421546487388150090077889794365529047072994733873692673",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Mike Washington Jr.",
+  "label": "Mike Washington Jr. anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-mike-washington-jr",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.72,
+  "kalshi": 0.705,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-LVMWASHINGTON4-1",
+  "kflip": true
+ },
+ {
+  "id": "519674478040120510807292909090172391301528745815627409936531841982603984897",
+  "token": "519674478040120510807292909090172391301528745815627409936531841982603984897",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Tony Pollard",
+  "label": "Tony Pollard anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-tony-pollard",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.38,
+  "kalshi": 0.375,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-TENTPOLLARD20-1",
+  "kflip": true
+ },
+ {
+  "id": "684776610746014641194098635573607201876792804341851075298339620410154287105",
+  "token": "684776610746014641194098635573607201876792804341851075298339620410154287105",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Tre Tucker",
+  "label": "Tre Tucker anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-tre-tucker",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.75,
+  "kalshi": 0.735,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-LVTTUCKER1-1",
+  "kflip": true
+ },
+ {
+  "id": "765898257045551937886278199103495804821698057452104525502099494931412287489",
+  "token": "765898257045551937886278199103495804821698057452104525502099494931412287489",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Xavier Restrepo",
+  "label": "Xavier Restrepo anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-xavier-restrepo",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.69,
+  "kalshi": 0.68,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-TENXRESTREPO87-1",
+  "kflip": true
+ },
+ {
+  "id": "708463285665005581290745331477584004460182772627178590212996149319070384129",
+  "token": "708463285665005581290745331477584004460182772627178590212996149319070384129",
+  "slot": "Titans vs. Raiders|2026-12-27T21:05:00+00:00|prop Brock Bowers",
+  "label": "Brock Bowers anytime touchdowns No",
+  "event": "Titans vs. Raiders",
+  "slug": "nfl-ten-lv-2026-12-27-anytime-td-brock-bowers",
+  "start": "2026-12-27T21:05:00+00:00",
+  "entry_ask": 0.5,
+  "kalshi": 0.505,
+  "kind": "anytime_touchdowns",
+  "sport": "nfl",
+  "t": "2026-12-27T19:35:03.083183+00:00",
+  "kt": "KXNFLTD-26DEC27TENLV-LVBBOWERS89-1",
+  "kflip": true
  }
 ]
