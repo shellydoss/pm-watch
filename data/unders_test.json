@@ -21075,5 +21075,53 @@
   "t": "2026-12-27T19:00:53.557276+00:00",
   "kt": "KXNBAAST-26DEC27OKCHOU-OKCAMARA15-4",
   "kflip": true
+ },
+ {
+  "id": "572283673128602370896540145882874793891164863239823327014437956760945819649",
+  "token": "572283673128602370896540145882874793891164863239823327014437956760945819649",
+  "slot": "Thunder vs. Rockets|2026-12-27T20:30:00+00:00|prop Bennett Stirtz",
+  "label": "Bennett Stirtz rebounds 3.5 No",
+  "event": "Thunder vs. Rockets",
+  "slug": "nba-okc-hou-2026-12-27-rebounds-bennett-stirtz-3pt5",
+  "start": "2026-12-27T20:30:00+00:00",
+  "entry_ask": 0.72,
+  "kalshi": 0.705,
+  "kind": "rebounds",
+  "sport": "nba",
+  "t": "2026-12-27T19:10:36.646012+00:00",
+  "kt": "KXNBAREB-26DEC27OKCHOU-OKCBSTIRTZ14-4",
+  "kflip": true
+ },
+ {
+  "id": "455379829501328239960086100971361691278980915608350581796428493276626026497",
+  "token": "455379829501328239960086100971361691278980915608350581796428493276626026497",
+  "slot": "Thunder vs. Rockets|2026-12-27T20:30:00+00:00|prop Amen Thompson",
+  "label": "Amen Thompson assists 3.5 No",
+  "event": "Thunder vs. Rockets",
+  "slug": "nba-okc-hou-2026-12-27-assists-amen-thompson-3pt5",
+  "start": "2026-12-27T20:30:00+00:00",
+  "entry_ask": 0.58,
+  "kalshi": 0.575,
+  "kind": "assists",
+  "sport": "nba",
+  "t": "2026-12-27T19:10:36.646012+00:00",
+  "kt": "KXNBAAST-26DEC27OKCHOU-HOUATHOMPSON1-4",
+  "kflip": true
+ },
+ {
+  "id": "661114193139016531847689633409662510563351694805389910956296454941580460033",
+  "token": "661114193139016531847689633409662510563351694805389910956296454941580460033",
+  "slot": "Thunder vs. Rockets|2026-12-27T20:30:00+00:00|prop Marcus Smart",
+  "label": "Marcus Smart threes 1.5 No",
+  "event": "Thunder vs. Rockets",
+  "slug": "nba-okc-hou-2026-12-27-threes-marcus-smart-1pt5",
+  "start": "2026-12-27T20:30:00+00:00",
+  "entry_ask": 0.58,
+  "kalshi": 0.565,
+  "kind": "threes",
+  "sport": "nba",
+  "t": "2026-12-27T19:10:36.646012+00:00",
+  "kt": "KXNBA3PT-26DEC27OKCHOU-HOUMSMART36-2",
+  "kflip": true
  }
 ]
