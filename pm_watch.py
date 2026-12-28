@@ -676,7 +676,8 @@ def main(argv=None):
                     import kalshi_more as KM
                     more = KM.quotes(events + extra + P.fetch_window(KM.TAGS, 8, 9), kdata, now)
                     print("  kalshi extra markets compared:", len(more))
-                    log_unders(os.path.join(os.path.dirname(a.autolog) or ".", "unders_test.json"), more, now)
+                    if False:          # player unders FAILED (Dec 27, 2026: 1,109 picks, -0.1c a share after fees)
+                        log_unders(os.path.join(os.path.dirname(a.autolog) or ".", "unders_test.json"), more, now)
                 except Exception as x:
                     print("  extra kalshi markets failed:", type(x).__name__, str(x)[:80])
                 for e in kalshi_lag(kp, events + extra, kdata, kseen, now, more=more):

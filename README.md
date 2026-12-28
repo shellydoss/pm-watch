@@ -49,3 +49,5 @@ Off until the X_BEARER secret is set (X API bearer token; $0.005 per post read, 
 - **Who overpays** (`research/who_overpays.py`, 50 days, every trade in ~7,000 prop and half markets): NFL prop buyers of the under made +8.5c a share before fees (+/- 2.7, 95 games), NBA +4.2c (+/- 2.7).
   60 groups were looked at, so treat it as a lead. Paper test: data/unders_test.json, needs 300.
 - The trades endpoint ignores start/end and returns newest first. Reading only part of a market's trades gives fake results (it made NBA favorites look 20c too cheap).
+
+- Dec 27, 2026: player unders FAILED (1,109 picks over 124 games, -0.1c a share after fees, +/- 1.4c). Logging stopped. Moneyplayzz FAILED his 30-pick test (-1.0c vs the close).
