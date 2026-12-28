@@ -14,4 +14,7 @@ jobs:
       - env:
           ODDS_KEY: ${{ secrets.ODDS_KEY }}
           X_BEARER: ${{ secrets.X_BEARER }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT: ${{ secrets.TG_CHAT }}
         run: python3 diag_find.py "${{ github.event.inputs.q }}"
