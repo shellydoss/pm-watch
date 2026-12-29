@@ -1115,6 +1115,8 @@
   "slug": "cbb-nwst-sfaus-2026-12-29-spread-home-6pt5",
   "start": "2026-12-30T00:30:00+00:00",
   "entry_t": "2026-12-29T15:27:05.281173+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.575,
+  "close_t": "2026-12-29T23:15:27.244951+00:00"
  }
 ]
