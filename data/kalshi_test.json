@@ -689,5 +689,23 @@
   "t": "2026-12-31T23:10:30.186127+00:00",
   "kt": "KXNCAAWBGAME-26DEC31CBUUCSB-CBU",
   "kflip": false
+ },
+ {
+  "id": "867191842937493327866344223619986716406845544848297362612587627515836628993",
+  "token": "867191842937493327866344223619986716406845544848297362612587627515836628993",
+  "slot": "Heat vs. Thunder|2027-01-01T01:00:00+00:00|prop Bam Adebayo",
+  "label": "Bam Adebayo threes 2.5 No",
+  "event": "Heat vs. Thunder",
+  "slug": "nba-mia-okc-2026-12-31-threes-bam-adebayo-2pt5",
+  "start": "2027-01-01T01:00:00+00:00",
+  "entry_ask": 0.79,
+  "kalshi": 0.82,
+  "edge": 0.0217,
+  "sport": "nba",
+  "t": "2026-12-31T23:39:47.056249+00:00",
+  "kt": "KXNBA3PT-26DEC31MIAOKC-MIABADEBAYO13-3",
+  "kflip": true,
+  "group": "new",
+  "kind": "threes"
  }
 ]
