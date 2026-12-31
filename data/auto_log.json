@@ -36757,5 +36757,37 @@
   "safe": 0.0076,
   "depth": 2213,
   "t": "2026-12-31T14:02:36.800689+00:00"
+ },
+ {
+  "id": "903589320059474673033305827780293813284728931711440397779835541200794812417",
+  "kind": "BET",
+  "label": "Kennesaw State Owls +1.5",
+  "event": "Western Kentucky Hilltoppers vs. Kennesaw State Owls",
+  "token": "903589320059474673033305827780293813284728931711440397779835541200794812417",
+  "slug": "cbb-wkent-kenest-2026-12-31-spread-away-1pt5",
+  "start": "2026-12-31T23:00:00+00:00",
+  "entry_ask": 0.48,
+  "all_in": 0.4983,
+  "fair": 0.5168,
+  "edge": 0.0184,
+  "safe": 0.0034,
+  "depth": 1940,
+  "t": "2026-12-31T14:11:11.020970+00:00"
+ },
+ {
+  "id": "727703470916519812806387375826188532888482947261158959522822066150974685185",
+  "kind": "LEAN",
+  "label": "Middle Tennessee Blue Raiders +1.5",
+  "event": "Middle Tennessee Blue Raiders vs. Jacksonville State Gamecocks",
+  "token": "727703470916519812806387375826188532888482947261158959522822066150974685185",
+  "slug": "cbb-mtnst-jaxst-2026-12-31-spread-home-1pt5",
+  "start": "2026-12-31T22:00:00+00:00",
+  "entry_ask": 0.48,
+  "all_in": 0.4925,
+  "fair": 0.5087,
+  "edge": 0.0162,
+  "safe": -0.0038,
+  "depth": 761,
+  "t": "2026-12-31T14:11:11.020970+00:00"
  }
 ]
