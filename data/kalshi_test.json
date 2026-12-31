@@ -673,5 +673,21 @@
   "close_final": true,
   "kalshi_close": 0.63,
   "payout": 0.0
+ },
+ {
+  "id": "467972671421696926477239347121298990240298287053393084597737859660367527936",
+  "token": "467972671421696926477239347121298990240298287053393084597737859660367527936",
+  "slot": "California Baptist Lancers vs. UC Santa Barbara Gauchos (W)|2027-01-01T02:00:00+00:00|side",
+  "label": "California Baptist Lancers ML",
+  "event": "California Baptist Lancers vs. UC Santa Barbara Gauchos (W)",
+  "slug": "cwbb-cabap-uscb-2026-12-31",
+  "start": "2027-01-01T02:00:00+00:00",
+  "entry_ask": 0.2333,
+  "kalshi": 0.37,
+  "edge": 0.1278,
+  "sport": "cwbb",
+  "t": "2026-12-31T23:10:30.186127+00:00",
+  "kt": "KXNCAAWBGAME-26DEC31CBUUCSB-CBU",
+  "kflip": false
  }
 ]
