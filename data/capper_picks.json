@@ -1253,5 +1253,23 @@
   "start": "2027-01-01T01:15:00+00:00",
   "entry_t": "2026-12-31T15:44:56.495051+00:00",
   "source": "x_watch"
+ },
+ {
+  "id": "2026-12-31-x-cbb-guy-full-transparency-if-i-wasn-t-a-die-hard-ravens-fa",
+  "capper": "X CBB guy",
+  "label": "Full transparency, if I wasn\u2019t a die hard ravens fan I would have had a large wa",
+  "event": "Ravens vs. Bengals",
+  "mtype": "spread",
+  "team": "Bengals",
+  "line": -7.5,
+  "ou": "",
+  "entry_ask": 0.62,
+  "their_odds": null,
+  "posted": "2026-12-31T15:45:58.000Z",
+  "token": "548686054259755203843558855399698072371147156041634319082879258511145959424",
+  "slug": "nfl-bal-cin-2027-01-01-spread-home-7pt5",
+  "start": "2027-01-01T01:15:00+00:00",
+  "entry_t": "2026-12-31T15:47:04.127014+00:00",
+  "source": "x_watch"
  }
 ]
