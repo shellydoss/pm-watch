@@ -708,6 +708,26 @@
   "group": "new",
   "kind": "threes",
   "close_mid": 0.83,
-  "close_t": "2027-01-01T00:53:45.760115+00:00"
+  "close_t": "2027-01-01T00:54:49.571552+00:00"
+ },
+ {
+  "id": "474322873717940986169227484971630354060625369792770156512990376445643587585",
+  "token": "474322873717940986169227484971630354060625369792770156512990376445643587585",
+  "slot": "Heat vs. Thunder|2027-01-01T01:00:00+00:00|prop Giannis Antetokounmpo",
+  "label": "Giannis Antetokounmpo assists 7.5 No",
+  "event": "Heat vs. Thunder",
+  "slug": "nba-mia-okc-2026-12-31-assists-giannis-antetokounmpo-7pt5",
+  "start": "2027-01-01T01:00:00+00:00",
+  "entry_ask": 0.79,
+  "kalshi": 0.815,
+  "edge": 0.0167,
+  "sport": "nba",
+  "t": "2027-01-01T00:54:37.489974+00:00",
+  "kt": "KXNBAAST-26DEC31MIAOKC-MIAGANTETOKOUNMPO7-8",
+  "kflip": true,
+  "group": "new",
+  "kind": "assists",
+  "close_mid": 0.785,
+  "close_t": "2027-01-01T00:54:49.571552+00:00"
  }
 ]
