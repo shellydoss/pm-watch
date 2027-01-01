@@ -688,7 +688,11 @@
   "sport": "cwbb",
   "t": "2026-12-31T23:10:30.186127+00:00",
   "kt": "KXNCAAWBGAME-26DEC31CBUUCSB-CBU",
-  "kflip": false
+  "kflip": false,
+  "close_mid": 0.0005,
+  "close_t": "2027-01-01T01:59:21+00:00",
+  "close_final": true,
+  "kalshi_close": 0.5
  },
  {
   "id": "867191842937493327866344223619986716406845544848297362612587627515836628993",
