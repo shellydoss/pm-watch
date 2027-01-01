@@ -1345,5 +1345,23 @@
   "close_t": "2026-12-31T18:59:21+00:00",
   "close_final": true,
   "payout": 1.0
+ },
+ {
+  "id": "2027-01-01-x-cbb-guy-siena-8-1-65u-110",
+  "capper": "X CBB guy",
+  "label": "Siena -8 | 1.65u -110",
+  "event": "Iona Gaels vs. Siena Saints",
+  "mtype": "spread",
+  "team": "Siena Saints",
+  "line": -8.5,
+  "ou": "",
+  "entry_ask": 0.49,
+  "their_odds": -110,
+  "posted": "2027-01-01T16:37:08.000Z",
+  "token": "685132196856643442462160912956302448300873941482483637431904292528252256256",
+  "slug": "cbb-iona-siena-2027-01-01-spread-home-8pt5",
+  "start": "2027-01-01T20:00:00+00:00",
+  "entry_t": "2027-01-01T16:38:51.294086+00:00",
+  "source": "x_watch"
  }
 ]
