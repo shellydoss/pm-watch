@@ -779,5 +779,21 @@
   "t": "2027-01-02T14:49:56.846481+00:00",
   "kt": "KXNCAAWBGAME-27JAN02RICETEM-RICE",
   "kflip": false
+ },
+ {
+  "id": "602048385785061414129329650132018159282183248352148765325824704425219850241",
+  "token": "602048385785061414129329650132018159282183248352148765325824704425219850241",
+  "slot": "San Diego Toreros vs. Saint Mary's Gaels|2027-01-03T03:00:00+00:00|total",
+  "label": "Under 154.5",
+  "event": "San Diego Toreros vs. Saint Mary's Gaels",
+  "slug": "cbb-sd-stmry-2027-01-02-total-154pt5",
+  "start": "2027-01-03T03:00:00+00:00",
+  "entry_ask": 0.55,
+  "kalshi": 0.585,
+  "edge": 0.0226,
+  "sport": "cbb",
+  "t": "2027-01-02T19:58:46.716344+00:00",
+  "kt": "KXNCAAMBTOTAL-27JAN02USDSMC-155",
+  "kflip": true
  }
 ]
