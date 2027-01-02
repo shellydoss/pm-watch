@@ -934,6 +934,7 @@
   "t": "2027-01-01T20:48:23.642729+00:00",
   "close_mid": 0.925,
   "close_t": "2027-01-01T20:59:59+00:00",
-  "close_final": true
+  "close_final": true,
+  "payout": 1.0
  }
 ]
