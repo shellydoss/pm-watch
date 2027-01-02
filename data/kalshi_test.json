@@ -763,5 +763,21 @@
   "close_final": true,
   "kalshi_close": 0.565,
   "payout": 0.0
+ },
+ {
+  "id": "537270915318809662545397456335452958629653027664630856104808401737548300289",
+  "token": "537270915318809662545397456335452958629653027664630856104808401737548300289",
+  "slot": "Rice Owls vs. Temple Owls (W)|2027-01-02T22:00:00+00:00|side",
+  "label": "Temple Owls ML",
+  "event": "Rice Owls vs. Temple Owls (W)",
+  "slug": "cwbb-rice-templ-2027-01-02",
+  "start": "2027-01-02T22:00:00+00:00",
+  "entry_ask": 0.4911,
+  "kalshi": 0.535,
+  "edge": 0.0314,
+  "sport": "cwbb",
+  "t": "2027-01-02T14:49:56.846481+00:00",
+  "kt": "KXNCAAWBGAME-27JAN02RICETEM-RICE",
+  "kflip": false
  }
 ]
