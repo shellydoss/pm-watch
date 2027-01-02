@@ -1367,5 +1367,23 @@
   "close_t": "2027-01-01T19:59:21+00:00",
   "close_final": true,
   "payout": 1.0
+ },
+ {
+  "id": "2027-01-02-x-cbb-guy-virginia-tech-1-5-2-2u-110",
+  "capper": "X CBB guy",
+  "label": "Virginia Tech +1.5 | 2.2u -110",
+  "event": "Virginia Tech Hokies vs. Wake Forest Demon Deacons",
+  "mtype": "spread",
+  "team": "Virginia Tech Hokies",
+  "line": 1.5,
+  "ou": "",
+  "entry_ask": 0.52,
+  "their_odds": -110,
+  "posted": "2027-01-02T04:47:33.000Z",
+  "token": "788291486309149098449425488581048971784799386642579247341935317900450594817",
+  "slug": "cbb-vtech-wake-2027-01-02-spread-home-1pt5",
+  "start": "2027-01-03T01:30:00+00:00",
+  "entry_t": "2027-01-02T04:48:01.572667+00:00",
+  "source": "x_watch"
  }
 ]
