@@ -1459,7 +1459,9 @@
   "slug": "cbb-stbr-hofst-2027-01-02-spread-away-3pt5",
   "start": "2027-01-02T19:00:00+00:00",
   "entry_t": "2027-01-02T15:36:14.643699+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.525,
+  "close_t": "2027-01-02T17:45:01.247296+00:00"
  },
  {
   "id": "2027-01-02-x-cbb-guy-rhode-island-5-5-1-1u-110",
