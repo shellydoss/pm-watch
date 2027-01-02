@@ -1480,7 +1480,9 @@
   "slug": "cbb-gmsn-ri-2027-01-02-spread-away-5pt5",
   "start": "2027-01-02T21:30:00+00:00",
   "entry_t": "2027-01-02T15:36:14.643699+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.485,
+  "close_t": "2027-01-02T20:15:29.633834+00:00"
  },
  {
   "id": "2027-01-02-x-cbb-guy-dayton-davidson-u139-5-1-1u-110",
@@ -1520,7 +1522,9 @@
   "slug": "nfl-was-jax-2027-01-03-first-td-scorer-parker-washington",
   "start": "2027-01-02T21:30:00+00:00",
   "entry_t": "2027-01-02T18:20:00.134373+00:00",
-  "source": "x_watch"
+  "source": "x_watch",
+  "close_mid": 0.085,
+  "close_t": "2027-01-02T20:15:29.633834+00:00"
  },
  {
   "id": "2027-01-02-david-njoku-ftd",
