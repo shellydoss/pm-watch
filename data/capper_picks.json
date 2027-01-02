@@ -1461,7 +1461,7 @@
   "entry_t": "2027-01-02T15:36:14.643699+00:00",
   "source": "x_watch",
   "close_mid": 0.535,
-  "close_t": "2027-01-02T18:18:42.098235+00:00"
+  "close_t": "2027-01-02T18:20:07.475551+00:00"
  },
  {
   "id": "2027-01-02-x-cbb-guy-rhode-island-5-5-1-1u-110",
@@ -1499,6 +1499,44 @@
   "entry_t": "2027-01-02T15:36:14.643699+00:00",
   "source": "x_watch",
   "close_mid": 0.535,
-  "close_t": "2027-01-02T18:18:42.098235+00:00"
+  "close_t": "2027-01-02T18:20:07.475551+00:00"
+ },
+ {
+  "id": "2027-01-02-parker-washington-ftd",
+  "capper": "X first-TD guy",
+  "label": "Parker Washington first TD",
+  "event": "Commanders vs. Jaguars - First Touchdown Scorer",
+  "mtype": "first_td",
+  "team": "",
+  "line": null,
+  "ou": "",
+  "player": "Parker Washington",
+  "entry_ask": 0.12,
+  "their_odds": 750,
+  "posted": "2027-01-02T18:19:08.000Z",
+  "token": "1242961924892903374910642771049535690117209569002118840078887378297779389440",
+  "slug": "nfl-was-jax-2027-01-03-first-td-scorer-parker-washington",
+  "start": "2027-01-02T21:30:00+00:00",
+  "entry_t": "2027-01-02T18:20:00.134373+00:00",
+  "source": "x_watch"
+ },
+ {
+  "id": "2027-01-02-david-njoku-ftd",
+  "capper": "X first-TD guy",
+  "label": "David Njoku first TD",
+  "event": "Chiefs vs. Chargers - First Touchdown Scorer",
+  "mtype": "first_td",
+  "team": "",
+  "line": null,
+  "ou": "",
+  "player": "David Njoku",
+  "entry_ask": 0.049,
+  "their_odds": 2500,
+  "posted": "2027-01-02T18:19:08.000Z",
+  "token": "909491027637822831836544782590112849454479929170085708504772745645330006272",
+  "slug": "nfl-kc-lac-2027-01-03-first-td-scorer-david-njoku",
+  "start": "2027-01-03T01:00:00+00:00",
+  "entry_t": "2027-01-02T18:20:00.134373+00:00",
+  "source": "x_watch"
  }
 ]
