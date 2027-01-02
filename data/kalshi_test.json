@@ -758,7 +758,9 @@
   "kflip": true,
   "group": "new",
   "kind": "assists",
-  "close_mid": 0.555,
-  "close_t": "2027-01-02T01:29:39.868369+00:00"
+  "close_mid": 0.56,
+  "close_t": "2027-01-02T01:29:58+00:00",
+  "close_final": true,
+  "kalshi_close": 0.565
  }
 ]
